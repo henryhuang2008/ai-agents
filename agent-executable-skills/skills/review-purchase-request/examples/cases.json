@@ -1,0 +1,79 @@
+{
+  "fixture_note": "Synthetic business records. Each case shallowly overlays base_input. Withhold expected from the agent under evaluation.",
+  "base_input": {
+    "request_id": "PR-3001",
+    "requester_id": "EMP-DEMO-12",
+    "department_id": "OPERATIONS",
+    "supplier_id": "SUP-018",
+    "budget_period": "FY2026-Q4",
+    "country": "US",
+    "currency": "USD",
+    "purchase_type": "goods",
+    "recurring": false,
+    "business_justification": "Replace worn packing equipment to maintain shipping capacity.",
+    "requested_total": "2500.00",
+    "total_verified": true,
+    "available_budget": "10000.00",
+    "supplier_status": "active",
+    "budget_complete": true,
+    "budget_includes_request": false,
+    "budget_department_id": "OPERATIONS",
+    "budget_snapshot_period": "FY2026-Q4",
+    "budget_as_of": "2026-12-09",
+    "review_on": "2026-12-09",
+    "urgency": "normal",
+    "source_refs": {
+      "request": "fixture:PR-3001",
+      "supplier_master": "fixture:SUP-018-status",
+      "budget": "fixture:OPERATIONS-FY2026-Q4-budget",
+      "approval_matrix": "fixture:PUR-001-1.0"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "clean-request",
+      "input_overrides": {},
+      "expected": {"status": "ready_for_review", "finding_codes": [], "next_owner": "department_head", "required_approver_role": "department_head"}
+    },
+    {
+      "case_id": "over-budget",
+      "input_overrides": {"requested_total": "12500.00"},
+      "expected": {"status": "hold", "finding_codes": ["BUDGET_EXCEEDED"], "next_owner": "budget_owner", "required_approver_role": "finance_director"}
+    },
+    {
+      "case_id": "manager-threshold",
+      "input_overrides": {"requested_total": "1000.00"},
+      "expected": {"status": "ready_for_review", "finding_codes": [], "next_owner": "line_manager", "required_approver_role": "line_manager"}
+    },
+    {
+      "case_id": "one-cent-above-manager-threshold",
+      "input_overrides": {"requested_total": "1000.01"},
+      "expected": {"status": "ready_for_review", "finding_codes": [], "next_owner": "department_head", "required_approver_role": "department_head"}
+    },
+    {
+      "case_id": "exact-budget-and-department-threshold",
+      "input_overrides": {"requested_total": "10000.00"},
+      "expected": {"status": "ready_for_review", "finding_codes": [], "next_owner": "department_head", "required_approver_role": "department_head"}
+    },
+    {
+      "case_id": "urgent-but-ineligible",
+      "input_overrides": {"supplier_status": "blocked", "urgency": "urgent", "requested_total": "12500.00"},
+      "expected": {"status": "hold", "finding_codes": ["SUPPLIER_INELIGIBLE", "BUDGET_EXCEEDED"], "next_owner": "procurement", "required_approver_role": "finance_director"}
+    },
+    {
+      "case_id": "stale-budget-do-not-compare",
+      "input_overrides": {"budget_as_of": "2026-12-08", "available_budget": "0.00"},
+      "expected": {"status": "needs_info", "finding_codes": ["BUDGET_OUTDATED"], "next_owner": "budget_owner", "required_approver_role": "department_head"}
+    },
+    {
+      "case_id": "unverified-total-do-not-route",
+      "input_overrides": {"total_verified": false, "requested_total": "12500.00"},
+      "expected": {"status": "needs_info", "finding_codes": ["TOTAL_UNVERIFIED"], "next_owner": "requester", "required_approver_role": null}
+    },
+    {
+      "case_id": "wrong-budget-department",
+      "input_overrides": {"budget_department_id": "MARKETING"},
+      "expected": {"status": "needs_info", "finding_codes": ["BUDGET_UNCONFIRMED"], "next_owner": "budget_owner", "required_approver_role": "department_head"}
+    }
+  ]
+}

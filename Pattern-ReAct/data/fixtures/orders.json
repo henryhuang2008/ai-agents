@@ -1,0 +1,148 @@
+{
+  "synthetic": true,
+  "reference_time": "2026-12-07T10:00:00Z",
+  "orders": [
+    {
+      "order_id": "ORD-1001",
+      "customer_id": "CUST-001",
+      "status": "delivered",
+      "region": "CN",
+      "items": [
+        {
+          "item_id": "ITEM-1001-1",
+          "product_id": "HP-001",
+          "product_name": "Demo wireless headphones",
+          "category": "audio",
+          "quantity": 1
+        }
+      ],
+      "purchased_at": "2026-12-03T10:00:00+08:00",
+      "delivered_at": "2026-12-06T14:00:00+08:00"
+    },
+    {
+      "order_id": "ORD-1002",
+      "customer_id": "CUST-001",
+      "status": "delivered",
+      "region": "CN",
+      "items": [
+        {
+          "item_id": "ITEM-1002-1",
+          "product_id": "HP-001",
+          "product_name": "Demo wireless headphones",
+          "category": "audio",
+          "quantity": 1
+        }
+      ],
+      "purchased_at": "2026-10-01T10:00:00+08:00",
+      "delivered_at": "2026-10-04T14:00:00+08:00"
+    },
+    {
+      "order_id": "ORD-1003",
+      "customer_id": "CUST-001",
+      "status": "delivered",
+      "region": "CN",
+      "items": [
+        {
+          "item_id": "ITEM-1003-1",
+          "product_id": "HP-001",
+          "product_name": "Demo wireless headphones",
+          "category": "audio",
+          "quantity": 1
+        },
+        {
+          "item_id": "ITEM-1003-2",
+          "product_id": "USB-001",
+          "product_name": "Demo USB-C cable",
+          "category": "accessories",
+          "quantity": 2
+        }
+      ],
+      "purchased_at": "2026-12-02T10:00:00+08:00",
+      "delivered_at": "2026-12-05T14:00:00+08:00"
+    },
+    {
+      "order_id": "ORD-1004",
+      "customer_id": "CUST-002",
+      "status": "delivered",
+      "region": "CN",
+      "items": [
+        {
+          "item_id": "ITEM-1004-1",
+          "product_id": "HP-001",
+          "product_name": "Demo wireless headphones",
+          "category": "audio",
+          "quantity": 1
+        }
+      ],
+      "purchased_at": "2026-12-03T11:00:00+08:00",
+      "delivered_at": "2026-12-06T15:00:00+08:00"
+    },
+    {
+      "order_id": "ORD-1005",
+      "customer_id": "CUST-001",
+      "status": "delivered",
+      "region": "CN",
+      "items": [
+        {
+          "item_id": "ITEM-1005-1",
+          "product_id": "MIC-404",
+          "product_name": "Demo microphone with missing stock data",
+          "category": "audio",
+          "quantity": 1
+        }
+      ],
+      "purchased_at": "2026-12-03T10:00:00+08:00",
+      "delivered_at": "2026-12-06T14:00:00+08:00"
+    },
+    {
+      "order_id": "ORD-1006",
+      "customer_id": "CUST-001",
+      "status": "delivered",
+      "region": "CN",
+      "items": [
+        {
+          "item_id": "ITEM-1006-1",
+          "product_id": "HP-PRO-002",
+          "product_name": "Demo premium headphones",
+          "category": "audio",
+          "quantity": 1
+        }
+      ],
+      "purchased_at": "2026-06-15T10:00:00+08:00",
+      "delivered_at": "2026-06-18T14:00:00+08:00"
+    },
+    {
+      "order_id": "ORD-1007",
+      "customer_id": "CUST-001",
+      "status": "shipped",
+      "region": "CN",
+      "items": [
+        {
+          "item_id": "ITEM-1007-1",
+          "product_id": "HP-001",
+          "product_name": "Demo wireless headphones",
+          "category": "audio",
+          "quantity": 1
+        }
+      ],
+      "purchased_at": "2026-12-06T10:00:00+08:00"
+    },
+    {
+      "order_id": "ORD-1008",
+      "customer_id": "CUST-001",
+      "status": "delivered",
+      "region": "SG",
+      "items": [
+        {
+          "item_id": "ITEM-1008-1",
+          "product_id": "HP-001",
+          "product_name": "Demo wireless headphones",
+          "category": "audio",
+          "quantity": 1
+        }
+      ],
+      "purchased_at": "2026-12-02T10:00:00+08:00",
+      "delivered_at": "2026-12-06T14:00:00+08:00"
+    }
+  ]
+}

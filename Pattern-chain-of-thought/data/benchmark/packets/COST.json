@@ -1,0 +1,63 @@
+{
+  "company": "COST",
+  "period": "2025-08-31",
+  "prior_period": "2024-09-01",
+  "unit": "USD millions",
+  "evidence": [
+    {
+      "id": "COST-CF",
+      "columns": [
+        "line",
+        "2025-08-31",
+        "2024-09-01"
+      ],
+      "rows": [
+        [
+          "Net income",
+          "8099",
+          "7367"
+        ],
+        [
+          "Depreciation and amortization",
+          "2426",
+          "2237"
+        ],
+        [
+          "Non-cash lease expense",
+          "303",
+          "315"
+        ],
+        [
+          "Stock-based compensation",
+          "860",
+          "818"
+        ],
+        [
+          "Impairment of assets and other non-cash operating activities, net",
+          "-117",
+          "-9"
+        ],
+        [
+          "Merchandise inventories",
+          "559",
+          "-2068"
+        ],
+        [
+          "Accounts payable",
+          "404",
+          "1938"
+        ],
+        [
+          "Other operating assets and liabilities, net",
+          "801",
+          "741"
+        ],
+        [
+          "Net cash provided by operating activities",
+          "13335",
+          "11339"
+        ]
+      ]
+    }
+  ]
+}

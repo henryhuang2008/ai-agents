@@ -1,0 +1,98 @@
+{
+  "company": "MSFT",
+  "period": "2025-06-30",
+  "prior_period": "2024-06-30",
+  "unit": "USD millions",
+  "evidence": [
+    {
+      "id": "MSFT-CF",
+      "columns": [
+        "line",
+        "2025-06-30",
+        "2024-06-30"
+      ],
+      "rows": [
+        [
+          "Net income",
+          "101832",
+          "88136"
+        ],
+        [
+          "Depreciation, amortization, and other",
+          "34153",
+          "22287"
+        ],
+        [
+          "Stock-based compensation expense",
+          "11974",
+          "10734"
+        ],
+        [
+          "Net recognized losses on investments and derivatives",
+          "609",
+          "305"
+        ],
+        [
+          "Deferred income taxes",
+          "-7056",
+          "-4738"
+        ],
+        [
+          "Accounts receivable",
+          "-10581",
+          "-7191"
+        ],
+        [
+          "Inventories",
+          "309",
+          "1284"
+        ],
+        [
+          "Other current assets",
+          "-3044",
+          "-1648"
+        ],
+        [
+          "Other long-term assets",
+          "-2950",
+          "-6817"
+        ],
+        [
+          "Accounts payable",
+          "569",
+          "3545"
+        ],
+        [
+          "Unearned revenue",
+          "5438",
+          "5348"
+        ],
+        [
+          "Income taxes",
+          "-38",
+          "1687"
+        ],
+        [
+          "Other current liabilities",
+          "5922",
+          "4867"
+        ],
+        [
+          "Other long-term liabilities",
+          "-975",
+          "749"
+        ],
+        [
+          "Net cash from operations",
+          "136162",
+          "118548"
+        ]
+      ]
+    },
+    {
+      "id": "MSFT-N1",
+      "text": "We expect existing cash, cash equivalents, short-term investments, cash flows from operations, and access to capital markets to continue to be sufficient to fund our operating activities and cash commitments for investing and financing activities, such as dividends, share repurchases, debt maturities, material capital expenditures, and the transition tax related to the Tax Cuts and Jobs Act (“TCJA”), for at least the next 12 months and thereafter for the foreseeable future.",
+      "source_id": ""
+    }
+  ]
+}

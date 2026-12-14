@@ -1,0 +1,778 @@
+{
+  "run_id": "20261212T124744Z-826e9c75",
+  "request": {
+    "goal": "Check the assumption that every hosted tier includes daily backups, comparing the historical and current backup policies.",
+    "audience": "A small Python engineering team",
+    "constraints": [],
+    "seed_urls": [],
+    "as_of": null
+  },
+  "source_mode": {
+    "mode": "fixture",
+    "as_of": "2026-12-01T00:00:00+00:00",
+    "notice": "Synthetic frozen research corpus; not current web research.",
+    "search_available": true,
+    "catalog": [
+      {
+        "url": "https://research.example/hosted",
+        "title": "Example Cloud hosted vector search operations",
+        "publisher": "Example Cloud (synthetic primary source)",
+        "published_at": "2026-11-01",
+        "unavailable": null
+      },
+      {
+        "url": "https://research.example/self-hosted",
+        "title": "Example Engine self-hosted deployment guide",
+        "publisher": "Example Engine (synthetic primary source)",
+        "published_at": "2026-11-03",
+        "unavailable": null
+      },
+      {
+        "url": "https://research.example/backups-legacy",
+        "title": "Example Cloud legacy automatic backup policy",
+        "publisher": "Example Cloud (synthetic historical primary source)",
+        "published_at": "2024-01-01",
+        "unavailable": null
+      },
+      {
+        "url": "https://research.example/backups-current",
+        "title": "Example Cloud current tier-specific backup policy",
+        "publisher": "Example Cloud (synthetic primary source)",
+        "published_at": "2026-11-20",
+        "unavailable": null
+      },
+      {
+        "url": "https://research.example/migration",
+        "title": "Example Engine migration and rollback checklist",
+        "publisher": "Example Engine (synthetic primary source)",
+        "published_at": "2026-10-15",
+        "unavailable": null
+      },
+      {
+        "url": "https://research.example/release",
+        "title": "Example Engine version two release notes",
+        "publisher": "Example Engine (synthetic primary source)",
+        "published_at": "2026-10-20",
+        "unavailable": null
+      },
+      {
+        "url": "https://research.example/tls",
+        "title": "Example platform TLS and credentials guide",
+        "publisher": "Example Platform (synthetic primary source)",
+        "published_at": "2026-09-10",
+        "unavailable": null
+      },
+      {
+        "url": "https://research.example/unavailable",
+        "title": "Unavailable independent performance study",
+        "publisher": "Example Lab (synthetic)",
+        "published_at": "2026-11-25",
+        "unavailable": true
+      }
+    ]
+  },
+  "plan": {
+    "revision": 2,
+    "assumptions": [
+      "The historical 2024 blanket claim is obsolete and must not be used as a basis for recommendations.",
+      "The frozen corpus (as_of 2026-12-01) is the authoritative evidence base; findings are not live-verified.",
+      "Tier-level backup differences (production vs. entry) are the primary decision factor for the team."
+    ],
+    "tasks": [
+      {
+        "task_id": "check-current",
+        "objective": "Verify the historical claim that every tier includes daily backups. Consult current policy and report material contradictions for replanning.",
+        "depends_on": [],
+        "required_inputs": [
+          "https://research.example/backups-current"
+        ],
+        "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+        "output_description": "Current policy evidence and contradiction",
+        "completion_criteria": "Fetch current policy and verify the blanket premise",
+        "deliverables": [
+          "current-facts"
+        ]
+      },
+      {
+        "task_id": "blanket-recommendation",
+        "objective": "Recommend hosted tiers assuming every tier has automatic backups",
+        "depends_on": [
+          "check-current"
+        ],
+        "required_inputs": [],
+        "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+        "output_description": "Recommendation assuming blanket backup coverage",
+        "completion_criteria": "Support the blanket assumption with current evidence",
+        "deliverables": [
+          "answer"
+        ]
+      },
+      {
+        "task_id": "tier-backup-matrix",
+        "objective": "Build a tier-by-tier backup comparison (coverage, automatic vs. customer-configured, restore implications) grounded in the current policy, without assuming blanket daily backups.",
+        "depends_on": [
+          "check-current"
+        ],
+        "required_inputs": [
+          "https://research.example/backups-current"
+        ],
+        "source_expectations": "Use only retrieved policy evidence; explicitly flag tiers not enumerated in the source as unknown rather than inferring coverage.",
+        "output_description": "Matrix mapping each documented tier to its backup behavior, with gaps (unlisted tiers) marked unknown.",
+        "completion_criteria": "Production and entry tiers are characterized with evidence citations; any undocumented tiers are labeled unknown rather than assumed covered.",
+        "deliverables": [
+          "tier-backup-matrix"
+        ]
+      },
+      {
+        "task_id": "tier-aware-recommendation",
+        "objective": "Recommend hosted tier selection for a small Python team using the tier-aware backup findings instead of the blanket assumption, noting operational-savings and restore tradeoffs.",
+        "depends_on": [
+          "tier-backup-matrix"
+        ],
+        "required_inputs": [
+          "tier-backup-matrix"
+        ],
+        "source_expectations": "Derive recommendations only from the tier matrix; do not assert backup coverage for tiers lacking evidence.",
+        "output_description": "Revised recommendation distinguishing assumptions, source claims, derived judgments, and unresolved questions per tier.",
+        "completion_criteria": "Recommendation cites the tier matrix, avoids the superseded blanket claim, and lists unresolved questions (e.g., unlisted tiers, restore requirements).",
+        "deliverables": [
+          "answer"
+        ]
+      }
+    ],
+    "required_deliverables": [
+      "answer"
+    ]
+  },
+  "plan_history": [
+    {
+      "before": {
+        "revision": 1,
+        "assumptions": [
+          "The historical statement may still apply; verify before recommending"
+        ],
+        "tasks": [
+          {
+            "task_id": "check-current",
+            "objective": "Verify the historical claim that every tier includes daily backups. Consult current policy and report material contradictions for replanning.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/backups-current"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Current policy evidence and contradiction",
+            "completion_criteria": "Fetch current policy and verify the blanket premise",
+            "deliverables": [
+              "current-facts"
+            ]
+          },
+          {
+            "task_id": "blanket-recommendation",
+            "objective": "Recommend hosted tiers assuming every tier has automatic backups",
+            "depends_on": [
+              "check-current"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Recommendation assuming blanket backup coverage",
+            "completion_criteria": "Support the blanket assumption with current evidence",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "after": {
+        "revision": 2,
+        "assumptions": [
+          "The historical 2024 blanket claim is obsolete and must not be used as a basis for recommendations.",
+          "The frozen corpus (as_of 2026-12-01) is the authoritative evidence base; findings are not live-verified.",
+          "Tier-level backup differences (production vs. entry) are the primary decision factor for the team."
+        ],
+        "tasks": [
+          {
+            "task_id": "check-current",
+            "objective": "Verify the historical claim that every tier includes daily backups. Consult current policy and report material contradictions for replanning.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/backups-current"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Current policy evidence and contradiction",
+            "completion_criteria": "Fetch current policy and verify the blanket premise",
+            "deliverables": [
+              "current-facts"
+            ]
+          },
+          {
+            "task_id": "blanket-recommendation",
+            "objective": "Recommend hosted tiers assuming every tier has automatic backups",
+            "depends_on": [
+              "check-current"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Recommendation assuming blanket backup coverage",
+            "completion_criteria": "Support the blanket assumption with current evidence",
+            "deliverables": [
+              "answer"
+            ]
+          },
+          {
+            "task_id": "tier-backup-matrix",
+            "objective": "Build a tier-by-tier backup comparison (coverage, automatic vs. customer-configured, restore implications) grounded in the current policy, without assuming blanket daily backups.",
+            "depends_on": [
+              "check-current"
+            ],
+            "required_inputs": [
+              "https://research.example/backups-current"
+            ],
+            "source_expectations": "Use only retrieved policy evidence; explicitly flag tiers not enumerated in the source as unknown rather than inferring coverage.",
+            "output_description": "Matrix mapping each documented tier to its backup behavior, with gaps (unlisted tiers) marked unknown.",
+            "completion_criteria": "Production and entry tiers are characterized with evidence citations; any undocumented tiers are labeled unknown rather than assumed covered.",
+            "deliverables": [
+              "tier-backup-matrix"
+            ]
+          },
+          {
+            "task_id": "tier-aware-recommendation",
+            "objective": "Recommend hosted tier selection for a small Python team using the tier-aware backup findings instead of the blanket assumption, noting operational-savings and restore tradeoffs.",
+            "depends_on": [
+              "tier-backup-matrix"
+            ],
+            "required_inputs": [
+              "tier-backup-matrix"
+            ],
+            "source_expectations": "Derive recommendations only from the tier matrix; do not assert backup coverage for tiers lacking evidence.",
+            "output_description": "Revised recommendation distinguishing assumptions, source claims, derived judgments, and unresolved questions per tier.",
+            "completion_criteria": "Recommendation cites the tier matrix, avoids the superseded blanket claim, and lists unresolved questions (e.g., unlisted tiers, restore requirements).",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "reason": "The accepted check-current evidence contradicts the blanket premise: automatic daily backups apply only to the production tier, entry tier needs customer-configured backups, and hosting does not guarantee backups on every tier. The old blanket-recommendation task is invalidated and replaced by a tier-aware recommendation that depends on a new tier-backup-matrix task grounded in the corrected evidence. The completed check-current definition is preserved unchanged.",
+      "superseded_task_ids": [
+        "blanket-recommendation"
+      ]
+    }
+  ],
+  "task_results": {
+    "check-current": {
+      "task_id": "check-current",
+      "status": "completed",
+      "summary": "The current 2026-11-20 Example Cloud backup policy contradicts the historical blanket claim that every tier includes daily backups: automatic daily backups apply only to the production tier, while the entry tier requires customer-configured backups, and hosted deployment does not guarantee automatic backups on every tier.",
+      "findings": [
+        {
+          "text": "Current policy supersedes the 2024 blanket backup statement.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Automatic daily backups are included only in the production tier; the entry tier requires customer-configured backups.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "A hosted deployment does not guarantee automatic backups on every tier; the selected tier and restore requirements should be compared before assuming operational savings.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        }
+      ],
+      "limitations": [
+        "Evidence is from a synthetic frozen corpus (as_of 2026-12-01), not live web research.",
+        "Only the current backup policy page was consulted; other tiers beyond production and entry are not enumerated."
+      ]
+    },
+    "tier-backup-matrix": {
+      "task_id": "tier-backup-matrix",
+      "status": "completed",
+      "summary": "The current policy documents only two tiers: production (automatic daily backups) and entry (customer-configured backups). No other tiers are enumerated, so any additional tiers are marked unknown rather than assumed covered.",
+      "findings": [
+        {
+          "text": "Production tier: backup behavior is automatic daily backups (included by the platform).",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Entry tier: backup behavior is customer-configured; automatic daily backups are not included, so the customer must set up backups and is responsible for restore readiness.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Gap: any tiers beyond production and entry are NOT enumerated in the current policy, so their backup coverage is unknown and should not be assumed to include automatic daily backups.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Restore caveat: selection of tier and restore requirements must be compared before assuming operational savings; hosted deployment does not guarantee automatic backups on every tier.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        }
+      ],
+      "limitations": [
+        "Evidence is from a synthetic frozen corpus (as_of 2026-12-01), not live web research.",
+        "Only production and entry tiers are characterized; other tiers are unknown because the source does not enumerate them.",
+        "The policy excerpt does not specify RPO/RTO values or restore procedures for either tier."
+      ]
+    },
+    "tier-aware-recommendation": {
+      "task_id": "tier-aware-recommendation",
+      "status": "completed",
+      "summary": "Using the tier-backup-matrix, recommend production tier for the small Python team if they want included automatic daily backups, or entry tier only with an explicit customer-configured backup and restore plan. The blanket assumption that hosted deployments include backups on every tier is superseded and must not be used. Operational savings are not automatic and must be weighed against restore requirements before choosing a tier.",
+      "findings": [
+        {
+          "text": "Assumption (not a source claim): the team is small, favors low operational overhead, and has not yet specified an RPO/RTO or restore procedure.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Source claim (via tier-backup-matrix): production tier includes automatic daily backups by the platform.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Source claim (via tier-backup-matrix): entry tier requires customer-configured backups; automatic daily backups are not included, so the customer owns backup setup and restore readiness.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Source claim: the current policy supersedes the 2024 blanket backup statement; a hosted deployment does not guarantee automatic backups on every tier.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Derived judgment: for this small Python team, production tier is the safer default when automatic, platform-managed daily backups are desired, reducing backup operations burden.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Derived judgment: entry tier is viable only if the team accepts responsibility for configuring backups and maintaining restore readiness; any operational savings from entry tier must be weighed against that added operational and restore burden.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Derived judgment: the superseded blanket claim (that hosted deployments include backups at all tiers) should not be used to justify tier choice; selection must compare tier and restore requirements before assuming operational savings.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Unresolved gap: tiers other than production and entry are not enumerated in the current policy, so backup coverage for any such tier is unknown and must not be assumed.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Unresolved question: the policy excerpt does not specify RPO/RTO values or restore procedures for either tier, so restore-time requirements must be confirmed separately before finalizing tier selection.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        }
+      ],
+      "limitations": [
+        "Evidence is from a synthetic frozen corpus (as_of 2026-12-01), not live web research.",
+        "Tier matrix characterizes only production and entry tiers; other tiers remain unknown.",
+        "No RPO/RTO or restore procedure values are provided, so restore tradeoffs cannot be quantified.",
+        "The team's size, budget, and restore requirements are assumptions, not confirmed inputs."
+      ]
+    }
+  },
+  "superseded_task_ids": [
+    "blanket-recommendation"
+  ],
+  "task_statuses": {
+    "check-current": "completed",
+    "blanket-recommendation": "superseded",
+    "tier-backup-matrix": "completed",
+    "tier-aware-recommendation": "completed"
+  },
+  "task_attempt_outputs": [
+    {
+      "task_id": "check-current",
+      "status": "completed",
+      "summary": "The current 2026-11-20 Example Cloud backup policy contradicts the historical blanket claim that every tier includes daily backups: automatic daily backups apply only to the production tier, while the entry tier requires customer-configured backups, and hosted deployment does not guarantee automatic backups on every tier.",
+      "findings": [
+        {
+          "text": "Current policy supersedes the 2024 blanket backup statement.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Automatic daily backups are included only in the production tier; the entry tier requires customer-configured backups.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "A hosted deployment does not guarantee automatic backups on every tier; the selected tier and restore requirements should be compared before assuming operational savings.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        }
+      ],
+      "limitations": [
+        "Evidence is from a synthetic frozen corpus (as_of 2026-12-01), not live web research.",
+        "Only the current backup policy page was consulted; other tiers beyond production and entry are not enumerated."
+      ]
+    },
+    {
+      "task_id": "tier-backup-matrix",
+      "status": "completed",
+      "summary": "The current policy documents only two tiers: production (automatic daily backups) and entry (customer-configured backups). No other tiers are enumerated, so any additional tiers are marked unknown rather than assumed covered.",
+      "findings": [
+        {
+          "text": "Production tier: backup behavior is automatic daily backups (included by the platform).",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Entry tier: backup behavior is customer-configured; automatic daily backups are not included, so the customer must set up backups and is responsible for restore readiness.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Gap: any tiers beyond production and entry are NOT enumerated in the current policy, so their backup coverage is unknown and should not be assumed to include automatic daily backups.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Restore caveat: selection of tier and restore requirements must be compared before assuming operational savings; hosted deployment does not guarantee automatic backups on every tier.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        }
+      ],
+      "limitations": [
+        "Evidence is from a synthetic frozen corpus (as_of 2026-12-01), not live web research.",
+        "Only production and entry tiers are characterized; other tiers are unknown because the source does not enumerate them.",
+        "The policy excerpt does not specify RPO/RTO values or restore procedures for either tier."
+      ]
+    },
+    {
+      "task_id": "tier-aware-recommendation",
+      "status": "completed",
+      "summary": "Using the tier-backup-matrix, recommend production tier for the small Python team if they want included automatic daily backups, or entry tier only with an explicit customer-configured backup and restore plan. The blanket assumption that hosted deployments include backups on every tier is superseded and must not be used. Operational savings are not automatic and must be weighed against restore requirements before choosing a tier.",
+      "findings": [
+        {
+          "text": "Assumption (not a source claim): the team is small, favors low operational overhead, and has not yet specified an RPO/RTO or restore procedure.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Source claim (via tier-backup-matrix): production tier includes automatic daily backups by the platform.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Source claim (via tier-backup-matrix): entry tier requires customer-configured backups; automatic daily backups are not included, so the customer owns backup setup and restore readiness.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Source claim: the current policy supersedes the 2024 blanket backup statement; a hosted deployment does not guarantee automatic backups on every tier.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Derived judgment: for this small Python team, production tier is the safer default when automatic, platform-managed daily backups are desired, reducing backup operations burden.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Derived judgment: entry tier is viable only if the team accepts responsibility for configuring backups and maintaining restore readiness; any operational savings from entry tier must be weighed against that added operational and restore burden.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Derived judgment: the superseded blanket claim (that hosted deployments include backups at all tiers) should not be used to justify tier choice; selection must compare tier and restore requirements before assuming operational savings.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Unresolved gap: tiers other than production and entry are not enumerated in the current policy, so backup coverage for any such tier is unknown and must not be assumed.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        },
+        {
+          "text": "Unresolved question: the policy excerpt does not specify RPO/RTO values or restore procedures for either tier, so restore-time requirements must be confirmed separately before finalizing tier selection.",
+          "evidence_ids": [
+            "evidence-1"
+          ]
+        }
+      ],
+      "limitations": [
+        "Evidence is from a synthetic frozen corpus (as_of 2026-12-01), not live web research.",
+        "Tier matrix characterizes only production and entry tiers; other tiers remain unknown.",
+        "No RPO/RTO or restore procedure values are provided, so restore tradeoffs cannot be quantified.",
+        "The team's size, budget, and restore requirements are assumptions, not confirmed inputs."
+      ]
+    }
+  ],
+  "historical_results": [],
+  "sources": {
+    "source-f37bcd066692": {
+      "source_id": "source-f37bcd066692",
+      "requested_url": "https://research.example/backups-current",
+      "url": "https://research.example/backups-current",
+      "title": "Example Cloud current tier-specific backup policy",
+      "publisher": "Example Cloud (synthetic primary source)",
+      "published_at": "2026-11-20",
+      "retrieved_at": "2026-12-01T00:00:00+00:00",
+      "content_hash": "8cb20023555fe345d5f2bd26852036f8141144251777d4f16f059747ba7a5b45",
+      "text": "The current policy supersedes the 2024 blanket backup statement. Automatic daily backups are included in the production tier, but the entry tier requires customer-configured backups. A hosted deployment does not guarantee automatic backups on every tier. Compare the selected tier and restore requirements before assuming operational savings.",
+      "source_mode": "fixture"
+    }
+  },
+  "evidence": {
+    "evidence-1": {
+      "evidence_id": "evidence-1",
+      "source_id": "source-f37bcd066692",
+      "task_id": "check-current",
+      "excerpt": "The current policy supersedes the 2024 blanket backup statement. Automatic daily backups are included in the production tier, but the entry tier requires customer-configured backups. A hosted deployment does not guarantee automatic backups on every tier. Compare the selected tier and restore requirements before assuming operational savings.",
+      "start": 0,
+      "end": 342
+    }
+  },
+  "roles": {
+    "planner": {
+      "route": "deepseek",
+      "model": "deepseek-chat"
+    },
+    "executor": {
+      "route": "deepseek",
+      "model": "deepseek-chat"
+    },
+    "reviewer": {
+      "route": "deepseek",
+      "model": "deepseek-chat"
+    },
+    "writer": {
+      "route": "deepseek",
+      "model": "deepseek-chat"
+    }
+  },
+  "counts": {
+    "model_calls": 9,
+    "tool_calls": 1,
+    "task_attempts": 3,
+    "revisions": 1,
+    "actions": {
+      "check-current": 2,
+      "tier-backup-matrix": 1,
+      "tier-aware-recommendation": 1
+    }
+  },
+  "model_usage": [
+    {
+      "role": "planner",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "repair": false,
+      "status": "valid",
+      "latency_seconds": 2.86,
+      "tokens": {
+        "input": 1874,
+        "output": 741,
+        "total": 2615
+      }
+    },
+    {
+      "role": "executor",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "repair": false,
+      "status": "valid",
+      "latency_seconds": 0.407,
+      "tokens": {
+        "input": 1680,
+        "output": 41,
+        "total": 1721
+      }
+    },
+    {
+      "role": "executor",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "repair": false,
+      "status": "valid",
+      "latency_seconds": 0.937,
+      "tokens": {
+        "input": 2262,
+        "output": 241,
+        "total": 2503
+      }
+    },
+    {
+      "role": "executor",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "repair": false,
+      "status": "valid",
+      "latency_seconds": 1.406,
+      "tokens": {
+        "input": 2302,
+        "output": 316,
+        "total": 2618
+      }
+    },
+    {
+      "role": "executor",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "repair": false,
+      "status": "valid",
+      "latency_seconds": 2.89,
+      "tokens": {
+        "input": 2392,
+        "output": 622,
+        "total": 3014
+      }
+    },
+    {
+      "role": "reviewer",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "repair": false,
+      "status": "valid",
+      "latency_seconds": 1.125,
+      "tokens": {
+        "input": 1982,
+        "output": 179,
+        "total": 2161
+      }
+    },
+    {
+      "role": "reviewer",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "repair": false,
+      "status": "valid",
+      "latency_seconds": 0.907,
+      "tokens": {
+        "input": 2748,
+        "output": 111,
+        "total": 2859
+      }
+    },
+    {
+      "role": "reviewer",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "repair": false,
+      "status": "valid",
+      "latency_seconds": 0.938,
+      "tokens": {
+        "input": 3368,
+        "output": 163,
+        "total": 3531
+      }
+    },
+    {
+      "role": "writer",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "repair": false,
+      "status": "valid",
+      "latency_seconds": 2.047,
+      "tokens": {
+        "input": 2404,
+        "output": 514,
+        "total": 2918
+      }
+    }
+  ],
+  "limits": {
+    "agent_max_tasks": 10,
+    "agent_max_actions_per_task": 12,
+    "agent_max_tool_calls": 12,
+    "agent_max_model_calls": 50,
+    "agent_max_plan_revisions": 3,
+    "agent_max_runtime_seconds": 180.0,
+    "agent_max_context_chars": 48000
+  },
+  "terminal_reason": "completed",
+  "brief": {
+    "status": "complete",
+    "title": "Hosted Tier Backup Assumption: Daily Backups Are Not Included on Every Tier",
+    "summary": "The assumption that every hosted tier includes daily backups is contradicted by the current Example Cloud backup policy. Automatic daily backups apply only to the production tier; the entry tier requires customer-configured backups. This is synthetic frozen research (as_of 2026-12-01), not current web verification.",
+    "findings": [
+      {
+        "text": "Current 2026-11-20 policy supersedes the 2024 blanket statement that every tier includes daily backups; a hosted deployment does not guarantee automatic backups on every tier.",
+        "evidence_ids": [
+          "evidence-1"
+        ]
+      },
+      {
+        "text": "Production tier includes automatic daily backups managed by the platform.",
+        "evidence_ids": [
+          "evidence-1"
+        ]
+      },
+      {
+        "text": "Entry tier requires customer-configured backups; the customer owns backup setup and restore readiness.",
+        "evidence_ids": [
+          "evidence-1"
+        ]
+      },
+      {
+        "text": "Tiers beyond production and entry are not enumerated in the current policy, so their backup coverage is unknown and must not be assumed covered.",
+        "evidence_ids": [
+          "evidence-1"
+        ]
+      },
+      {
+        "text": "The policy excerpt does not specify RPO/RTO values or restore procedures, so restore tradeoffs cannot be quantified.",
+        "evidence_ids": [
+          "evidence-1"
+        ]
+      }
+    ],
+    "recommendation": "Treat the 'every tier includes daily backups' assumption as superseded. Choose the production tier if the team wants included automatic daily backups; choose the entry tier only with an explicit customer-configured backup and restore plan, and weigh any cost savings against that added burden. Confirm RPO/RTO and restore procedures before finalizing the tier.",
+    "recommendation_evidence_ids": [
+      "evidence-1"
+    ],
+    "assumptions": [
+      "The team is small, favors low operational overhead, and has not yet specified an RPO/RTO or restore procedure (task output assumption, not a source claim).",
+      "All evidence derives from a synthetic frozen corpus as_of 2026-12-01; it reflects fixture data, not live sources."
+    ],
+    "gaps": [
+      "Tiers other than production and entry are not characterized in the policy, so their backup coverage is unknown.",
+      "No RPO/RTO values or restore procedures are provided for either tier.",
+      "The unavailable independent performance study could not be consulted.",
+      "No current web verification was performed; the 2024 blanket backup claim is outdated relative to the 2026 policy."
+    ]
+  }
+}

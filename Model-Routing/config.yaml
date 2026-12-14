@@ -1,0 +1,32 @@
+alias: rewrite-email
+
+model_list:
+  - model_name: rewrite-email
+    model_info:
+      id: deepseek
+    litellm_params:
+      model: deepseek/deepseek-v4-flash
+      api_key: os.environ/DEEPSEEK_API_KEY
+  - model_name: rewrite-email-groq
+    model_info:
+      id: groq
+    litellm_params:
+      model: groq/qwen/qwen3.8-27b
+      api_key: os.environ/GROQ_API_KEY
+
+router_settings:
+  cache_responses: false
+  timeout: 20
+  num_retries: 1
+  max_fallbacks: 1
+  fallbacks:
+    - rewrite-email: [rewrite-email-groq]
+  fallback_on_unsupported_params: false
+  retry_policy:
+    BadRequestErrorRetries: 0
+    AuthenticationErrorRetries: 0
+    ContentPolicyViolationErrorRetries: 0
+
+redaction:
+  email_placeholder: "[EMAIL]"
+  phone_placeholder: "[PHONE]"

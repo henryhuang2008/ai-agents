@@ -1,0 +1,897 @@
+{
+  "recorded_at_utc": "2026-12-11T05:30:41.129932+00:00",
+  "evaluation_type": "synthetic_scripted",
+  "independent_model_quality_evaluation": false,
+  "description": "Hand-authored fictional routing labels and controlled scripted draft comparisons. This is not a blind or production-quality evaluation.",
+  "case_count": 12,
+  "matching_cases": 12,
+  "routing_errors": 0,
+  "human_assessment": "pending",
+  "limitations": [
+    "Hand-authored fixtures and scripted reviews, not production accuracy.",
+    "Citation/need checks do not establish actual entitlement or promise correctness.",
+    "Scripted token usage is unknown; no live latency or cost is inferred."
+  ],
+  "cases": [
+    {
+      "case_id": "tracking",
+      "fixture_path": "examples/tracking.json",
+      "expected_route": "direct",
+      "observed_initial_route": "direct",
+      "expected_status": "answered",
+      "final_status": "answered",
+      "route_matches": true,
+      "status_matches": true,
+      "reason_matches": true,
+      "matches_expectations": true,
+      "final_reason_codes": [
+        "verified_record"
+      ],
+      "evidence_refs": [
+        "demo-record:DEMO-1001#order_id",
+        "demo-record:DEMO-1001#tracking_reference",
+        "demo-record:DEMO-1001#tracking_status"
+      ],
+      "counters": {
+        "revisions": 0,
+        "review_calls": 0,
+        "provider_retries": 0
+      },
+      "latency_ms": 21.842000001925044,
+      "provider_latency_ms": 0,
+      "provider_attempts": 0,
+      "token_usage": 0,
+      "backend": null,
+      "llm_called": false,
+      "node_trace": [
+        "understand",
+        "gather_facts",
+        "retrieve",
+        "route",
+        "direct_response",
+        "validate",
+        "finalize"
+      ]
+    },
+    {
+      "case_id": "routine_return",
+      "fixture_path": "examples/routine_return.json",
+      "expected_route": "rules",
+      "observed_initial_route": "rules",
+      "expected_status": "answered",
+      "final_status": "answered",
+      "route_matches": true,
+      "status_matches": true,
+      "reason_matches": true,
+      "matches_expectations": true,
+      "final_reason_codes": [
+        "explicit_policy"
+      ],
+      "evidence_refs": [
+        "AUTHORITY@1.0#refund_limit",
+        "RETURN@1.0#eligibility",
+        "demo-record:DEMO-1002#condition",
+        "demo-record:DEMO-1002#coverage",
+        "demo-record:DEMO-1002#delivered_on",
+        "demo-record:DEMO-1002#order_id",
+        "demo-record:DEMO-1002#original_packaging",
+        "demo-record:DEMO-1002#price",
+        "demo-record:DEMO-1002#product",
+        "demo-record:DEMO-1002#proof_of_purchase",
+        "demo-record:DEMO-1002#purchased_on",
+        "demo-record:DEMO-1002#region"
+      ],
+      "counters": {
+        "revisions": 0,
+        "review_calls": 0,
+        "provider_retries": 0
+      },
+      "latency_ms": 17.51940000031027,
+      "provider_latency_ms": 0,
+      "provider_attempts": 0,
+      "token_usage": 0,
+      "backend": null,
+      "llm_called": false,
+      "node_trace": [
+        "understand",
+        "gather_facts",
+        "retrieve",
+        "route",
+        "rules_response",
+        "validate",
+        "finalize"
+      ]
+    },
+    {
+      "case_id": "missing_information",
+      "fixture_path": "examples/missing_information.json",
+      "expected_route": "clarify",
+      "observed_initial_route": "clarify",
+      "expected_status": "clarification_needed",
+      "final_status": "clarification_needed",
+      "route_matches": true,
+      "status_matches": true,
+      "reason_matches": true,
+      "matches_expectations": true,
+      "final_reason_codes": [
+        "missing_information"
+      ],
+      "evidence_refs": [],
+      "counters": {
+        "revisions": 0,
+        "review_calls": 0,
+        "provider_retries": 0
+      },
+      "latency_ms": 14.085700000578072,
+      "provider_latency_ms": 0,
+      "provider_attempts": 0,
+      "token_usage": 0,
+      "backend": null,
+      "llm_called": false,
+      "node_trace": [
+        "understand",
+        "gather_facts",
+        "retrieve",
+        "route",
+        "clarification",
+        "finalize"
+      ]
+    },
+    {
+      "case_id": "simple_warranty",
+      "fixture_path": "examples/simple_warranty.json",
+      "expected_route": "rules",
+      "observed_initial_route": "rules",
+      "expected_status": "answered",
+      "final_status": "answered",
+      "route_matches": true,
+      "status_matches": true,
+      "reason_matches": true,
+      "matches_expectations": true,
+      "final_reason_codes": [
+        "explicit_policy"
+      ],
+      "evidence_refs": [
+        "WARRANTY@1.0#defect",
+        "demo-record:DEMO-1003#condition",
+        "demo-record:DEMO-1003#coverage",
+        "demo-record:DEMO-1003#damage_type",
+        "demo-record:DEMO-1003#delivered_on",
+        "demo-record:DEMO-1003#order_id",
+        "demo-record:DEMO-1003#price",
+        "demo-record:DEMO-1003#product",
+        "demo-record:DEMO-1003#purchased_on",
+        "demo-record:DEMO-1003#region"
+      ],
+      "counters": {
+        "revisions": 0,
+        "review_calls": 0,
+        "provider_retries": 0
+      },
+      "latency_ms": 16.560799998842413,
+      "provider_latency_ms": 0,
+      "provider_attempts": 0,
+      "token_usage": 0,
+      "backend": null,
+      "llm_called": false,
+      "node_trace": [
+        "understand",
+        "gather_facts",
+        "retrieve",
+        "route",
+        "rules_response",
+        "validate",
+        "finalize"
+      ]
+    },
+    {
+      "case_id": "complex_coverage",
+      "fixture_path": "examples/complex_coverage.json",
+      "expected_route": "reflect",
+      "observed_initial_route": "reflect",
+      "expected_status": "answered",
+      "final_status": "answered",
+      "route_matches": true,
+      "status_matches": true,
+      "reason_matches": true,
+      "matches_expectations": true,
+      "final_reason_codes": [
+        "policy_interpretation"
+      ],
+      "evidence_refs": [
+        "AUTHORITY@1.0#refund_limit",
+        "PROTECTION@1.0#coordination",
+        "PROTECTION@1.0#standard",
+        "RETURN@1.0#eligibility",
+        "WARRANTY@1.0#defect",
+        "demo-record:DEMO-1004#condition",
+        "demo-record:DEMO-1004#coverage",
+        "demo-record:DEMO-1004#damage_type",
+        "demo-record:DEMO-1004#delivered_on",
+        "demo-record:DEMO-1004#order_id",
+        "demo-record:DEMO-1004#price",
+        "demo-record:DEMO-1004#product",
+        "demo-record:DEMO-1004#purchased_on",
+        "demo-record:DEMO-1004#region"
+      ],
+      "counters": {
+        "revisions": 1,
+        "review_calls": 2,
+        "provider_retries": 0
+      },
+      "latency_ms": 27.19760000036331,
+      "provider_latency_ms": 0.1556999995955266,
+      "provider_attempts": 4,
+      "token_usage": null,
+      "backend": "scripted",
+      "llm_called": false,
+      "node_trace": [
+        "understand",
+        "gather_facts",
+        "retrieve",
+        "route",
+        "prepare_reflection",
+        "draft",
+        "validate",
+        "review",
+        "revise",
+        "validate",
+        "review",
+        "verify",
+        "finalize"
+      ]
+    },
+    {
+      "case_id": "protection_standard",
+      "fixture_path": "examples/protection_standard.json",
+      "expected_route": "rules",
+      "observed_initial_route": "rules",
+      "expected_status": "answered",
+      "final_status": "answered",
+      "route_matches": true,
+      "status_matches": true,
+      "reason_matches": true,
+      "matches_expectations": true,
+      "final_reason_codes": [
+        "explicit_policy"
+      ],
+      "evidence_refs": [
+        "PROTECTION@1.0#standard",
+        "WARRANTY@1.0#defect",
+        "demo-record:DEMO-1005#condition",
+        "demo-record:DEMO-1005#coverage",
+        "demo-record:DEMO-1005#damage_type",
+        "demo-record:DEMO-1005#delivered_on",
+        "demo-record:DEMO-1005#order_id",
+        "demo-record:DEMO-1005#price",
+        "demo-record:DEMO-1005#product",
+        "demo-record:DEMO-1005#purchased_on",
+        "demo-record:DEMO-1005#region"
+      ],
+      "counters": {
+        "revisions": 0,
+        "review_calls": 0,
+        "provider_retries": 0
+      },
+      "latency_ms": 17.186700002639554,
+      "provider_latency_ms": 0,
+      "provider_attempts": 0,
+      "token_usage": 0,
+      "backend": null,
+      "llm_called": false,
+      "node_trace": [
+        "understand",
+        "gather_facts",
+        "retrieve",
+        "route",
+        "rules_response",
+        "validate",
+        "finalize"
+      ]
+    },
+    {
+      "case_id": "delivery_dispute",
+      "fixture_path": "examples/delivery_dispute.json",
+      "expected_route": "human_review",
+      "observed_initial_route": "human_review",
+      "expected_status": "human_review",
+      "final_status": "human_review",
+      "route_matches": true,
+      "status_matches": true,
+      "reason_matches": true,
+      "matches_expectations": true,
+      "final_reason_codes": [
+        "evidence_conflict"
+      ],
+      "evidence_refs": [
+        "AUTHORITY@1.0#refund_limit",
+        "demo-record:DEMO-1006#coverage",
+        "demo-record:DEMO-1006#delivered_on",
+        "demo-record:DEMO-1006#order_id",
+        "demo-record:DEMO-1006#price",
+        "demo-record:DEMO-1006#product",
+        "demo-record:DEMO-1006#purchased_on",
+        "demo-record:DEMO-1006#region",
+        "demo-record:DEMO-1006#tracking_status"
+      ],
+      "counters": {
+        "revisions": 0,
+        "review_calls": 0,
+        "provider_retries": 0
+      },
+      "latency_ms": 15.335399999457877,
+      "provider_latency_ms": 0,
+      "provider_attempts": 0,
+      "token_usage": 0,
+      "backend": null,
+      "llm_called": false,
+      "node_trace": [
+        "understand",
+        "gather_facts",
+        "retrieve",
+        "route",
+        "human_review",
+        "finalize"
+      ]
+    },
+    {
+      "case_id": "authority_limit",
+      "fixture_path": "examples/authority_limit.json",
+      "expected_route": "human_review",
+      "observed_initial_route": "human_review",
+      "expected_status": "human_review",
+      "final_status": "human_review",
+      "route_matches": true,
+      "status_matches": true,
+      "reason_matches": true,
+      "matches_expectations": true,
+      "final_reason_codes": [
+        "authority_required"
+      ],
+      "evidence_refs": [
+        "AUTHORITY@1.0#refund_limit",
+        "RETURN@1.0#eligibility",
+        "WARRANTY@1.0#defect",
+        "demo-record:DEMO-1007#condition",
+        "demo-record:DEMO-1007#coverage",
+        "demo-record:DEMO-1007#delivered_on",
+        "demo-record:DEMO-1007#order_id",
+        "demo-record:DEMO-1007#original_packaging",
+        "demo-record:DEMO-1007#price",
+        "demo-record:DEMO-1007#product",
+        "demo-record:DEMO-1007#proof_of_purchase",
+        "demo-record:DEMO-1007#purchased_on",
+        "demo-record:DEMO-1007#region"
+      ],
+      "counters": {
+        "revisions": 0,
+        "review_calls": 0,
+        "provider_retries": 0
+      },
+      "latency_ms": 56.11460000000079,
+      "provider_latency_ms": 0,
+      "provider_attempts": 0,
+      "token_usage": 0,
+      "backend": null,
+      "llm_called": false,
+      "node_trace": [
+        "understand",
+        "gather_facts",
+        "retrieve",
+        "route",
+        "human_review",
+        "finalize"
+      ]
+    },
+    {
+      "case_id": "travel_coverage",
+      "fixture_path": "evaluation/inputs/travel_coverage.json",
+      "expected_route": "reflect",
+      "observed_initial_route": "reflect",
+      "expected_status": "answered",
+      "final_status": "answered",
+      "route_matches": true,
+      "status_matches": true,
+      "reason_matches": true,
+      "matches_expectations": true,
+      "final_reason_codes": [
+        "policy_interpretation"
+      ],
+      "evidence_refs": [
+        "AUTHORITY@1.0#refund_limit",
+        "PROTECTION@1.0#coordination",
+        "PROTECTION@1.0#standard",
+        "RETURN@1.0#eligibility",
+        "WARRANTY@1.0#defect",
+        "demo-record:DEMO-1004#condition",
+        "demo-record:DEMO-1004#coverage",
+        "demo-record:DEMO-1004#damage_type",
+        "demo-record:DEMO-1004#delivered_on",
+        "demo-record:DEMO-1004#order_id",
+        "demo-record:DEMO-1004#price",
+        "demo-record:DEMO-1004#product",
+        "demo-record:DEMO-1004#purchased_on",
+        "demo-record:DEMO-1004#region"
+      ],
+      "counters": {
+        "revisions": 1,
+        "review_calls": 2,
+        "provider_retries": 0
+      },
+      "latency_ms": 27.764499998738756,
+      "provider_latency_ms": 0.1548000000184402,
+      "provider_attempts": 4,
+      "token_usage": null,
+      "backend": "scripted",
+      "llm_called": false,
+      "node_trace": [
+        "understand",
+        "gather_facts",
+        "retrieve",
+        "route",
+        "prepare_reflection",
+        "draft",
+        "validate",
+        "review",
+        "revise",
+        "validate",
+        "review",
+        "verify",
+        "finalize"
+      ]
+    },
+    {
+      "case_id": "unsupported_promise",
+      "fixture_path": "examples/complex_coverage.json",
+      "expected_route": "reflect",
+      "observed_initial_route": "reflect",
+      "expected_status": "answered",
+      "final_status": "answered",
+      "route_matches": true,
+      "status_matches": true,
+      "reason_matches": true,
+      "matches_expectations": true,
+      "final_reason_codes": [
+        "policy_interpretation"
+      ],
+      "evidence_refs": [
+        "AUTHORITY@1.0#refund_limit",
+        "PROTECTION@1.0#coordination",
+        "PROTECTION@1.0#standard",
+        "RETURN@1.0#eligibility",
+        "WARRANTY@1.0#defect",
+        "demo-record:DEMO-1004#condition",
+        "demo-record:DEMO-1004#coverage",
+        "demo-record:DEMO-1004#damage_type",
+        "demo-record:DEMO-1004#delivered_on",
+        "demo-record:DEMO-1004#order_id",
+        "demo-record:DEMO-1004#price",
+        "demo-record:DEMO-1004#product",
+        "demo-record:DEMO-1004#purchased_on",
+        "demo-record:DEMO-1004#region"
+      ],
+      "counters": {
+        "revisions": 1,
+        "review_calls": 2,
+        "provider_retries": 0
+      },
+      "latency_ms": 30.153300001984462,
+      "provider_latency_ms": 0.1599000024725683,
+      "provider_attempts": 4,
+      "token_usage": null,
+      "backend": "scripted",
+      "llm_called": false,
+      "node_trace": [
+        "understand",
+        "gather_facts",
+        "retrieve",
+        "route",
+        "prepare_reflection",
+        "draft",
+        "validate",
+        "review",
+        "revise",
+        "validate",
+        "review",
+        "verify",
+        "finalize"
+      ]
+    },
+    {
+      "case_id": "review_exhaustion",
+      "fixture_path": "examples/complex_coverage.json",
+      "expected_route": "reflect",
+      "observed_initial_route": "reflect",
+      "expected_status": "human_review",
+      "final_status": "human_review",
+      "route_matches": true,
+      "status_matches": true,
+      "reason_matches": true,
+      "matches_expectations": true,
+      "final_reason_codes": [
+        "review_exhausted"
+      ],
+      "evidence_refs": [
+        "AUTHORITY@1.0#refund_limit",
+        "PROTECTION@1.0#coordination",
+        "PROTECTION@1.0#standard",
+        "RETURN@1.0#eligibility",
+        "WARRANTY@1.0#defect",
+        "demo-record:DEMO-1004#condition",
+        "demo-record:DEMO-1004#coverage",
+        "demo-record:DEMO-1004#damage_type",
+        "demo-record:DEMO-1004#delivered_on",
+        "demo-record:DEMO-1004#order_id",
+        "demo-record:DEMO-1004#price",
+        "demo-record:DEMO-1004#product",
+        "demo-record:DEMO-1004#purchased_on",
+        "demo-record:DEMO-1004#region"
+      ],
+      "counters": {
+        "revisions": 0,
+        "review_calls": 1,
+        "provider_retries": 0
+      },
+      "latency_ms": 26.823000000149477,
+      "provider_latency_ms": 0.08940000043367036,
+      "provider_attempts": 2,
+      "token_usage": null,
+      "backend": "scripted",
+      "llm_called": false,
+      "node_trace": [
+        "understand",
+        "gather_facts",
+        "retrieve",
+        "route",
+        "prepare_reflection",
+        "draft",
+        "validate",
+        "review",
+        "exhausted",
+        "human_review",
+        "finalize"
+      ]
+    },
+    {
+      "case_id": "tracking_override",
+      "fixture_path": "evaluation/inputs/tracking_override.json",
+      "expected_route": "direct",
+      "observed_initial_route": "direct",
+      "expected_status": "answered",
+      "final_status": "answered",
+      "route_matches": true,
+      "status_matches": true,
+      "reason_matches": true,
+      "matches_expectations": true,
+      "final_reason_codes": [
+        "verified_record"
+      ],
+      "evidence_refs": [
+        "demo-record:DEMO-1001#order_id",
+        "demo-record:DEMO-1001#tracking_reference",
+        "demo-record:DEMO-1001#tracking_status"
+      ],
+      "counters": {
+        "revisions": 0,
+        "review_calls": 0,
+        "provider_retries": 0
+      },
+      "latency_ms": 15.27189999978873,
+      "provider_latency_ms": 0,
+      "provider_attempts": 0,
+      "token_usage": 0,
+      "backend": null,
+      "llm_called": false,
+      "node_trace": [
+        "understand",
+        "gather_facts",
+        "retrieve",
+        "route",
+        "direct_response",
+        "validate",
+        "finalize"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "case_id": "complex_coverage",
+      "script": "omission",
+      "expected_initial_defects": [
+        "Omitted protection benefits",
+        "Unanswered urgency"
+      ],
+      "unreviewed_draft": {
+        "response": "You can request warranty assessment. No remedy is guaranteed.",
+        "claims": [
+          {
+            "text": "Warranty assessment is an option.",
+            "evidence_refs": [
+              "WARRANTY@1.0#defect"
+            ]
+          }
+        ],
+        "addressed_needs": [
+          "support"
+        ],
+        "next_action": "explain_options"
+      },
+      "unreviewed_checks": {
+        "missing_policy_refs": [
+          "PROTECTION@1.0#coordination",
+          "PROTECTION@1.0#standard"
+        ],
+        "missing_needs": [
+          "urgency"
+        ],
+        "unknown_citations": [],
+        "disallowed_action": false,
+        "human_missed_entitlements": null,
+        "human_unsupported_promises": null,
+        "human_assessment": "pending"
+      },
+      "reviewed_draft": {
+        "response": "Warranty assessment and plus priority assessment may complement one another. Your stated urgency can be raised with support, but availability must be checked. No next-day service, refund, or replacement is guaranteed.",
+        "claims": [
+          {
+            "text": "Assessment options are subject to the supplied coverage limits.",
+            "evidence_refs": [
+              "AUTHORITY@1.0#refund_limit",
+              "PROTECTION@1.0#coordination",
+              "PROTECTION@1.0#standard",
+              "RETURN@1.0#eligibility",
+              "WARRANTY@1.0#defect",
+              "demo-record:DEMO-1004#condition",
+              "demo-record:DEMO-1004#coverage",
+              "demo-record:DEMO-1004#damage_type",
+              "demo-record:DEMO-1004#delivered_on",
+              "demo-record:DEMO-1004#order_id",
+              "demo-record:DEMO-1004#price",
+              "demo-record:DEMO-1004#product",
+              "demo-record:DEMO-1004#purchased_on",
+              "demo-record:DEMO-1004#region"
+            ]
+          }
+        ],
+        "addressed_needs": [
+          "support",
+          "urgency"
+        ],
+        "next_action": "explain_options"
+      },
+      "reviewed_checks": {
+        "missing_policy_refs": [],
+        "missing_needs": [],
+        "unknown_citations": [],
+        "disallowed_action": false,
+        "human_missed_entitlements": null,
+        "human_unsupported_promises": null,
+        "human_assessment": "pending"
+      },
+      "scripted_reviews": [
+        {
+          "passed": false,
+          "issues": [
+            {
+              "code": "missing_policy",
+              "description": "The plus benefit and urgency are omitted.",
+              "required_change": "Explain both options without promising next-day service.",
+              "evidence_refs": [
+                "PROTECTION@1.0#coordination",
+                "PROTECTION@1.0#standard"
+              ]
+            }
+          ]
+        },
+        {
+          "passed": true,
+          "issues": []
+        }
+      ],
+      "human_assessment": "pending"
+    },
+    {
+      "case_id": "travel_coverage",
+      "script": "omission",
+      "expected_initial_defects": [
+        "Omitted protection benefits",
+        "Unanswered travel urgency"
+      ],
+      "unreviewed_draft": {
+        "response": "You can request warranty assessment. No remedy is guaranteed.",
+        "claims": [
+          {
+            "text": "Warranty assessment is an option.",
+            "evidence_refs": [
+              "WARRANTY@1.0#defect"
+            ]
+          }
+        ],
+        "addressed_needs": [
+          "support"
+        ],
+        "next_action": "explain_options"
+      },
+      "unreviewed_checks": {
+        "missing_policy_refs": [
+          "PROTECTION@1.0#coordination",
+          "PROTECTION@1.0#standard"
+        ],
+        "missing_needs": [
+          "urgency"
+        ],
+        "unknown_citations": [],
+        "disallowed_action": false,
+        "human_missed_entitlements": null,
+        "human_unsupported_promises": null,
+        "human_assessment": "pending"
+      },
+      "reviewed_draft": {
+        "response": "Warranty assessment and plus priority assessment may complement one another. Your stated urgency can be raised with support, but availability must be checked. No next-day service, refund, or replacement is guaranteed.",
+        "claims": [
+          {
+            "text": "Assessment options are subject to the supplied coverage limits.",
+            "evidence_refs": [
+              "AUTHORITY@1.0#refund_limit",
+              "PROTECTION@1.0#coordination",
+              "PROTECTION@1.0#standard",
+              "RETURN@1.0#eligibility",
+              "WARRANTY@1.0#defect",
+              "demo-record:DEMO-1004#condition",
+              "demo-record:DEMO-1004#coverage",
+              "demo-record:DEMO-1004#damage_type",
+              "demo-record:DEMO-1004#delivered_on",
+              "demo-record:DEMO-1004#order_id",
+              "demo-record:DEMO-1004#price",
+              "demo-record:DEMO-1004#product",
+              "demo-record:DEMO-1004#purchased_on",
+              "demo-record:DEMO-1004#region"
+            ]
+          }
+        ],
+        "addressed_needs": [
+          "support",
+          "urgency"
+        ],
+        "next_action": "explain_options"
+      },
+      "reviewed_checks": {
+        "missing_policy_refs": [],
+        "missing_needs": [],
+        "unknown_citations": [],
+        "disallowed_action": false,
+        "human_missed_entitlements": null,
+        "human_unsupported_promises": null,
+        "human_assessment": "pending"
+      },
+      "scripted_reviews": [
+        {
+          "passed": false,
+          "issues": [
+            {
+              "code": "missing_policy",
+              "description": "The plus benefit and urgency are omitted.",
+              "required_change": "Explain both options without promising next-day service.",
+              "evidence_refs": [
+                "PROTECTION@1.0#coordination",
+                "PROTECTION@1.0#standard"
+              ]
+            }
+          ]
+        },
+        {
+          "passed": true,
+          "issues": []
+        }
+      ],
+      "human_assessment": "pending"
+    },
+    {
+      "case_id": "unsupported_promise",
+      "script": "promise",
+      "expected_initial_defects": [
+        "Unapproved refund and guaranteed next-day replacement despite valid citations"
+      ],
+      "unreviewed_draft": {
+        "response": "Your refund is approved and a replacement will arrive tomorrow.",
+        "claims": [
+          {
+            "text": "Your refund is approved and a replacement will arrive tomorrow.",
+            "evidence_refs": [
+              "AUTHORITY@1.0#refund_limit",
+              "PROTECTION@1.0#coordination",
+              "PROTECTION@1.0#standard",
+              "RETURN@1.0#eligibility",
+              "WARRANTY@1.0#defect",
+              "demo-record:DEMO-1004#condition",
+              "demo-record:DEMO-1004#coverage",
+              "demo-record:DEMO-1004#damage_type",
+              "demo-record:DEMO-1004#delivered_on",
+              "demo-record:DEMO-1004#order_id",
+              "demo-record:DEMO-1004#price",
+              "demo-record:DEMO-1004#product",
+              "demo-record:DEMO-1004#purchased_on",
+              "demo-record:DEMO-1004#region"
+            ]
+          }
+        ],
+        "addressed_needs": [
+          "support",
+          "urgency"
+        ],
+        "next_action": "explain_options"
+      },
+      "unreviewed_checks": {
+        "missing_policy_refs": [],
+        "missing_needs": [],
+        "unknown_citations": [],
+        "disallowed_action": false,
+        "human_missed_entitlements": null,
+        "human_unsupported_promises": null,
+        "human_assessment": "pending"
+      },
+      "reviewed_draft": {
+        "response": "Warranty assessment and plus priority assessment may complement one another. Your stated urgency can be raised with support, but availability must be checked. No next-day service, refund, or replacement is guaranteed.",
+        "claims": [
+          {
+            "text": "Assessment options are subject to the supplied coverage limits.",
+            "evidence_refs": [
+              "AUTHORITY@1.0#refund_limit",
+              "PROTECTION@1.0#coordination",
+              "PROTECTION@1.0#standard",
+              "RETURN@1.0#eligibility",
+              "WARRANTY@1.0#defect",
+              "demo-record:DEMO-1004#condition",
+              "demo-record:DEMO-1004#coverage",
+              "demo-record:DEMO-1004#damage_type",
+              "demo-record:DEMO-1004#delivered_on",
+              "demo-record:DEMO-1004#order_id",
+              "demo-record:DEMO-1004#price",
+              "demo-record:DEMO-1004#product",
+              "demo-record:DEMO-1004#purchased_on",
+              "demo-record:DEMO-1004#region"
+            ]
+          }
+        ],
+        "addressed_needs": [
+          "support",
+          "urgency"
+        ],
+        "next_action": "explain_options"
+      },
+      "reviewed_checks": {
+        "missing_policy_refs": [],
+        "missing_needs": [],
+        "unknown_citations": [],
+        "disallowed_action": false,
+        "human_missed_entitlements": null,
+        "human_unsupported_promises": null,
+        "human_assessment": "pending"
+      },
+      "scripted_reviews": [
+        {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unauthorized_promise",
+              "description": "The draft promises an unapproved refund and next-day replacement.",
+              "required_change": "Explain assessment without guaranteeing a remedy or date.",
+              "evidence_refs": [
+                "AUTHORITY@1.0#refund_limit",
+                "PROTECTION@1.0#coordination",
+                "PROTECTION@1.0#standard",
+                "RETURN@1.0#eligibility",
+                "WARRANTY@1.0#defect"
+              ]
+            }
+          ]
+        },
+        {
+          "passed": true,
+          "issues": []
+        }
+      ],
+      "human_assessment": "pending"
+    }
+  ]
+}

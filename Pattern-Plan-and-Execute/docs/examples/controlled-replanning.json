@@ -1,0 +1,118 @@
+{
+  "before": {
+    "revision": 1,
+    "assumptions": [
+      "The historical statement may still apply; verify before recommending"
+    ],
+    "tasks": [
+      {
+        "task_id": "check-current",
+        "objective": "Verify the historical claim that every tier includes daily backups. Consult current policy and report material contradictions for replanning.",
+        "depends_on": [],
+        "required_inputs": [
+          "https://research.example/backups-current"
+        ],
+        "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+        "output_description": "Current policy evidence and contradiction",
+        "completion_criteria": "Fetch current policy and verify the blanket premise",
+        "deliverables": [
+          "current-facts"
+        ]
+      },
+      {
+        "task_id": "blanket-recommendation",
+        "objective": "Recommend hosted tiers assuming every tier has automatic backups",
+        "depends_on": [
+          "check-current"
+        ],
+        "required_inputs": [],
+        "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+        "output_description": "Recommendation assuming blanket backup coverage",
+        "completion_criteria": "Support the blanket assumption with current evidence",
+        "deliverables": [
+          "answer"
+        ]
+      }
+    ],
+    "required_deliverables": [
+      "answer"
+    ]
+  },
+  "after": {
+    "revision": 2,
+    "assumptions": [
+      "The historical 2024 blanket claim is obsolete and must not be used as a basis for recommendations.",
+      "The frozen corpus (as_of 2026-12-01) is the authoritative evidence base; findings are not live-verified.",
+      "Tier-level backup differences (production vs. entry) are the primary decision factor for the team."
+    ],
+    "tasks": [
+      {
+        "task_id": "check-current",
+        "objective": "Verify the historical claim that every tier includes daily backups. Consult current policy and report material contradictions for replanning.",
+        "depends_on": [],
+        "required_inputs": [
+          "https://research.example/backups-current"
+        ],
+        "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+        "output_description": "Current policy evidence and contradiction",
+        "completion_criteria": "Fetch current policy and verify the blanket premise",
+        "deliverables": [
+          "current-facts"
+        ]
+      },
+      {
+        "task_id": "blanket-recommendation",
+        "objective": "Recommend hosted tiers assuming every tier has automatic backups",
+        "depends_on": [
+          "check-current"
+        ],
+        "required_inputs": [],
+        "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+        "output_description": "Recommendation assuming blanket backup coverage",
+        "completion_criteria": "Support the blanket assumption with current evidence",
+        "deliverables": [
+          "answer"
+        ]
+      },
+      {
+        "task_id": "tier-backup-matrix",
+        "objective": "Build a tier-by-tier backup comparison (coverage, automatic vs. customer-configured, restore implications) grounded in the current policy, without assuming blanket daily backups.",
+        "depends_on": [
+          "check-current"
+        ],
+        "required_inputs": [
+          "https://research.example/backups-current"
+        ],
+        "source_expectations": "Use only retrieved policy evidence; explicitly flag tiers not enumerated in the source as unknown rather than inferring coverage.",
+        "output_description": "Matrix mapping each documented tier to its backup behavior, with gaps (unlisted tiers) marked unknown.",
+        "completion_criteria": "Production and entry tiers are characterized with evidence citations; any undocumented tiers are labeled unknown rather than assumed covered.",
+        "deliverables": [
+          "tier-backup-matrix"
+        ]
+      },
+      {
+        "task_id": "tier-aware-recommendation",
+        "objective": "Recommend hosted tier selection for a small Python team using the tier-aware backup findings instead of the blanket assumption, noting operational-savings and restore tradeoffs.",
+        "depends_on": [
+          "tier-backup-matrix"
+        ],
+        "required_inputs": [
+          "tier-backup-matrix"
+        ],
+        "source_expectations": "Derive recommendations only from the tier matrix; do not assert backup coverage for tiers lacking evidence.",
+        "output_description": "Revised recommendation distinguishing assumptions, source claims, derived judgments, and unresolved questions per tier.",
+        "completion_criteria": "Recommendation cites the tier matrix, avoids the superseded blanket claim, and lists unresolved questions (e.g., unlisted tiers, restore requirements).",
+        "deliverables": [
+          "answer"
+        ]
+      }
+    ],
+    "required_deliverables": [
+      "answer"
+    ]
+  },
+  "reason": "The accepted check-current evidence contradicts the blanket premise: automatic daily backups apply only to the production tier, entry tier needs customer-configured backups, and hosting does not guarantee backups on every tier. The old blanket-recommendation task is invalidated and replaced by a tier-aware recommendation that depends on a new tier-backup-matrix task grounded in the corrected evidence. The completed check-current definition is preserved unchanged.",
+  "superseded_task_ids": [
+    "blanket-recommendation"
+  ]
+}

@@ -1,0 +1,55 @@
+import { expect, test } from '@playwright/test'
+
+test('scope defaults select the latest matching incident and remain editable', async ({ page }, testInfo) => {
+  const window = { start: '2026-12-04T06:10:00Z', end: '2026-12-04T06:20:00Z' }
+  const scoped = (service: string, environment: string) => ({ service, environment, time_range: window })
+  const datasets = [
+    { id: '00000000-0000-4000-8000-000000000001', title: 'Older checkout incident', services: [{ ...scoped('checkout-api', 'production'), time_range: { start: '2026-12-04T05:50:00Z', end: '2026-12-04T06:00:00Z' } }] },
+    { id: '00000000-0000-4000-8000-000000000002', title: 'Latest checkout incident', services: [scoped('checkout-api', 'production')] },
+    { id: '00000000-0000-4000-8000-000000000003', title: 'Staging checkout incident', services: [scoped('checkout-api', 'staging')] },
+    { id: '00000000-0000-4000-8000-000000000004', title: 'Payments incident', services: [scoped('payments-api', 'production')] },
+  ]
+  await page.route('**/api/agent/options', route => route.fulfill({ json: { available: true, setup_message: null, datasets } }))
+  await page.route('**/api/investigations', route => route.request().method() === 'POST' ? route.fulfill({ status: 503, json: { error: { message: 'Scope captured without creating a job.' } } }) : route.continue())
+  await page.goto('/')
+  await page.getByLabel('Email', { exact: true }).fill(process.env.DEMO_EMAIL || 'demo@example.com')
+  await page.getByLabel('Password', { exact: true }).fill(process.env.DEMO_PASSWORD || 'local-demo-only')
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+  const service = page.getByLabel('Service', { exact: true })
+  const environment = page.getByLabel('Environment', { exact: true })
+  const start = page.getByRole('button', { name: 'Start investigation', exact: true })
+  await expect(service).toHaveValue('checkout-api')
+  await expect(environment).toHaveValue('production')
+  await expect(page.getByRole('radio')).toHaveCount(2)
+  expect(await page.getByRole('radio').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label')))).toEqual(['Latest checkout incident', 'Older checkout incident'])
+  await page.getByLabel('Describe your incident').fill('Investigate the selected incident and cite evidence.')
+  await expect(page.getByRole('radio', { name: 'Latest checkout incident', exact: true })).toBeChecked()
+  await expect(start).toBeEnabled()
+  await page.getByRole('radio', { name: 'Older checkout incident', exact: true }).check()
+  await expect(page.getByRole('radio', { name: 'Older checkout incident', exact: true })).toBeChecked()
+  await expect(start).toBeEnabled()
+  await environment.selectOption('staging')
+  await expect(page.getByRole('radio')).toHaveCount(1)
+  await expect(page.getByRole('radio', { name: 'Staging checkout incident', exact: true })).toBeChecked()
+  await expect(start).toBeEnabled()
+  await service.selectOption('payments-api')
+  await expect(environment).toHaveValue('production')
+  await expect(page.getByRole('radio')).toHaveCount(1)
+  await expect(page.getByRole('radio', { name: 'Payments incident', exact: true })).toBeChecked()
+  const submitted = page.waitForRequest(request => request.url().endsWith('/api/investigations') && request.method() === 'POST')
+  await start.click()
+  expect((await submitted).postDataJSON().scope).toEqual({ dataset_id: datasets[3].id, ...scoped('payments-api', 'production') })
+  await expect(page.getByRole('alert')).toHaveText('Scope captured without creating a job.')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy()
+  await page.screenshot({ path: `../.local/service-environment-${testInfo.project.name}.png`, fullPage: true, scale: 'css' })
+  await page.route('**/api/agent/options', route => route.fulfill({ json: { available: true, datasets: [] } }))
+  await page.reload()
+  await expect(page.getByText('No demo services are available yet.')).toBeVisible()
+  await expect(service).toBeDisabled()
+  await expect(start).toBeDisabled()
+  await page.route('**/api/agent/options', route => route.fulfill({ json: { available: true, datasets: [{ ...datasets[3], services: [scoped('inventory-api', 'development')] }] } }))
+  await page.reload()
+  await expect(service).toHaveValue('inventory-api')
+  await expect(environment).toHaveValue('development')
+  await expect(page.getByRole('radio', { name: 'Payments incident', exact: true })).toBeChecked()
+})

@@ -1,0 +1,12 @@
+{
+  "verified_at_utc": "2026-12-13T11:57:55.052156+00:00",
+  "status": "passed",
+  "entry_point": "uv run python main.py",
+  "model": "deepseek-chat",
+  "transport": "Streamable HTTP with SSE responses",
+  "tools_called": [
+    "get_order",
+    "get_shipment_status"
+  ],
+  "question": "Why is order 10482 delayed, and when should it arrive?"
+}

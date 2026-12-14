@@ -1,0 +1,88 @@
+{
+  "recorded_at_utc": "2026-12-11T05:23:33.921448+00:00",
+  "fixture": "complex_coverage",
+  "backend": "deepseek",
+  "human_quality_assessment": "pending",
+  "limits": {
+    "max_revisions": 1,
+    "provider_retries": 0,
+    "timeout_seconds": 30,
+    "max_output_tokens": 2048
+  },
+  "status": "completed",
+  "model": "deepseek-chat",
+  "final_status": "answered",
+  "error": null,
+  "counters": {
+    "revisions": 1,
+    "review_calls": 2,
+    "provider_retries": 0
+  },
+  "latency_ms": 13252.00440000117,
+  "llm_called": true,
+  "provider_metrics": [
+    {
+      "backend": "deepseek",
+      "operation": "draft",
+      "attempt": 1,
+      "is_retry": false,
+      "success": true,
+      "error_kind": null,
+      "latency_ms": 4758.9416000009805,
+      "input_tokens": 3576,
+      "output_tokens": 907,
+      "total_tokens": 4483
+    },
+    {
+      "backend": "deepseek",
+      "operation": "review",
+      "attempt": 1,
+      "is_retry": false,
+      "success": true,
+      "error_kind": null,
+      "latency_ms": 4640.997299997252,
+      "input_tokens": 4471,
+      "output_tokens": 1045,
+      "total_tokens": 5516
+    },
+    {
+      "backend": "deepseek",
+      "operation": "revise",
+      "attempt": 1,
+      "is_retry": false,
+      "success": true,
+      "error_kind": null,
+      "latency_ms": 3377.1936999983154,
+      "input_tokens": 5548,
+      "output_tokens": 1153,
+      "total_tokens": 6701
+    },
+    {
+      "backend": "deepseek",
+      "operation": "review",
+      "attempt": 1,
+      "is_retry": false,
+      "success": true,
+      "error_kind": null,
+      "latency_ms": 415.489200000593,
+      "input_tokens": 4709,
+      "output_tokens": 10,
+      "total_tokens": 4719
+    }
+  ],
+  "node_trace": [
+    "understand",
+    "gather_facts",
+    "retrieve",
+    "route",
+    "prepare_reflection",
+    "draft",
+    "validate",
+    "review",
+    "revise",
+    "validate",
+    "review",
+    "verify",
+    "finalize"
+  ]
+}

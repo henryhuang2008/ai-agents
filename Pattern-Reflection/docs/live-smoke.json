@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-13",
+  "kind": "live DeepSeek smoke via main.py after eligibility wording fix",
+  "model": "deepseek-chat",
+  "elapsed_seconds": 5.4,
+  "sdk_retries": 0,
+  "revision_budget": 1,
+  "exit_code": 0,
+  "result": {
+    "status": "answered",
+    "route": "reflect",
+    "reason": "A recommendation must compare valid support options.",
+    "answer": "For order ORD1002, the return request option is not eligible because the order is 45 days old (beyond the 30-day window) and the item is not in original packaging. Two eligible options remain: warranty_assessment and protection_assessment, both of which allow you to submit a request/assessment\u2014not an approval. The tools do not distinguish priority, cost, or timing between these two, so I can't recommend one over the other. Because you need the headphones for work tomorrow, consider asking support about timing when you contact them. No action has been taken.",
+    "revisions": 0,
+    "reviews": 1,
+    "tool_calls": [
+      "get_order",
+      "check_support_options"
+    ]
+  },
+  "earlier_check": {
+    "date": "2026-12-13",
+    "kind": "live DeepSeek smoke via main.py",
+    "model": "deepseek-chat",
+    "elapsed_seconds": 8.58,
+    "sdk_retries": 0,
+    "revision_budget": 1,
+    "exit_code": 0,
+    "result": {
+      "status": "human_review",
+      "route": "human_review",
+      "reason": "Review did not pass within the revision budget; a person must assess this request.",
+      "answer": null,
+      "revisions": 1,
+      "reviews": 2,
+      "tool_calls": [
+        "get_order",
+        "check_support_options"
+      ]
+    }
+  },
+  "diagnostic": "An additional bounded run reached 2 revisions/3 reviews. Structured checks blocked inclusion of an ineligible return. Prompts and revision feedback were clarified to require exactly eligible=true option kinds."
+}

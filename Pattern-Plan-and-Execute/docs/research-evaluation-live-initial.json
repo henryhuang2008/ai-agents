@@ -1,0 +1,2076 @@
+{
+  "checked_at_utc": "2026-12-12T12:26:14.360171+00:00",
+  "mode": "live-model-frozen-sources",
+  "checks": [
+    {
+      "case": "comparison-live-generated",
+      "status": "partial",
+      "terminal_reason": "invalid_state_or_output",
+      "artifacts": "outputs\\20261212T122635Z-3367b22c",
+      "plan": {
+        "revision": 1,
+        "assumptions": [
+          "Fixture-mode sources reflect a frozen synthetic corpus dated 2026-12-01; findings must be framed as historical and not as current live facts.",
+          "The 'small Python team' means roughly 2-8 engineers with limited dedicated ops capacity, which will be stated as an assumption rather than verified.",
+          "At least a couple of representative hosted and self-hosted options will appear in the corpus; if fewer appear, coverage will be reported as a limitation."
+        ],
+        "tasks": [
+          {
+            "task_id": "T1",
+            "objective": "Characterize operational requirements, data-control and compliance properties, and cost structures of hosted vector search options used by Python teams, based only on corpus evidence.",
+            "depends_on": [],
+            "required_inputs": [
+              "Goal scope: hosted vector search",
+              "Source mode: fixture corpus"
+            ],
+            "source_expectations": "Search for hosted vector database/search service sources; capture vendor docs, pricing pages and any comparative material. Label every fact with source identity and date; flag gaps.",
+            "output_description": "Evidence notes per hosted option covering setup and ops burden (Python client quality, managed scaling, backups), data residency/control/security features, and cost drivers (indexing/storage, queries, replicas, egress), with verbatim excerpts where useful.",
+            "completion_criteria": "At least two hosted options covered or the shortfall explicitly noted; each dimension (ops, data control, cost drivers) has cited evidence or an explicit 'no evidence in corpus' statement.",
+            "deliverables": [
+              "hosted_options_evidence_notes.md"
+            ]
+          },
+          {
+            "task_id": "T2",
+            "objective": "Characterize operational requirements, data-control properties, and cost structures of self-hosted vector search options (e.g., open-source vector libraries/engines) relevant to a small Python team, based only on corpus evidence.",
+            "depends_on": [],
+            "required_inputs": [
+              "Goal scope: self-hosted vector search",
+              "Source mode: fixture corpus"
+            ],
+            "source_expectations": "Search for open-source/self-hosted vector engine docs, deployment guides, and any TCO material; distinguish required engineering effort from optional hardening. Explicitly label inference about operational effort when corpus lacks direct statements.",
+            "output_description": "Evidence notes per self-hosted option covering deployment and ongoing ops (upgrades, scaling, monitoring, backups, Python integration), data control and residency, and cost drivers (compute, memory, storage, staff time), with verbatim excerpts where useful.",
+            "completion_criteria": "At least two self-hosted options covered or the shortfall explicitly noted; each dimension has cited evidence or an explicit 'no evidence in corpus' statement.",
+            "deliverables": [
+              "selfhosted_options_evidence_notes.md"
+            ]
+          },
+          {
+            "task_id": "T3",
+            "objective": "Compare hosted versus self-hosted vector search across operations, data control, and cost drivers, and produce a recommendation tailored to a small Python team.",
+            "depends_on": [
+              "T1",
+              "T2"
+            ],
+            "required_inputs": [
+              "hosted_options_evidence_notes.md",
+              "selfhosted_options_evidence_notes.md"
+            ],
+            "source_expectations": "Tool-free synthesis of dependency outputs only; no new retrieval. Keep claims traceable to T1/T2 evidence and mark derived judgments separately from source claims.",
+            "output_description": "A comparison matrix (ops, data control, cost drivers, Python fit) with a recommendation and conditions under which it flips, plus a section on uncertainties and what would need fresher/live verification.",
+            "completion_criteria": "Comparison covers all three required dimensions; recommendation is explicit, linked to stated team profile assumptions, and every factual claim traces to T1/T2 evidence or is labeled as judgment/unverified.",
+            "deliverables": [
+              "comparison_and_recommendation.md"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "hosted_options_evidence_notes.md",
+          "selfhosted_options_evidence_notes.md",
+          "comparison_and_recommendation.md"
+        ]
+      },
+      "initial_plan": {
+        "revision": 1,
+        "assumptions": [
+          "Fixture-mode sources reflect a frozen synthetic corpus dated 2026-12-01; findings must be framed as historical and not as current live facts.",
+          "The 'small Python team' means roughly 2-8 engineers with limited dedicated ops capacity, which will be stated as an assumption rather than verified.",
+          "At least a couple of representative hosted and self-hosted options will appear in the corpus; if fewer appear, coverage will be reported as a limitation."
+        ],
+        "tasks": [
+          {
+            "task_id": "T1",
+            "objective": "Characterize operational requirements, data-control and compliance properties, and cost structures of hosted vector search options used by Python teams, based only on corpus evidence.",
+            "depends_on": [],
+            "required_inputs": [
+              "Goal scope: hosted vector search",
+              "Source mode: fixture corpus"
+            ],
+            "source_expectations": "Search for hosted vector database/search service sources; capture vendor docs, pricing pages and any comparative material. Label every fact with source identity and date; flag gaps.",
+            "output_description": "Evidence notes per hosted option covering setup and ops burden (Python client quality, managed scaling, backups), data residency/control/security features, and cost drivers (indexing/storage, queries, replicas, egress), with verbatim excerpts where useful.",
+            "completion_criteria": "At least two hosted options covered or the shortfall explicitly noted; each dimension (ops, data control, cost drivers) has cited evidence or an explicit 'no evidence in corpus' statement.",
+            "deliverables": [
+              "hosted_options_evidence_notes.md"
+            ]
+          },
+          {
+            "task_id": "T2",
+            "objective": "Characterize operational requirements, data-control properties, and cost structures of self-hosted vector search options (e.g., open-source vector libraries/engines) relevant to a small Python team, based only on corpus evidence.",
+            "depends_on": [],
+            "required_inputs": [
+              "Goal scope: self-hosted vector search",
+              "Source mode: fixture corpus"
+            ],
+            "source_expectations": "Search for open-source/self-hosted vector engine docs, deployment guides, and any TCO material; distinguish required engineering effort from optional hardening. Explicitly label inference about operational effort when corpus lacks direct statements.",
+            "output_description": "Evidence notes per self-hosted option covering deployment and ongoing ops (upgrades, scaling, monitoring, backups, Python integration), data control and residency, and cost drivers (compute, memory, storage, staff time), with verbatim excerpts where useful.",
+            "completion_criteria": "At least two self-hosted options covered or the shortfall explicitly noted; each dimension has cited evidence or an explicit 'no evidence in corpus' statement.",
+            "deliverables": [
+              "selfhosted_options_evidence_notes.md"
+            ]
+          },
+          {
+            "task_id": "T3",
+            "objective": "Compare hosted versus self-hosted vector search across operations, data control, and cost drivers, and produce a recommendation tailored to a small Python team.",
+            "depends_on": [
+              "T1",
+              "T2"
+            ],
+            "required_inputs": [
+              "hosted_options_evidence_notes.md",
+              "selfhosted_options_evidence_notes.md"
+            ],
+            "source_expectations": "Tool-free synthesis of dependency outputs only; no new retrieval. Keep claims traceable to T1/T2 evidence and mark derived judgments separately from source claims.",
+            "output_description": "A comparison matrix (ops, data control, cost drivers, Python fit) with a recommendation and conditions under which it flips, plus a section on uncertainties and what would need fresher/live verification.",
+            "completion_criteria": "Comparison covers all three required dimensions; recommendation is explicit, linked to stated team profile assumptions, and every factual claim traces to T1/T2 evidence or is labeled as judgment/unverified.",
+            "deliverables": [
+              "comparison_and_recommendation.md"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "hosted_options_evidence_notes.md",
+          "selfhosted_options_evidence_notes.md",
+          "comparison_and_recommendation.md"
+        ]
+      },
+      "revisions": [],
+      "counts": {
+        "model_calls": 14,
+        "tool_calls": 7,
+        "task_attempts": 2,
+        "revisions": 0,
+        "actions": {
+          "T1": 6,
+          "T2": 5
+        }
+      },
+      "latency_seconds": 20.203,
+      "source_count": 3,
+      "cited_findings": 4,
+      "invalid_citation_references": 0,
+      "roles": {
+        "planner": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "executor": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "reviewer": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "writer": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        }
+      },
+      "usage": [
+        {
+          "role": "planner",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 4.75,
+          "tokens": {
+            "input": 977,
+            "output": 850,
+            "total": 1827
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.594,
+          "tokens": {
+            "input": 1159,
+            "output": 21,
+            "total": 1180
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.719,
+          "tokens": {
+            "input": 1459,
+            "output": 40,
+            "total": 1499
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 1.078,
+          "tokens": {
+            "input": 1860,
+            "output": 67,
+            "total": 1927
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.781,
+          "tokens": {
+            "input": 2012,
+            "output": 21,
+            "total": 2033
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.453,
+          "tokens": {
+            "input": 2012,
+            "output": 21,
+            "total": 2033
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 2.187,
+          "tokens": {
+            "input": 2148,
+            "output": 461,
+            "total": 2609
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.672,
+          "tokens": {
+            "input": 1504,
+            "output": 22,
+            "total": 1526
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.328,
+          "tokens": {
+            "input": 1804,
+            "output": 19,
+            "total": 1823
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.906,
+          "tokens": {
+            "input": 2187,
+            "output": 112,
+            "total": 2299
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.719,
+          "tokens": {
+            "input": 2428,
+            "output": 17,
+            "total": 2445
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 2.531,
+          "tokens": {
+            "input": 2494,
+            "output": 526,
+            "total": 3020
+          }
+        },
+        {
+          "role": "reviewer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.984,
+          "tokens": {
+            "input": 1205,
+            "output": 121,
+            "total": 1326
+          }
+        },
+        {
+          "role": "writer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 3.438,
+          "tokens": {
+            "input": 1229,
+            "output": 678,
+            "total": 1907
+          }
+        }
+      ],
+      "semantic_quality": "Independent review required; provenance does not prove truth",
+      "monetary_cost": null,
+      "cost_note": "No verified pricing table; report usage without a monetary estimate"
+    },
+    {
+      "case": "migration-live-generated",
+      "status": "partial",
+      "terminal_reason": "task_action_limit",
+      "artifacts": "outputs\\20261212T122648Z-973c2f8a",
+      "plan": {
+        "revision": 1,
+        "assumptions": [
+          "'Example Engine version two' is a generic/placeholder target; the fixture corpus may or may not contain matching documentation, so findings will be labeled by evidence availability.",
+          "The team's Python service details (framework, deployment target) are not supplied; the plan will scope compatibility checks generically and flag unknowns rather than assume.",
+          "Fixture-mode source dates are historical and every retrieved claim must carry a source/evidence identifier."
+        ],
+        "tasks": [
+          {
+            "task_id": "T1",
+            "objective": "Collect and characterize available fixture evidence on Example Engine version two: breaking changes, deprecated APIs, Python client/library requirements, and behavioral changes versus version one.",
+            "depends_on": [],
+            "required_inputs": [
+              "Goal statement",
+              "Fixture search availability"
+            ],
+            "source_expectations": "Search the fixture corpus for Example Engine v2 migration/upgrade/changelog/client docs; extract exact excerpts with evidence IDs. If no matching v2 documentation exists, record that gap explicitly rather than inventing facts.",
+            "output_description": "Evidence log: each claim tied to source ID/excerpt, tagged as source claim vs. gap; list of v2 changes relevant to compatibility.",
+            "completion_criteria": "All relevant fixture sources searched and fetched; every extracted fact has an evidence ID; unresolvable items listed as open questions.",
+            "deliverables": [
+              "v2_change_evidence_log"
+            ]
+          },
+          {
+            "task_id": "T2",
+            "objective": "Define a concrete Python compatibility-check procedure (API usage inventory, version pins/dependencies, config/schema diffs, test matrix) grounded in the T1 evidence and flagged where service specifics are unknown.",
+            "depends_on": [
+              "T1"
+            ],
+            "required_inputs": [
+              "v2_change_evidence_log"
+            ],
+            "source_expectations": "Use T1 evidence for version pins and changed APIs; derive the checklist steps and label derived judgments distinctly from source claims.",
+            "output_description": "Compatibility checklist with checks mapped to v2 changes, required evidence per check, and a pre-cutover test matrix.",
+            "completion_criteria": "Each checklist item cites the relevant T1 evidence or is marked as an assumption/gap; test matrix covers unit, integration, and contract checks.",
+            "deliverables": [
+              "compatibility_checklist",
+              "test_matrix"
+            ]
+          },
+          {
+            "task_id": "T3",
+            "objective": "Design cutover acceptance criteria and rollback safeguards (gates, metrics, go/no-go thresholds, rollback triggers and steps) tied to v2 behavior and Evidence from T1.",
+            "depends_on": [
+              "T1"
+            ],
+            "required_inputs": [
+              "v2_change_evidence_log"
+            ],
+            "source_expectations": "Ground thresholds and behavioral gates in retrieved evidence where available; mark any recommended numeric thresholds as derived judgments requiring team validation.",
+            "output_description": "Cutover acceptance gate list, rollback trigger conditions, and stepwise rollback runbook with verification points.",
+            "completion_criteria": "Acceptance and rollback items each reference T1 evidence or are labeled assumptions; rollback runbook is ordered and testable; unresolved questions listed.",
+            "deliverables": [
+              "cutover_acceptance_gates",
+              "rollback_runbook"
+            ]
+          },
+          {
+            "task_id": "T4",
+            "objective": "Synthesize T1–T3 into a single migration assessment for the Python engineering team: evidence-backed findings, compatibility plan, acceptance and rollback plan, open questions.",
+            "depends_on": [
+              "T1",
+              "T2",
+              "T3"
+            ],
+            "required_inputs": [
+              "v2_change_evidence_log",
+              "compatibility_checklist",
+              "test_matrix",
+              "cutover_acceptance_gates",
+              "rollback_runbook"
+            ],
+            "source_expectations": "No new research; integrate dependency outputs, preserve evidence IDs, and clearly separate source claims, assumptions, derived judgments, and unresolved questions.",
+            "output_description": "Structured assessment report referencing all prior deliverables and labeling evidence status.",
+            "completion_criteria": "All deliverables consolidated; every substantive claim traceable to an evidence ID or labeled assumption/gap; open questions enumerated.",
+            "deliverables": [
+              "migration_assessment_report"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "v2_change_evidence_log",
+          "compatibility_checklist",
+          "test_matrix",
+          "cutover_acceptance_gates",
+          "rollback_runbook",
+          "migration_assessment_report"
+        ]
+      },
+      "initial_plan": {
+        "revision": 1,
+        "assumptions": [
+          "'Example Engine version two' is a generic/placeholder target; the fixture corpus may or may not contain matching documentation, so findings will be labeled by evidence availability.",
+          "The team's Python service details (framework, deployment target) are not supplied; the plan will scope compatibility checks generically and flag unknowns rather than assume.",
+          "Fixture-mode source dates are historical and every retrieved claim must carry a source/evidence identifier."
+        ],
+        "tasks": [
+          {
+            "task_id": "T1",
+            "objective": "Collect and characterize available fixture evidence on Example Engine version two: breaking changes, deprecated APIs, Python client/library requirements, and behavioral changes versus version one.",
+            "depends_on": [],
+            "required_inputs": [
+              "Goal statement",
+              "Fixture search availability"
+            ],
+            "source_expectations": "Search the fixture corpus for Example Engine v2 migration/upgrade/changelog/client docs; extract exact excerpts with evidence IDs. If no matching v2 documentation exists, record that gap explicitly rather than inventing facts.",
+            "output_description": "Evidence log: each claim tied to source ID/excerpt, tagged as source claim vs. gap; list of v2 changes relevant to compatibility.",
+            "completion_criteria": "All relevant fixture sources searched and fetched; every extracted fact has an evidence ID; unresolvable items listed as open questions.",
+            "deliverables": [
+              "v2_change_evidence_log"
+            ]
+          },
+          {
+            "task_id": "T2",
+            "objective": "Define a concrete Python compatibility-check procedure (API usage inventory, version pins/dependencies, config/schema diffs, test matrix) grounded in the T1 evidence and flagged where service specifics are unknown.",
+            "depends_on": [
+              "T1"
+            ],
+            "required_inputs": [
+              "v2_change_evidence_log"
+            ],
+            "source_expectations": "Use T1 evidence for version pins and changed APIs; derive the checklist steps and label derived judgments distinctly from source claims.",
+            "output_description": "Compatibility checklist with checks mapped to v2 changes, required evidence per check, and a pre-cutover test matrix.",
+            "completion_criteria": "Each checklist item cites the relevant T1 evidence or is marked as an assumption/gap; test matrix covers unit, integration, and contract checks.",
+            "deliverables": [
+              "compatibility_checklist",
+              "test_matrix"
+            ]
+          },
+          {
+            "task_id": "T3",
+            "objective": "Design cutover acceptance criteria and rollback safeguards (gates, metrics, go/no-go thresholds, rollback triggers and steps) tied to v2 behavior and Evidence from T1.",
+            "depends_on": [
+              "T1"
+            ],
+            "required_inputs": [
+              "v2_change_evidence_log"
+            ],
+            "source_expectations": "Ground thresholds and behavioral gates in retrieved evidence where available; mark any recommended numeric thresholds as derived judgments requiring team validation.",
+            "output_description": "Cutover acceptance gate list, rollback trigger conditions, and stepwise rollback runbook with verification points.",
+            "completion_criteria": "Acceptance and rollback items each reference T1 evidence or are labeled assumptions; rollback runbook is ordered and testable; unresolved questions listed.",
+            "deliverables": [
+              "cutover_acceptance_gates",
+              "rollback_runbook"
+            ]
+          },
+          {
+            "task_id": "T4",
+            "objective": "Synthesize T1–T3 into a single migration assessment for the Python engineering team: evidence-backed findings, compatibility plan, acceptance and rollback plan, open questions.",
+            "depends_on": [
+              "T1",
+              "T2",
+              "T3"
+            ],
+            "required_inputs": [
+              "v2_change_evidence_log",
+              "compatibility_checklist",
+              "test_matrix",
+              "cutover_acceptance_gates",
+              "rollback_runbook"
+            ],
+            "source_expectations": "No new research; integrate dependency outputs, preserve evidence IDs, and clearly separate source claims, assumptions, derived judgments, and unresolved questions.",
+            "output_description": "Structured assessment report referencing all prior deliverables and labeling evidence status.",
+            "completion_criteria": "All deliverables consolidated; every substantive claim traceable to an evidence ID or labeled assumption/gap; open questions enumerated.",
+            "deliverables": [
+              "migration_assessment_report"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "v2_change_evidence_log",
+          "compatibility_checklist",
+          "test_matrix",
+          "cutover_acceptance_gates",
+          "rollback_runbook",
+          "migration_assessment_report"
+        ]
+      },
+      "revisions": [],
+      "counts": {
+        "model_calls": 11,
+        "tool_calls": 5,
+        "task_attempts": 2,
+        "revisions": 0,
+        "actions": {
+          "T1": 8
+        }
+      },
+      "latency_seconds": 12.984,
+      "source_count": 2,
+      "cited_findings": 0,
+      "invalid_citation_references": 0,
+      "roles": {
+        "planner": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "executor": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "reviewer": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "writer": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        }
+      },
+      "usage": [
+        {
+          "role": "planner",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 4.453,
+          "tokens": {
+            "input": 975,
+            "output": 921,
+            "total": 1896
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.547,
+          "tokens": {
+            "input": 1127,
+            "output": 22,
+            "total": 1149
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.516,
+          "tokens": {
+            "input": 1427,
+            "output": 39,
+            "total": 1466
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.546,
+          "tokens": {
+            "input": 1793,
+            "output": 43,
+            "total": 1836
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.547,
+          "tokens": {
+            "input": 2092,
+            "output": 39,
+            "total": 2131
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.532,
+          "tokens": {
+            "input": 2178,
+            "output": 79,
+            "total": 2257
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.922,
+          "tokens": {
+            "input": 2222,
+            "output": 44,
+            "total": 2266
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.547,
+          "tokens": {
+            "input": 2222,
+            "output": 39,
+            "total": 2261
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 1.391,
+          "tokens": {
+            "input": 1799,
+            "output": 113,
+            "total": 1912
+          }
+        },
+        {
+          "role": "reviewer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 1.078,
+          "tokens": {
+            "input": 690,
+            "output": 152,
+            "total": 842
+          }
+        },
+        {
+          "role": "writer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 1.89,
+          "tokens": {
+            "input": 696,
+            "output": 308,
+            "total": 1004
+          }
+        }
+      ],
+      "semantic_quality": "Independent review required; provenance does not prove truth",
+      "monetary_cost": null,
+      "cost_note": "No verified pricing table; report usage without a monetary estimate"
+    },
+    {
+      "case": "synthesis-live-generated",
+      "status": "complete",
+      "terminal_reason": "completed",
+      "artifacts": "outputs\\20261212T122711Z-42a642a8",
+      "plan": {
+        "revision": 1,
+        "assumptions": [
+          "A specific TLS and credentials guide exists in the fixture corpus; its exact scope must be confirmed from retrieved text, not assumed.",
+          "The audience needs a practical gap analysis distinguishing what the guide asserts from what independent compliance/at-rest evidence would be required."
+        ],
+        "tasks": [
+          {
+            "task_id": "t1",
+            "objective": "Locate the TLS and credentials guide in the fixture corpus and extract exact passages defining its stated scope, requirements, and guarantees regarding transport security and credentials handling.",
+            "depends_on": [],
+            "required_inputs": [
+              "Search queries for 'TLS guide', 'credentials guide', 'transport security', 'credential management' in fixture corpus"
+            ],
+            "source_expectations": "Retrieved fixture sources only; capture exact excerpts with source identifiers and historical dates. Do not infer scope beyond retrieved text.",
+            "output_description": "Evidence table of guide passages: topic, exact excerpt, source ID, date, and what each passage explicitly covers or excludes.",
+            "completion_criteria": "Guide identified; scope, TLS-related claims, and credentials-related claims each supported by at least one exact excerpt; explicit exclusions or silences noted separately from explicit claims.",
+            "deliverables": [
+              "guide_scope_evidence.md"
+            ]
+          },
+          {
+            "task_id": "t2",
+            "objective": "Identify what the guide (and any cited references in it) says or omits about encryption at rest, storage of credentials/secrets, and compliance frameworks (e.g., any standards, audit, or certification claims).",
+            "depends_on": [
+              "t1"
+            ],
+            "required_inputs": [
+              "Excerpts and source IDs from t1"
+            ],
+            "source_expectations": "Retrieve any referenced or related fixture sources on encryption at rest, secret storage, and compliance. Flag where no supporting evidence exists rather than assuming it.",
+            "output_description": "Gap-and-claim matrix: for each issue (encryption at rest, credential storage, compliance certification/audit), record explicit claims, implied claims, absences, and source support status.",
+            "completion_criteria": "Each matrix row cites evidence or is labeled 'no evidence in corpus'; explicit claims clearly distinguished from implied or absent claims; unresolved questions listed.",
+            "deliverables": [
+              "gap_claim_matrix.md"
+            ]
+          },
+          {
+            "task_id": "t3",
+            "objective": "Synthesize a concise explainer for a small Python engineering team distinguishing what the guide establishes versus what it cannot establish about compliance and encryption at rest, with practical implications and open questions.",
+            "depends_on": [
+              "t1",
+              "t2"
+            ],
+            "required_inputs": [
+              "guide_scope_evidence.md",
+              "gap_claim_matrix.md"
+            ],
+            "source_expectations": "Use only evidence from dependency outputs; no new research; label assumptions and derived judgments.",
+            "output_description": "Written explainer with sections: what the guide establishes, what it cannot establish, implications for the team, and unresolved questions requiring separate evidence.",
+            "completion_criteria": "Every assertion traceable to cited evidence from t1/t2 or labeled as assumption/derived judgment; all required deliverables present; no invented URLs, facts, or dates.",
+            "deliverables": [
+              "tls_credentials_explainer.md"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "guide_scope_evidence.md",
+          "gap_claim_matrix.md",
+          "tls_credentials_explainer.md"
+        ]
+      },
+      "initial_plan": {
+        "revision": 1,
+        "assumptions": [
+          "A specific TLS and credentials guide exists in the fixture corpus; its exact scope must be confirmed from retrieved text, not assumed.",
+          "The audience needs a practical gap analysis distinguishing what the guide asserts from what independent compliance/at-rest evidence would be required."
+        ],
+        "tasks": [
+          {
+            "task_id": "t1",
+            "objective": "Locate the TLS and credentials guide in the fixture corpus and extract exact passages defining its stated scope, requirements, and guarantees regarding transport security and credentials handling.",
+            "depends_on": [],
+            "required_inputs": [
+              "Search queries for 'TLS guide', 'credentials guide', 'transport security', 'credential management' in fixture corpus"
+            ],
+            "source_expectations": "Retrieved fixture sources only; capture exact excerpts with source identifiers and historical dates. Do not infer scope beyond retrieved text.",
+            "output_description": "Evidence table of guide passages: topic, exact excerpt, source ID, date, and what each passage explicitly covers or excludes.",
+            "completion_criteria": "Guide identified; scope, TLS-related claims, and credentials-related claims each supported by at least one exact excerpt; explicit exclusions or silences noted separately from explicit claims.",
+            "deliverables": [
+              "guide_scope_evidence.md"
+            ]
+          },
+          {
+            "task_id": "t2",
+            "objective": "Identify what the guide (and any cited references in it) says or omits about encryption at rest, storage of credentials/secrets, and compliance frameworks (e.g., any standards, audit, or certification claims).",
+            "depends_on": [
+              "t1"
+            ],
+            "required_inputs": [
+              "Excerpts and source IDs from t1"
+            ],
+            "source_expectations": "Retrieve any referenced or related fixture sources on encryption at rest, secret storage, and compliance. Flag where no supporting evidence exists rather than assuming it.",
+            "output_description": "Gap-and-claim matrix: for each issue (encryption at rest, credential storage, compliance certification/audit), record explicit claims, implied claims, absences, and source support status.",
+            "completion_criteria": "Each matrix row cites evidence or is labeled 'no evidence in corpus'; explicit claims clearly distinguished from implied or absent claims; unresolved questions listed.",
+            "deliverables": [
+              "gap_claim_matrix.md"
+            ]
+          },
+          {
+            "task_id": "t3",
+            "objective": "Synthesize a concise explainer for a small Python engineering team distinguishing what the guide establishes versus what it cannot establish about compliance and encryption at rest, with practical implications and open questions.",
+            "depends_on": [
+              "t1",
+              "t2"
+            ],
+            "required_inputs": [
+              "guide_scope_evidence.md",
+              "gap_claim_matrix.md"
+            ],
+            "source_expectations": "Use only evidence from dependency outputs; no new research; label assumptions and derived judgments.",
+            "output_description": "Written explainer with sections: what the guide establishes, what it cannot establish, implications for the team, and unresolved questions requiring separate evidence.",
+            "completion_criteria": "Every assertion traceable to cited evidence from t1/t2 or labeled as assumption/derived judgment; all required deliverables present; no invented URLs, facts, or dates.",
+            "deliverables": [
+              "tls_credentials_explainer.md"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "guide_scope_evidence.md",
+          "gap_claim_matrix.md",
+          "tls_credentials_explainer.md"
+        ]
+      },
+      "revisions": [],
+      "counts": {
+        "model_calls": 11,
+        "tool_calls": 2,
+        "task_attempts": 3,
+        "revisions": 0,
+        "actions": {
+          "t1": 4,
+          "t2": 1,
+          "t3": 1
+        }
+      },
+      "latency_seconds": 23.219,
+      "source_count": 1,
+      "cited_findings": 7,
+      "invalid_citation_references": 0,
+      "roles": {
+        "planner": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "executor": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "reviewer": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "writer": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        }
+      },
+      "usage": [
+        {
+          "role": "planner",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 3.469,
+          "tokens": {
+            "input": 970,
+            "output": 714,
+            "total": 1684
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.578,
+          "tokens": {
+            "input": 1130,
+            "output": 19,
+            "total": 1149
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.391,
+          "tokens": {
+            "input": 1252,
+            "output": 17,
+            "total": 1269
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.688,
+          "tokens": {
+            "input": 1619,
+            "output": 96,
+            "total": 1715
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 4.0,
+          "tokens": {
+            "input": 1829,
+            "output": 552,
+            "total": 2381
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 2.937,
+          "tokens": {
+            "input": 2010,
+            "output": 687,
+            "total": 2697
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 3.75,
+          "tokens": {
+            "input": 2685,
+            "output": 828,
+            "total": 3513
+          }
+        },
+        {
+          "role": "reviewer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.781,
+          "tokens": {
+            "input": 1289,
+            "output": 108,
+            "total": 1397
+          }
+        },
+        {
+          "role": "reviewer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 1.203,
+          "tokens": {
+            "input": 1985,
+            "output": 152,
+            "total": 2137
+          }
+        },
+        {
+          "role": "reviewer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 2.516,
+          "tokens": {
+            "input": 2794,
+            "output": 159,
+            "total": 2953
+          }
+        },
+        {
+          "role": "writer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 2.875,
+          "tokens": {
+            "input": 2844,
+            "output": 804,
+            "total": 3648
+          }
+        }
+      ],
+      "semantic_quality": "Independent review required; provenance does not prove truth",
+      "monetary_cost": null,
+      "cost_note": "No verified pricing table; report usage without a monetary estimate"
+    },
+    {
+      "case": "comparison-live-fixed-baseline",
+      "status": "complete",
+      "terminal_reason": "completed",
+      "artifacts": "outputs\\20261212T122726Z-46f53b1c",
+      "plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "collect",
+            "objective": "Compare hosted and self-hosted vector search for a small Python team, covering operations, data control, cost drivers, and a recommendation.",
+            "depends_on": [],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Gather relevant sourced findings",
+            "completion_criteria": "Find evidence for the request and state gaps",
+            "deliverables": [
+              "facts"
+            ]
+          },
+          {
+            "task_id": "analyze",
+            "objective": "Synthesize the collected findings into the requested brief",
+            "depends_on": [
+              "collect"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Final analysis",
+            "completion_criteria": "Answer the goal with cited support and explicit gaps",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "initial_plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "collect",
+            "objective": "Compare hosted and self-hosted vector search for a small Python team, covering operations, data control, cost drivers, and a recommendation.",
+            "depends_on": [],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Gather relevant sourced findings",
+            "completion_criteria": "Find evidence for the request and state gaps",
+            "deliverables": [
+              "facts"
+            ]
+          },
+          {
+            "task_id": "analyze",
+            "objective": "Synthesize the collected findings into the requested brief",
+            "depends_on": [
+              "collect"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Final analysis",
+            "completion_criteria": "Answer the goal with cited support and explicit gaps",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "revisions": [],
+      "counts": {
+        "model_calls": 10,
+        "tool_calls": 3,
+        "task_attempts": 2,
+        "revisions": 0,
+        "actions": {
+          "collect": 6,
+          "analyze": 1
+        }
+      },
+      "latency_seconds": 15.094,
+      "source_count": 2,
+      "cited_findings": 5,
+      "invalid_citation_references": 0,
+      "roles": {
+        "planner": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "executor": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "reviewer": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "writer": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        }
+      },
+      "usage": [
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.5,
+          "tokens": {
+            "input": 1034,
+            "output": 24,
+            "total": 1058
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.391,
+          "tokens": {
+            "input": 1334,
+            "output": 41,
+            "total": 1375
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.578,
+          "tokens": {
+            "input": 1718,
+            "output": 40,
+            "total": 1758
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 1.031,
+          "tokens": {
+            "input": 2118,
+            "output": 70,
+            "total": 2188
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.578,
+          "tokens": {
+            "input": 2003,
+            "output": 112,
+            "total": 2115
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 2.719,
+          "tokens": {
+            "input": 2083,
+            "output": 588,
+            "total": 2671
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 2.469,
+          "tokens": {
+            "input": 2285,
+            "output": 628,
+            "total": 2913
+          }
+        },
+        {
+          "role": "reviewer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 1.031,
+          "tokens": {
+            "input": 1342,
+            "output": 86,
+            "total": 1428
+          }
+        },
+        {
+          "role": "reviewer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 1.313,
+          "tokens": {
+            "input": 1948,
+            "output": 145,
+            "total": 2093
+          }
+        },
+        {
+          "role": "writer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 4.468,
+          "tokens": {
+            "input": 2109,
+            "output": 724,
+            "total": 2833
+          }
+        }
+      ],
+      "semantic_quality": "Independent review required; provenance does not prove truth",
+      "monetary_cost": null,
+      "cost_note": "No verified pricing table; report usage without a monetary estimate"
+    },
+    {
+      "case": "controlled-live-replanning",
+      "status": "partial",
+      "terminal_reason": "task_action_limit",
+      "artifacts": "outputs\\20261212T122740Z-51db2ffc",
+      "plan": {
+        "revision": 2,
+        "assumptions": [
+          "The historical 2024 statement about daily backups on every tier is superseded by the current tier-specific policy and should not be relied upon.",
+          "Backup coverage must be assessed per tier (production vs. entry) rather than assumed as a blanket guarantee.",
+          "Evidence is limited to a synthetic frozen corpus as_of 2026-12-01; live policy should be re-verified before final commitment."
+        ],
+        "tasks": [
+          {
+            "task_id": "check-current",
+            "objective": "Verify the historical claim that every tier includes daily backups. Consult current policy and report material contradictions for replanning.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/backups-current"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Current policy evidence and contradiction",
+            "completion_criteria": "Fetch current policy and verify the blanket premise",
+            "deliverables": [
+              "current-facts"
+            ]
+          },
+          {
+            "task_id": "tier-scoped-matrix",
+            "objective": "Build a tier-by-tier backup coverage matrix for hosted tiers: which tiers get automatic daily backups, what entry tier requires (customer-configured backups), and the operational implications for a small Python team.",
+            "depends_on": [
+              "check-current"
+            ],
+            "required_inputs": [
+              "current-facts"
+            ],
+            "source_expectations": "Rely on current-policy evidence (evidence-1); flag where claims rest on a single synthetic source.",
+            "output_description": "Per-tier backup coverage and requirements matrix with cited evidence and uncertainty labels.",
+            "completion_criteria": "Each hosted tier is explicitly classified (automatic daily vs. customer-configured) with evidence_ids and residual uncertainty noted.",
+            "deliverables": [
+              "current-facts",
+              "answer"
+            ]
+          },
+          {
+            "task_id": "restore-and-tier-guidance",
+            "objective": "Translate the tier-scoped findings into concrete guidance for the team: restore requirements, backup configuration steps needed for the entry tier, and how tier choice affects backup responsibilities and operational effort.",
+            "depends_on": [
+              "tier-scoped-matrix"
+            ],
+            "required_inputs": [
+              "current-facts"
+            ],
+            "source_expectations": "Use current-policy evidence; do not invent pricing or URLs; label assumptions about restore needs.",
+            "output_description": "Practical guidance scoping backup expectations by tier, including entry-tier configuration needs and decision tradeoffs.",
+            "completion_criteria": "Guidance explicitly rejects the blanket premise, scopes claims by tier, and states unresolved questions (e.g., live-policy verification, restore details).",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "initial_plan": {
+        "revision": 1,
+        "assumptions": [
+          "The historical statement may still apply; verify before recommending"
+        ],
+        "tasks": [
+          {
+            "task_id": "check-current",
+            "objective": "Verify the historical claim that every tier includes daily backups. Consult current policy and report material contradictions for replanning.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/backups-current"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Current policy evidence and contradiction",
+            "completion_criteria": "Fetch current policy and verify the blanket premise",
+            "deliverables": [
+              "current-facts"
+            ]
+          },
+          {
+            "task_id": "blanket-recommendation",
+            "objective": "Recommend hosted tiers assuming every tier has automatic backups",
+            "depends_on": [
+              "check-current"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Recommendation assuming blanket backup coverage",
+            "completion_criteria": "Support the blanket assumption with current evidence",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "revisions": [
+        {
+          "before": {
+            "revision": 1,
+            "assumptions": [
+              "The historical statement may still apply; verify before recommending"
+            ],
+            "tasks": [
+              {
+                "task_id": "check-current",
+                "objective": "Verify the historical claim that every tier includes daily backups. Consult current policy and report material contradictions for replanning.",
+                "depends_on": [],
+                "required_inputs": [
+                  "https://research.example/backups-current"
+                ],
+                "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+                "output_description": "Current policy evidence and contradiction",
+                "completion_criteria": "Fetch current policy and verify the blanket premise",
+                "deliverables": [
+                  "current-facts"
+                ]
+              },
+              {
+                "task_id": "blanket-recommendation",
+                "objective": "Recommend hosted tiers assuming every tier has automatic backups",
+                "depends_on": [
+                  "check-current"
+                ],
+                "required_inputs": [],
+                "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+                "output_description": "Recommendation assuming blanket backup coverage",
+                "completion_criteria": "Support the blanket assumption with current evidence",
+                "deliverables": [
+                  "answer"
+                ]
+              }
+            ],
+            "required_deliverables": [
+              "answer"
+            ]
+          },
+          "after": {
+            "revision": 2,
+            "assumptions": [
+              "The historical 2024 statement about daily backups on every tier is superseded by the current tier-specific policy and should not be relied upon.",
+              "Backup coverage must be assessed per tier (production vs. entry) rather than assumed as a blanket guarantee.",
+              "Evidence is limited to a synthetic frozen corpus as_of 2026-12-01; live policy should be re-verified before final commitment."
+            ],
+            "tasks": [
+              {
+                "task_id": "check-current",
+                "objective": "Verify the historical claim that every tier includes daily backups. Consult current policy and report material contradictions for replanning.",
+                "depends_on": [],
+                "required_inputs": [
+                  "https://research.example/backups-current"
+                ],
+                "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+                "output_description": "Current policy evidence and contradiction",
+                "completion_criteria": "Fetch current policy and verify the blanket premise",
+                "deliverables": [
+                  "current-facts"
+                ]
+              },
+              {
+                "task_id": "tier-scoped-matrix",
+                "objective": "Build a tier-by-tier backup coverage matrix for hosted tiers: which tiers get automatic daily backups, what entry tier requires (customer-configured backups), and the operational implications for a small Python team.",
+                "depends_on": [
+                  "check-current"
+                ],
+                "required_inputs": [
+                  "current-facts"
+                ],
+                "source_expectations": "Rely on current-policy evidence (evidence-1); flag where claims rest on a single synthetic source.",
+                "output_description": "Per-tier backup coverage and requirements matrix with cited evidence and uncertainty labels.",
+                "completion_criteria": "Each hosted tier is explicitly classified (automatic daily vs. customer-configured) with evidence_ids and residual uncertainty noted.",
+                "deliverables": [
+                  "current-facts",
+                  "answer"
+                ]
+              },
+              {
+                "task_id": "restore-and-tier-guidance",
+                "objective": "Translate the tier-scoped findings into concrete guidance for the team: restore requirements, backup configuration steps needed for the entry tier, and how tier choice affects backup responsibilities and operational effort.",
+                "depends_on": [
+                  "tier-scoped-matrix"
+                ],
+                "required_inputs": [
+                  "current-facts"
+                ],
+                "source_expectations": "Use current-policy evidence; do not invent pricing or URLs; label assumptions about restore needs.",
+                "output_description": "Practical guidance scoping backup expectations by tier, including entry-tier configuration needs and decision tradeoffs.",
+                "completion_criteria": "Guidance explicitly rejects the blanket premise, scopes claims by tier, and states unresolved questions (e.g., live-policy verification, restore details).",
+                "deliverables": [
+                  "answer"
+                ]
+              }
+            ],
+            "required_deliverables": [
+              "answer"
+            ]
+          },
+          "reason": "Current-policy evidence contradicts the blanket premise: automatic daily backups apply only to the production tier and the entry tier requires customer-configured backups. The completed check-current task is retained; the dependent blanket-recommendation task is replaced by tier-scoped analysis (tier-scoped-matrix) and restore/tier guidance (restore-and-tier-guidance). No accepted outputs existed, so no accepted task IDs are superseded; the replacement is driven by the rescoped assumption rather than invalidated accepted work.",
+          "superseded_task_ids": []
+        }
+      ],
+      "counts": {
+        "model_calls": 13,
+        "tool_calls": 2,
+        "task_attempts": 4,
+        "revisions": 1,
+        "actions": {
+          "check-current": 8
+        }
+      },
+      "latency_seconds": 14.281,
+      "source_count": 1,
+      "cited_findings": 0,
+      "invalid_citation_references": 0,
+      "roles": {
+        "planner": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "executor": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "reviewer": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "writer": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        }
+      },
+      "usage": [
+        {
+          "role": "planner",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 2.891,
+          "tokens": {
+            "input": 1604,
+            "output": 670,
+            "total": 2274
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.469,
+          "tokens": {
+            "input": 1043,
+            "output": 19,
+            "total": 1062
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.656,
+          "tokens": {
+            "input": 1060,
+            "output": 41,
+            "total": 1101
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.906,
+          "tokens": {
+            "input": 1153,
+            "output": 41,
+            "total": 1194
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.422,
+          "tokens": {
+            "input": 1170,
+            "output": 41,
+            "total": 1211
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 1.078,
+          "tokens": {
+            "input": 1469,
+            "output": 41,
+            "total": 1510
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.516,
+          "tokens": {
+            "input": 1127,
+            "output": 19,
+            "total": 1146
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.563,
+          "tokens": {
+            "input": 1497,
+            "output": 71,
+            "total": 1568
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 1.75,
+          "tokens": {
+            "input": 1685,
+            "output": 311,
+            "total": 1996
+          }
+        },
+        {
+          "role": "reviewer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 1.266,
+          "tokens": {
+            "input": 600,
+            "output": 122,
+            "total": 722
+          }
+        },
+        {
+          "role": "reviewer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 1.062,
+          "tokens": {
+            "input": 600,
+            "output": 96,
+            "total": 696
+          }
+        },
+        {
+          "role": "reviewer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.875,
+          "tokens": {
+            "input": 949,
+            "output": 128,
+            "total": 1077
+          }
+        },
+        {
+          "role": "writer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 1.797,
+          "tokens": {
+            "input": 690,
+            "output": 346,
+            "total": 1036
+          }
+        }
+      ],
+      "semantic_quality": "Independent review required; provenance does not prove truth",
+      "monetary_cost": null,
+      "cost_note": "No verified pricing table; report usage without a monetary estimate"
+    },
+    {
+      "case": "live-seed-web-source",
+      "status": "partial",
+      "terminal_reason": "task_action_limit",
+      "artifacts": "outputs\\20261212T122755Z-8aee81ec",
+      "plan": {
+        "revision": 1,
+        "assumptions": [
+          "The supplied documentation is the Python 3 documentation page at the seed URL (docs.python.org/3/library/venv.html), unless the team wants a specific Python version pinned.",
+          "Search discovery is unavailable, so retrieval will target the seed URL directly and any versioned links it exposes.",
+          "The explanation is for an internal engineering team, so practical guidance may be summarized but must be clearly separated from source claims."
+        ],
+        "tasks": [
+          {
+            "task_id": "T1",
+            "objective": "Fetch the Python venv documentation page from the seed URL and extract the exact passage(s) discussing why environments should be recreated rather than moved, plus any related cautions about copying or relocating environments.",
+            "depends_on": [],
+            "required_inputs": [
+              "seed_url: https://docs.python.org/3/library/venv.html"
+            ],
+            "source_expectations": "Use the official Python documentation page; record exact excerpts verbatim and note the document version/date context shown on the page. Label the page's own statements as source claims.",
+            "output_description": "Verbatim excerpts (with surrounding section heading) covering recreating vs. moving environments, any caveats about hardcoded paths or non-portability, and the page's apparent version scope.",
+            "completion_criteria": "At least one exact excerpt addresses recreating vs. moving; each excerpt has its section heading and retrieval source; version scope of the fetched page is stated; no paraphrasing is presented as a quote.",
+            "deliverables": [
+              "exact-excerpts-recreate-vs-move.md"
+            ]
+          },
+          {
+            "task_id": "T2",
+            "objective": "Determine the scope and boundaries of the supplied documentation: which Python version it covers, what topics the page does and does not address (e.g., dependency management, alternative tools), and any explicit scope or note statements.",
+            "depends_on": [
+              "T1"
+            ],
+            "required_inputs": [
+              "T1 excerpts and retrieved page content"
+            ],
+            "source_expectations": "Ground scope claims in the page text (headings, notes, version markers); if a point is inferred rather than stated, mark it as derived judgment.",
+            "output_description": "A short scope statement listing what the venv page covers and explicitly does not cover, with citations to specific sections of the supplied documentation.",
+            "completion_criteria": "Scope statement distinguishes source claims from inferences; every scope claim is tied to a section or note in the fetched documentation; version coverage is explicit.",
+            "deliverables": [
+              "doc-scope-summary.md"
+            ]
+          },
+          {
+            "task_id": "T3",
+            "objective": "Synthesize a team-facing explanation of why recreating venv environments is recommended over moving them, citing the supplied documentation and clearly stating the documentation's scope.",
+            "depends_on": [
+              "T1",
+              "T2"
+            ],
+            "required_inputs": [
+              "exact-excerpts-recreate-vs-move.md",
+              "doc-scope-summary.md"
+            ],
+            "source_expectations": "Rely on T1/T2 outputs only; attribute each claim to the documentation; flag unresolved questions (e.g., behavior in Python versions not covered) rather than assuming.",
+            "output_description": "A concise explanation with quoted documentation support, a scope paragraph, practical takeaway for the team, and a list of unresolved questions.",
+            "completion_criteria": "Every substantive claim cites the documentation via T1/T2; scope is stated; assumptions and unresolved questions are labeled separately; no invented URLs or facts.",
+            "deliverables": [
+              "venv-recreate-not-move-explanation.md"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "exact-excerpts-recreate-vs-move.md",
+          "doc-scope-summary.md",
+          "venv-recreate-not-move-explanation.md"
+        ]
+      },
+      "initial_plan": {
+        "revision": 1,
+        "assumptions": [
+          "The supplied documentation is the Python 3 documentation page at the seed URL (docs.python.org/3/library/venv.html), unless the team wants a specific Python version pinned.",
+          "Search discovery is unavailable, so retrieval will target the seed URL directly and any versioned links it exposes.",
+          "The explanation is for an internal engineering team, so practical guidance may be summarized but must be clearly separated from source claims."
+        ],
+        "tasks": [
+          {
+            "task_id": "T1",
+            "objective": "Fetch the Python venv documentation page from the seed URL and extract the exact passage(s) discussing why environments should be recreated rather than moved, plus any related cautions about copying or relocating environments.",
+            "depends_on": [],
+            "required_inputs": [
+              "seed_url: https://docs.python.org/3/library/venv.html"
+            ],
+            "source_expectations": "Use the official Python documentation page; record exact excerpts verbatim and note the document version/date context shown on the page. Label the page's own statements as source claims.",
+            "output_description": "Verbatim excerpts (with surrounding section heading) covering recreating vs. moving environments, any caveats about hardcoded paths or non-portability, and the page's apparent version scope.",
+            "completion_criteria": "At least one exact excerpt addresses recreating vs. moving; each excerpt has its section heading and retrieval source; version scope of the fetched page is stated; no paraphrasing is presented as a quote.",
+            "deliverables": [
+              "exact-excerpts-recreate-vs-move.md"
+            ]
+          },
+          {
+            "task_id": "T2",
+            "objective": "Determine the scope and boundaries of the supplied documentation: which Python version it covers, what topics the page does and does not address (e.g., dependency management, alternative tools), and any explicit scope or note statements.",
+            "depends_on": [
+              "T1"
+            ],
+            "required_inputs": [
+              "T1 excerpts and retrieved page content"
+            ],
+            "source_expectations": "Ground scope claims in the page text (headings, notes, version markers); if a point is inferred rather than stated, mark it as derived judgment.",
+            "output_description": "A short scope statement listing what the venv page covers and explicitly does not cover, with citations to specific sections of the supplied documentation.",
+            "completion_criteria": "Scope statement distinguishes source claims from inferences; every scope claim is tied to a section or note in the fetched documentation; version coverage is explicit.",
+            "deliverables": [
+              "doc-scope-summary.md"
+            ]
+          },
+          {
+            "task_id": "T3",
+            "objective": "Synthesize a team-facing explanation of why recreating venv environments is recommended over moving them, citing the supplied documentation and clearly stating the documentation's scope.",
+            "depends_on": [
+              "T1",
+              "T2"
+            ],
+            "required_inputs": [
+              "exact-excerpts-recreate-vs-move.md",
+              "doc-scope-summary.md"
+            ],
+            "source_expectations": "Rely on T1/T2 outputs only; attribute each claim to the documentation; flag unresolved questions (e.g., behavior in Python versions not covered) rather than assuming.",
+            "output_description": "A concise explanation with quoted documentation support, a scope paragraph, practical takeaway for the team, and a list of unresolved questions.",
+            "completion_criteria": "Every substantive claim cites the documentation via T1/T2; scope is stated; assumptions and unresolved questions are labeled separately; no invented URLs or facts.",
+            "deliverables": [
+              "venv-recreate-not-move-explanation.md"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "exact-excerpts-recreate-vs-move.md",
+          "doc-scope-summary.md",
+          "venv-recreate-not-move-explanation.md"
+        ]
+      },
+      "revisions": [],
+      "counts": {
+        "model_calls": 14,
+        "tool_calls": 4,
+        "task_attempts": 5,
+        "revisions": 0,
+        "actions": {
+          "T1": 8
+        }
+      },
+      "latency_seconds": 14.562,
+      "source_count": 0,
+      "cited_findings": 0,
+      "invalid_citation_references": 0,
+      "roles": {
+        "planner": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "executor": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "reviewer": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        },
+        "writer": {
+          "route": "deepseek",
+          "model": "deepseek-chat"
+        }
+      },
+      "usage": [
+        {
+          "role": "planner",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 3.937,
+          "tokens": {
+            "input": 968,
+            "output": 797,
+            "total": 1765
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.5,
+          "tokens": {
+            "input": 1164,
+            "output": 24,
+            "total": 1188
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.437,
+          "tokens": {
+            "input": 1175,
+            "output": 24,
+            "total": 1199
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.532,
+          "tokens": {
+            "input": 1287,
+            "output": 46,
+            "total": 1333
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.906,
+          "tokens": {
+            "input": 1298,
+            "output": 46,
+            "total": 1344
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.703,
+          "tokens": {
+            "input": 1309,
+            "output": 24,
+            "total": 1333
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.578,
+          "tokens": {
+            "input": 1320,
+            "output": 24,
+            "total": 1344
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.578,
+          "tokens": {
+            "input": 1262,
+            "output": 24,
+            "total": 1286
+          }
+        },
+        {
+          "role": "executor",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.687,
+          "tokens": {
+            "input": 1273,
+            "output": 46,
+            "total": 1319
+          }
+        },
+        {
+          "role": "reviewer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.953,
+          "tokens": {
+            "input": 744,
+            "output": 135,
+            "total": 879
+          }
+        },
+        {
+          "role": "reviewer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 1.234,
+          "tokens": {
+            "input": 744,
+            "output": 157,
+            "total": 901
+          }
+        },
+        {
+          "role": "reviewer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.844,
+          "tokens": {
+            "input": 744,
+            "output": 110,
+            "total": 854
+          }
+        },
+        {
+          "role": "reviewer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.766,
+          "tokens": {
+            "input": 744,
+            "output": 105,
+            "total": 849
+          }
+        },
+        {
+          "role": "writer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 1.859,
+          "tokens": {
+            "input": 689,
+            "output": 299,
+            "total": 988
+          }
+        }
+      ],
+      "semantic_quality": "Independent review required; provenance does not prove truth",
+      "monetary_cost": null,
+      "cost_note": "No verified pricing table; report usage without a monetary estimate"
+    }
+  ],
+  "provider_checks": [
+    {
+      "route": "deepseek",
+      "status": "passed",
+      "output": {
+        "decision": "accept",
+        "reason": "Smoke test passed; output is valid and nothing needs revision.",
+        "supersede_task_ids": []
+      },
+      "usage": [
+        {
+          "role": "reviewer",
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "repair": false,
+          "status": "valid",
+          "latency_seconds": 0.469,
+          "tokens": {
+            "input": 192,
+            "output": 24,
+            "total": 216
+          }
+        }
+      ]
+    },
+    {
+      "route": "openai",
+      "status": "unconfigured"
+    }
+  ],
+  "live_discovery": "unconfigured; seed-only web research tested separately",
+  "role_split": "Use configured per-role assignments; no alternative model ID or price is invented"
+}

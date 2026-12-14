@@ -1,0 +1,50 @@
+[project]
+name = "mock-order-mcp"
+version = "0.1.0"
+description = "FastAPI MCP tools with mock order data and a LangChain DeepSeek client."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mock-order-mcp-agent",
+    "mock-order-mcp-server",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+mock-order-mcp-agent = { workspace = true }
+mock-order-mcp-server = { workspace = true }
+
+[tool.uv.workspace]
+members = ["mcp", "agent"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = [".", "mcp"]
+extend-exclude = [".uv-cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.pyright]
+include = ["mcp", "agent", "tests"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1,<2",
+    "pytest>=8,<10",
+    "pytest-asyncio>=1,<2",
+    "ruff>=0.11,<1",
+]

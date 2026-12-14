@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "routing-classification"
+version = "0.2.0"
+description = "Clear classification and conditional routing to LLM agents with mock tools."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain-deepseek>=1.0,<2",
+    "langchain-core>=1.0,<2",
+    "pydantic>=2.10,<3",
+    "pydantic-settings>=2.7,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<10",
+    "ruff>=0.9,<1",
+    "pyright>=1.1.390,<2",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/routing_classification"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [".uv-cache", ".venv", "artifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pyright]
+include = ["main.py", "src", "tests", "scripts"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"

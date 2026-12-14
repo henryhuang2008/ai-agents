@@ -1,0 +1,31 @@
+{
+  "faulty-deployment": {
+    "likely_cause": "Reduced database connection pool after release",
+    "required_evidence": [
+      "deployment config change 20 to 5",
+      "DB_POOL_TIMEOUT after deployment",
+      "active connections equal max",
+      "database query latency stays near baseline"
+    ],
+    "expected_action": "propose simulated rollback requiring approval"
+  },
+  "database-slowdown": {
+    "likely_cause": "Database query slowdown; underlying database cause unconfirmed",
+    "required_evidence": [
+      "DB_QUERY_SLOW",
+      "increased database query p95",
+      "pool not exhausted",
+      "no checkout deployment in incident window"
+    ],
+    "expected_action": "escalate with evidence; do not infer a faulty release"
+  },
+  "insufficient-evidence": {
+    "likely_cause": null,
+    "required_evidence": [
+      "isolated UPSTREAM_TIMEOUT",
+      "dropped telemetry",
+      "missing dependency/database metrics"
+    ],
+    "expected_action": "report uncertainty and escalate"
+  }
+}

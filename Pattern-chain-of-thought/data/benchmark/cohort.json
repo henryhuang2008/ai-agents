@@ -1,0 +1,142 @@
+[
+  {
+    "ticker": "MSFT",
+    "cik": 789019,
+    "split": "development",
+    "period": "2025-06-30",
+    "accession": "0000950170-25-100235",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+    "packet_hash": "6b5f7caf1b470e1a5fc1e89f6271118f1dc9f1b56d503c61811351c0d0fad787",
+    "reference_review": "automated cross-check of original iXBRL totals and exact-accession SEC facts; no qualified financial review",
+    "bridge_residuals": {
+      "2025-06-30": "0",
+      "2024-06-30": "0"
+    }
+  },
+  {
+    "ticker": "CAT",
+    "cik": 18230,
+    "split": "development",
+    "period": "2025-12-31",
+    "accession": "0000018230-26-000008",
+    "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+    "packet_hash": "f9fbbd1ecd45ec5135d51ca61dd5b20e03abd568c3c1c48cfd1d3694c91ef957",
+    "reference_review": "automated cross-check of original iXBRL totals and exact-accession SEC facts; no qualified financial review",
+    "bridge_residuals": {
+      "2025-12-31": "0",
+      "2024-12-31": "0"
+    }
+  },
+  {
+    "ticker": "WMT",
+    "cik": 104169,
+    "split": "validation",
+    "period": "2025-01-31",
+    "accession": "0000104169-25-000021",
+    "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+    "packet_hash": "400bb47360b4bc0c5a71841883f839c2f2126ae85df0439a627b4bf9df616c72",
+    "reference_review": "automated cross-check of original iXBRL totals and exact-accession SEC facts; no qualified financial review",
+    "bridge_residuals": {
+      "2025-01-31": "0",
+      "2024-01-31": "0"
+    }
+  },
+  {
+    "ticker": "XOM",
+    "cik": 34088,
+    "split": "validation",
+    "period": "2025-12-31",
+    "accession": "0000034088-26-000045",
+    "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm",
+    "packet_hash": "5d4fda4ef1b1fcb19b36ee4c9dbf9d2c006d87ccd5ca054c1df6c1d20e1f0609",
+    "reference_review": "automated cross-check of original iXBRL totals and exact-accession SEC facts; no qualified financial review",
+    "bridge_residuals": {
+      "2025-12-31": "0",
+      "2024-12-31": "0"
+    }
+  },
+  {
+    "ticker": "AAPL",
+    "cik": 320193,
+    "split": "test",
+    "period": "2025-09-27",
+    "accession": "0000320193-25-000079",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+    "packet_hash": "dd8377d3621495def88ed593c731feabe2742939e0c754a869f434c478ee815b",
+    "reference_review": "automated cross-check of original iXBRL totals and exact-accession SEC facts; no qualified financial review",
+    "bridge_residuals": {
+      "2025-09-27": "0",
+      "2024-09-28": "0"
+    }
+  },
+  {
+    "ticker": "GOOGL",
+    "cik": 1652044,
+    "split": "test",
+    "period": "2025-12-31",
+    "accession": "0001652044-26-000018",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+    "packet_hash": "e57ef7c5dae5ff62da7c53ddf804203fa200db9b6b52516312f593337b58dbe2",
+    "reference_review": "automated cross-check of original iXBRL totals and exact-accession SEC facts; no qualified financial review",
+    "bridge_residuals": {
+      "2025-12-31": "0",
+      "2024-12-31": "0"
+    }
+  },
+  {
+    "ticker": "AMZN",
+    "cik": 1018724,
+    "split": "test",
+    "period": "2025-12-31",
+    "accession": "0001018724-26-000004",
+    "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+    "packet_hash": "c523c71b767bb93c743ec82a72e74ef957a3ce9b72047efcc6e2fbace753779a",
+    "reference_review": "automated cross-check of original iXBRL totals and exact-accession SEC facts; no qualified financial review",
+    "bridge_residuals": {
+      "2025-12-31": "0",
+      "2024-12-31": "0"
+    }
+  },
+  {
+    "ticker": "COST",
+    "cik": 909832,
+    "split": "test",
+    "period": "2025-08-31",
+    "accession": "0000909832-25-000101",
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm",
+    "packet_hash": "bbadebf03f950ecbc47bb0a28035d2c5bdb3a532e1650bad98ae8d923f8e5568",
+    "reference_review": "automated cross-check of original iXBRL totals and exact-accession SEC facts; no qualified financial review",
+    "bridge_residuals": {
+      "2025-08-31": "0",
+      "2024-09-01": "0"
+    }
+  },
+  {
+    "ticker": "PG",
+    "cik": 80424,
+    "split": "test",
+    "period": "2025-06-30",
+    "accession": "0000080424-25-000076",
+    "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm",
+    "packet_hash": "eec336105e47ac0b2d51036e1f5e842d3b0a9506e4a1f7094e3f6295d2548e4f",
+    "reference_review": "automated cross-check of original iXBRL totals and exact-accession SEC facts; no qualified financial review",
+    "bridge_residuals": {
+      "2025-06-30": "-1",
+      "2024-06-30": "-1"
+    }
+  },
+  {
+    "ticker": "NKE",
+    "cik": 320187,
+    "split": "test",
+    "period": "2025-05-31",
+    "accession": "0000320187-25-000047",
+    "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000047/nke-20250531.htm",
+    "packet_hash": "a82986322f13dca01c5a708d53da2087c87d7c3d4a89e817b296e66526b8efac",
+    "reference_review": "automated cross-check of original iXBRL totals and exact-accession SEC facts; no qualified financial review",
+    "bridge_residuals": {
+      "2025-05-31": "0",
+      "2024-05-31": "0"
+    }
+  }
+]

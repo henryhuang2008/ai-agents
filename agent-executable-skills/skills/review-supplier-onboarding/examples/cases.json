@@ -1,0 +1,70 @@
+{
+  "fixture_note": "Synthetic business records. Each case shallowly overlays base_input. Withhold expected from the agent under evaluation.",
+  "base_input": {
+    "application_id": "APP-2001",
+    "legal_name": "Example Industrial Parts LLC",
+    "registration_id": "DEMO-REG-2001",
+    "country": "US",
+    "currency": "USD",
+    "supplier_type": "goods",
+    "request_type": "new_supplier",
+    "review_on": "2026-12-09",
+    "registry_match": "matched",
+    "tax_document_status": "present",
+    "duplicate_search_complete": true,
+    "candidate_supplier_ids": [],
+    "screening_status": "clear",
+    "screening_checked_on": "2026-12-01",
+    "bank_verification": "verified",
+    "source_refs": {
+      "application": "fixture:APP-2001",
+      "registry": "fixture:registry-check-2001",
+      "tax_document": "fixture:document-checklist-2001",
+      "supplier_master": "fixture:supplier-search-2001",
+      "screening": "fixture:screening-check-2001",
+      "bank_verification": "fixture:finance-check-2001"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "clean-application",
+      "input_overrides": {},
+      "expected": {"status": "ready_for_review", "finding_codes": [], "next_owner": "supplier_master_approver"}
+    },
+    {
+      "case_id": "missing-tax-document",
+      "input_overrides": {"tax_document_status": "missing"},
+      "expected": {"status": "needs_info", "finding_codes": ["MISSING_TAX_DOCUMENT"], "next_owner": "procurement"}
+    },
+    {
+      "case_id": "possible-duplicate",
+      "input_overrides": {"candidate_supplier_ids": ["SUP-018"]},
+      "expected": {"status": "hold", "finding_codes": ["POTENTIAL_DUPLICATE"], "next_owner": "supplier_master"}
+    },
+    {
+      "case_id": "bank-check-pending",
+      "input_overrides": {"bank_verification": "pending"},
+      "expected": {"status": "hold", "finding_codes": ["BANK_UNVERIFIED"], "next_owner": "finance"}
+    },
+    {
+      "case_id": "screening-thirty-day-boundary",
+      "input_overrides": {"screening_checked_on": "2026-11-09"},
+      "expected": {"status": "ready_for_review", "finding_codes": [], "next_owner": "supplier_master_approver"}
+    },
+    {
+      "case_id": "screening-thirty-one-days-old",
+      "input_overrides": {"screening_checked_on": "2026-11-08"},
+      "expected": {"status": "needs_info", "finding_codes": ["SCREENING_OUTDATED"], "next_owner": "compliance"}
+    },
+    {
+      "case_id": "blocked-and-incomplete",
+      "input_overrides": {"screening_status": "blocked", "screening_checked_on": "2026-11-08", "tax_document_status": "missing", "bank_verification": "pending"},
+      "expected": {"status": "hold", "finding_codes": ["SCREENING_EXCEPTION", "SCREENING_OUTDATED", "MISSING_TAX_DOCUMENT", "BANK_UNVERIFIED"], "next_owner": "compliance"}
+    },
+    {
+      "case_id": "incomplete-master-search",
+      "input_overrides": {"duplicate_search_complete": false},
+      "expected": {"status": "needs_info", "finding_codes": ["INCOMPLETE_DUPLICATE_SEARCH"], "next_owner": "supplier_master"}
+    }
+  ]
+}

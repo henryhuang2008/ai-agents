@@ -1,0 +1,27 @@
+# Layer after compose.yaml and compose.static.yaml behind an HTTPS ingress.
+# Bootstrap skips demo-user creation in production.
+services:
+  api:
+    environment:
+      APP_ENV: production
+      COOKIE_SECURE: 'true'
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:?Set the public HTTPS origin}
+  worker:
+    environment:
+      APP_ENV: production
+      COOKIE_SECURE: 'true'
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:?Set the public HTTPS origin}
+  beat:
+    environment:
+      APP_ENV: production
+      COOKIE_SECURE: 'true'
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:?Set the public HTTPS origin}
+  migrate:
+    environment:
+      APP_ENV: production
+      COOKIE_SECURE: 'true'
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:?Set the public HTTPS origin}
+  postgres:
+    ports: !reset []
+  redis:
+    ports: !reset []

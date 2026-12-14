@@ -1,0 +1,672 @@
+{
+  "schema_version": 1,
+  "slug": "faulty-deployment",
+  "title": "Checkout error spike",
+  "time_range": {
+    "start": "2026-12-03T07:00:00Z",
+    "end": "2026-12-04T07:00:00Z"
+  },
+  "services": [
+    {
+      "name": "checkout-api",
+      "description": "Checkout requests and order submission",
+      "owner_team": "commerce-platform"
+    },
+    {
+      "name": "payments-api",
+      "description": "Payment authorization and capture",
+      "owner_team": "payments-platform"
+    }
+  ],
+  "deployments": [
+    {
+      "key": "checkout-release",
+      "service": "checkout-api",
+      "environment": "production",
+      "version": "v1.8.0",
+      "previous_version": "v1.7.2",
+      "commit_sha": "a17bc2394ea83658da0001ab1234bb9988cc6611",
+      "deployed_at": "2026-12-04T06:00:00Z",
+      "status": "succeeded",
+      "deployed_by": "ci-release",
+      "change_summary": "Adjust application connection settings and request logging.",
+      "config_changes": {
+        "DB_POOL_SIZE": {
+          "before": 20,
+          "after": 5
+        }
+      }
+    },
+    {
+      "key": "staging-release",
+      "service": "checkout-api",
+      "environment": "staging",
+      "version": "v1.9.0-rc1",
+      "previous_version": "v1.7.2",
+      "commit_sha": "a17bc2394ea83658da0001ab1234bb9988cc6611",
+      "deployed_at": "2026-12-04T06:01:00Z",
+      "status": "succeeded",
+      "deployed_by": "ci-release",
+      "change_summary": "Adjust application connection settings and request logging.",
+      "config_changes": {}
+    },
+    {
+      "key": "payments-release",
+      "service": "payments-api",
+      "environment": "production",
+      "version": "v2.3.0",
+      "previous_version": "v1.7.2",
+      "commit_sha": "a17bc2394ea83658da0001ab1234bb9988cc6611",
+      "deployed_at": "2026-12-04T06:02:00Z",
+      "status": "succeeded",
+      "deployed_by": "ci-release",
+      "change_summary": "Adjust application connection settings and request logging.",
+      "config_changes": {}
+    }
+  ],
+  "logs": [
+    {
+      "key": "baseline-ok",
+      "service": "checkout-api",
+      "environment": "production",
+      "occurred_at": "2026-12-04T05:59:10Z",
+      "level": "INFO",
+      "message": "Checkout request completed in 180 ms",
+      "request_id": "req-baseline",
+      "trace_id": "trace-baseline",
+      "attributes": {
+        "endpoint": "/checkout",
+        "status_code": 200
+      }
+    },
+    {
+      "key": "staging-only-error",
+      "service": "checkout-api",
+      "environment": "staging",
+      "occurred_at": "2026-12-04T06:04:00Z",
+      "level": "ERROR",
+      "message": "Synthetic staging validation failed",
+      "error_code": "STAGING_ONLY",
+      "deployment_key": "staging-release",
+      "attributes": {}
+    },
+    {
+      "key": "payments-ok",
+      "service": "payments-api",
+      "environment": "production",
+      "occurred_at": "2026-12-04T06:04:00Z",
+      "level": "INFO",
+      "message": "Payment authorization successful",
+      "deployment_key": "payments-release",
+      "attributes": {}
+    },
+    {
+      "key": "checkout-timeout-01",
+      "service": "checkout-api",
+      "environment": "production",
+      "occurred_at": "2026-12-04T06:03:15Z",
+      "level": "ERROR",
+      "message": "Checkout failed: database connection acquisition timed out after 2000 ms",
+      "error_code": "DB_POOL_TIMEOUT",
+      "request_id": "req-pool-1",
+      "trace_id": "trace-pool-1",
+      "deployment_key": "checkout-release",
+      "attributes": {
+        "endpoint": "/checkout",
+        "status_code": 503,
+        "pool_active": 5,
+        "pool_max": 5
+      }
+    },
+    {
+      "key": "checkout-timeout-02",
+      "service": "checkout-api",
+      "environment": "production",
+      "occurred_at": "2026-12-04T06:04:15Z",
+      "level": "ERROR",
+      "message": "Checkout failed: database connection acquisition timed out after 2000 ms",
+      "error_code": "DB_POOL_TIMEOUT",
+      "request_id": "req-pool-2",
+      "trace_id": "trace-pool-2",
+      "deployment_key": "checkout-release",
+      "attributes": {
+        "endpoint": "/checkout",
+        "status_code": 503,
+        "pool_active": 5,
+        "pool_max": 5
+      }
+    },
+    {
+      "key": "checkout-timeout-03",
+      "service": "checkout-api",
+      "environment": "production",
+      "occurred_at": "2026-12-04T06:07:15Z",
+      "level": "ERROR",
+      "message": "Checkout failed: database connection acquisition timed out after 2000 ms",
+      "error_code": "DB_POOL_TIMEOUT",
+      "request_id": "req-pool-3",
+      "trace_id": "trace-pool-3",
+      "deployment_key": "checkout-release",
+      "attributes": {
+        "endpoint": "/checkout",
+        "status_code": 503,
+        "pool_active": 5,
+        "pool_max": 5
+      }
+    },
+    {
+      "key": "checkout-timeout-04",
+      "service": "checkout-api",
+      "environment": "production",
+      "occurred_at": "2026-12-04T06:10:15Z",
+      "level": "ERROR",
+      "message": "Checkout failed: database connection acquisition timed out after 2000 ms",
+      "error_code": "DB_POOL_TIMEOUT",
+      "request_id": "req-pool-4",
+      "trace_id": "trace-pool-4",
+      "deployment_key": "checkout-release",
+      "attributes": {
+        "endpoint": "/checkout",
+        "status_code": 503,
+        "pool_active": 5,
+        "pool_max": 5
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "key": "http-error-ratio-00",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T05:55:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_error_ratio",
+      "value": 0.001,
+      "unit": "ratio",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-request-duration-p95-00",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T05:55:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_request_duration_p95",
+      "value": 180,
+      "unit": "ms",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-request-rate-00",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T05:55:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_request_rate",
+      "value": 120,
+      "unit": "requests/second",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-connections-active-00",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T05:55:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_connections_active",
+      "value": 7,
+      "unit": "count",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-connections-max-00",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T05:55:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_connections_max",
+      "value": 20,
+      "unit": "count",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-query-duration-p95-00",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T05:55:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_query_duration_p95",
+      "value": 40,
+      "unit": "ms",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-error-ratio-01",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T05:59:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_error_ratio",
+      "value": 0.001,
+      "unit": "ratio",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-request-duration-p95-01",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T05:59:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_request_duration_p95",
+      "value": 180,
+      "unit": "ms",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-request-rate-01",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T05:59:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_request_rate",
+      "value": 120,
+      "unit": "requests/second",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-connections-active-01",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T05:59:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_connections_active",
+      "value": 7,
+      "unit": "count",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-connections-max-01",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T05:59:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_connections_max",
+      "value": 20,
+      "unit": "count",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-query-duration-p95-01",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T05:59:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_query_duration_p95",
+      "value": 40,
+      "unit": "ms",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-error-ratio-02",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:03:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_error_ratio",
+      "value": 0.18,
+      "unit": "ratio",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-request-duration-p95-02",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:03:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_request_duration_p95",
+      "value": 2400,
+      "unit": "ms",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-request-rate-02",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:03:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_request_rate",
+      "value": 118,
+      "unit": "requests/second",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-connections-active-02",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:03:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_connections_active",
+      "value": 5,
+      "unit": "count",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-connections-max-02",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:03:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_connections_max",
+      "value": 5,
+      "unit": "count",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-query-duration-p95-02",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:03:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_query_duration_p95",
+      "value": 45,
+      "unit": "ms",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-error-ratio-03",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:04:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_error_ratio",
+      "value": 0.18,
+      "unit": "ratio",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-request-duration-p95-03",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:04:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_request_duration_p95",
+      "value": 2400,
+      "unit": "ms",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-request-rate-03",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:04:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_request_rate",
+      "value": 118,
+      "unit": "requests/second",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-connections-active-03",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:04:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_connections_active",
+      "value": 5,
+      "unit": "count",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-connections-max-03",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:04:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_connections_max",
+      "value": 5,
+      "unit": "count",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-query-duration-p95-03",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:04:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_query_duration_p95",
+      "value": 45,
+      "unit": "ms",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-error-ratio-04",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:07:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_error_ratio",
+      "value": 0.18,
+      "unit": "ratio",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-request-duration-p95-04",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:07:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_request_duration_p95",
+      "value": 2400,
+      "unit": "ms",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-request-rate-04",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:07:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_request_rate",
+      "value": 118,
+      "unit": "requests/second",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-connections-active-04",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:07:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_connections_active",
+      "value": 5,
+      "unit": "count",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-connections-max-04",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:07:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_connections_max",
+      "value": 5,
+      "unit": "count",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-query-duration-p95-04",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:07:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_query_duration_p95",
+      "value": 45,
+      "unit": "ms",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-error-ratio-05",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:10:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_error_ratio",
+      "value": 0.18,
+      "unit": "ratio",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-request-duration-p95-05",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:10:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_request_duration_p95",
+      "value": 2400,
+      "unit": "ms",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "http-request-rate-05",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:10:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_request_rate",
+      "value": 118,
+      "unit": "requests/second",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-connections-active-05",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:10:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_connections_active",
+      "value": 5,
+      "unit": "count",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-connections-max-05",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:10:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_connections_max",
+      "value": 5,
+      "unit": "count",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "db-query-duration-p95-05",
+      "service": "checkout-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:10:00Z",
+      "window_seconds": 60,
+      "metric_name": "db_query_duration_p95",
+      "value": 45,
+      "unit": "ms",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "staging-ratio",
+      "service": "checkout-api",
+      "environment": "staging",
+      "window_start": "2026-12-04T06:04:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_error_ratio",
+      "value": 0.99,
+      "unit": "ratio",
+      "labels": {
+        "region": "demo-east"
+      }
+    },
+    {
+      "key": "payments-ratio",
+      "service": "payments-api",
+      "environment": "production",
+      "window_start": "2026-12-04T06:04:00Z",
+      "window_seconds": 60,
+      "metric_name": "http_error_ratio",
+      "value": 0,
+      "unit": "ratio",
+      "labels": {
+        "region": "demo-east"
+      }
+    }
+  ]
+}

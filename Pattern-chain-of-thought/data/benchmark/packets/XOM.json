@@ -1,0 +1,83 @@
+{
+  "company": "XOM",
+  "period": "2025-12-31",
+  "prior_period": "2024-12-31",
+  "unit": "USD millions",
+  "evidence": [
+    {
+      "id": "XOM-CF",
+      "columns": [
+        "line",
+        "2025-12-31",
+        "2024-12-31"
+      ],
+      "rows": [
+        [
+          "Net income (loss) including noncontrolling interests",
+          "29764",
+          "35063"
+        ],
+        [
+          "Depreciation and depletion (includes impairments) 9",
+          "25993",
+          "23442"
+        ],
+        [
+          "Deferred income tax charges/(credits) 15",
+          "765",
+          "-865"
+        ],
+        [
+          "Postretirement benefits expense in excess of/(less than) net payments",
+          "-64",
+          "-358"
+        ],
+        [
+          "Other long-term obligation provisions in excess of/(less than) payments",
+          "-1430",
+          "-1712"
+        ],
+        [
+          "Dividends received greater than/(less than) equity in current earnings of equity companies",
+          "3006",
+          "191"
+        ],
+        [
+          "Notes and accounts receivable reduction/(increase",
+          "-3042",
+          "-6030"
+        ],
+        [
+          "Inventories reduction/(increase",
+          "-4300",
+          "-1812"
+        ],
+        [
+          "Other current assets reduction/(increase",
+          "-164",
+          "389"
+        ],
+        [
+          "Accounts and other payables increase/(reduction",
+          "-222",
+          "5627"
+        ],
+        [
+          "Net (gain)/loss on asset sales 17",
+          "-1113",
+          "-1223"
+        ],
+        [
+          "All other items - net",
+          "2777",
+          "2310"
+        ],
+        [
+          "Net cash provided by operating activities",
+          "51970",
+          "55022"
+        ]
+      ]
+    }
+  ]
+}

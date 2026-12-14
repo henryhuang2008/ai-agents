@@ -1,0 +1,1586 @@
+{
+  "checked_at_utc": "2026-12-12T13:19:57.310317+00:00",
+  "mode": "offline-scripted",
+  "notice": "Runtime contract comparison only. Scripted models do not measure LLM planning quality, speed, cost savings, or brief semantics.",
+  "checks": [
+    {
+      "case": "comparison-scripted-plan",
+      "status": "complete",
+      "terminal_reason": "completed",
+      "artifacts": "outputs\\20261212T131957Z-7842897a",
+      "plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "read-1",
+            "objective": "Investigate hosted for: Compare hosted and self-hosted vector search for a small Python team, covering operations, data control, cost drivers, and a recommendation.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/hosted"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-1"
+            ]
+          },
+          {
+            "task_id": "read-2",
+            "objective": "Investigate self-hosted for: Compare hosted and self-hosted vector search for a small Python team, covering operations, data control, cost drivers, and a recommendation.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/self-hosted"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-2"
+            ]
+          },
+          {
+            "task_id": "synthesize",
+            "objective": "Compare hosted and self-hosted vector search for a small Python team, covering operations, data control, cost drivers, and a recommendation.",
+            "depends_on": [
+              "read-1",
+              "read-2"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Requested research analysis",
+            "completion_criteria": "Use dependency findings, cite sources, and preserve uncertainty",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "initial_plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "read-1",
+            "objective": "Investigate hosted for: Compare hosted and self-hosted vector search for a small Python team, covering operations, data control, cost drivers, and a recommendation.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/hosted"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-1"
+            ]
+          },
+          {
+            "task_id": "read-2",
+            "objective": "Investigate self-hosted for: Compare hosted and self-hosted vector search for a small Python team, covering operations, data control, cost drivers, and a recommendation.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/self-hosted"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-2"
+            ]
+          },
+          {
+            "task_id": "synthesize",
+            "objective": "Compare hosted and self-hosted vector search for a small Python team, covering operations, data control, cost drivers, and a recommendation.",
+            "depends_on": [
+              "read-1",
+              "read-2"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Requested research analysis",
+            "completion_criteria": "Use dependency findings, cite sources, and preserve uncertainty",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "revisions": [],
+      "counts": {
+        "model_calls": 14,
+        "tool_calls": 4,
+        "task_attempts": 3,
+        "revisions": 0,
+        "actions": {
+          "read-1": 4,
+          "read-2": 4,
+          "synthesize": 1
+        }
+      },
+      "latency_seconds": 0.047,
+      "source_count": 2,
+      "expected_source_coverage": {
+        "covered": 2,
+        "expected": 2
+      },
+      "primary_source_count": 2,
+      "accepted_task_count": 3,
+      "required_deliverables_satisfied": true,
+      "limitation_count": 2,
+      "review_outcomes": [
+        "accept",
+        "accept",
+        "accept"
+      ],
+      "cited_findings": 6,
+      "invalid_citation_references": 0,
+      "roles": {
+        "planner": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "executor": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "reviewer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "writer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        }
+      },
+      "usage": [],
+      "semantic_quality": "Independent review required; provenance does not prove truth",
+      "monetary_cost": null,
+      "cost_note": "No verified pricing table; report usage without a monetary estimate"
+    },
+    {
+      "case": "comparison-fixed-baseline",
+      "status": "complete",
+      "terminal_reason": "completed",
+      "artifacts": "outputs\\20261212T131957Z-8c938eeb",
+      "plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "collect",
+            "objective": "Compare hosted and self-hosted vector search for a small Python team, covering operations, data control, cost drivers, and a recommendation.",
+            "depends_on": [],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Gather relevant sourced findings",
+            "completion_criteria": "Find evidence for the request and state gaps",
+            "deliverables": [
+              "facts"
+            ]
+          },
+          {
+            "task_id": "analyze",
+            "objective": "Synthesize the collected findings into the requested brief",
+            "depends_on": [
+              "collect"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Final analysis",
+            "completion_criteria": "Answer the goal with cited support and explicit gaps",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "initial_plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "collect",
+            "objective": "Compare hosted and self-hosted vector search for a small Python team, covering operations, data control, cost drivers, and a recommendation.",
+            "depends_on": [],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Gather relevant sourced findings",
+            "completion_criteria": "Find evidence for the request and state gaps",
+            "deliverables": [
+              "facts"
+            ]
+          },
+          {
+            "task_id": "analyze",
+            "objective": "Synthesize the collected findings into the requested brief",
+            "depends_on": [
+              "collect"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Final analysis",
+            "completion_criteria": "Answer the goal with cited support and explicit gaps",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "revisions": [],
+      "counts": {
+        "model_calls": 11,
+        "tool_calls": 4,
+        "task_attempts": 2,
+        "revisions": 0,
+        "actions": {
+          "collect": 7,
+          "analyze": 1
+        }
+      },
+      "latency_seconds": 0.031,
+      "source_count": 2,
+      "expected_source_coverage": {
+        "covered": 2,
+        "expected": 2
+      },
+      "primary_source_count": 2,
+      "accepted_task_count": 2,
+      "required_deliverables_satisfied": true,
+      "limitation_count": 2,
+      "review_outcomes": [
+        "accept",
+        "accept"
+      ],
+      "cited_findings": 6,
+      "invalid_citation_references": 0,
+      "roles": {
+        "planner": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "executor": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "reviewer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "writer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        }
+      },
+      "usage": [],
+      "semantic_quality": "Independent review required; provenance does not prove truth",
+      "monetary_cost": null,
+      "cost_note": "No verified pricing table; report usage without a monetary estimate"
+    },
+    {
+      "case": "comparison-scripted-role-split",
+      "status": "complete",
+      "terminal_reason": "completed",
+      "artifacts": "outputs\\20261212T131957Z-5831af34",
+      "plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "read-1",
+            "objective": "Investigate hosted for: Compare hosted and self-hosted vector search for a small Python team, covering operations, data control, cost drivers, and a recommendation.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/hosted"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-1"
+            ]
+          },
+          {
+            "task_id": "read-2",
+            "objective": "Investigate self-hosted for: Compare hosted and self-hosted vector search for a small Python team, covering operations, data control, cost drivers, and a recommendation.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/self-hosted"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-2"
+            ]
+          },
+          {
+            "task_id": "synthesize",
+            "objective": "Compare hosted and self-hosted vector search for a small Python team, covering operations, data control, cost drivers, and a recommendation.",
+            "depends_on": [
+              "read-1",
+              "read-2"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Requested research analysis",
+            "completion_criteria": "Use dependency findings, cite sources, and preserve uncertainty",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "initial_plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "read-1",
+            "objective": "Investigate hosted for: Compare hosted and self-hosted vector search for a small Python team, covering operations, data control, cost drivers, and a recommendation.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/hosted"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-1"
+            ]
+          },
+          {
+            "task_id": "read-2",
+            "objective": "Investigate self-hosted for: Compare hosted and self-hosted vector search for a small Python team, covering operations, data control, cost drivers, and a recommendation.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/self-hosted"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-2"
+            ]
+          },
+          {
+            "task_id": "synthesize",
+            "objective": "Compare hosted and self-hosted vector search for a small Python team, covering operations, data control, cost drivers, and a recommendation.",
+            "depends_on": [
+              "read-1",
+              "read-2"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Requested research analysis",
+            "completion_criteria": "Use dependency findings, cite sources, and preserve uncertainty",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "revisions": [],
+      "counts": {
+        "model_calls": 14,
+        "tool_calls": 4,
+        "task_attempts": 3,
+        "revisions": 0,
+        "actions": {
+          "read-1": 4,
+          "read-2": 4,
+          "synthesize": 1
+        }
+      },
+      "latency_seconds": 0.0,
+      "source_count": 2,
+      "expected_source_coverage": {
+        "covered": 2,
+        "expected": 2
+      },
+      "primary_source_count": 2,
+      "accepted_task_count": 3,
+      "required_deliverables_satisfied": true,
+      "limitation_count": 2,
+      "review_outcomes": [
+        "accept",
+        "accept",
+        "accept"
+      ],
+      "cited_findings": 6,
+      "invalid_citation_references": 0,
+      "roles": {
+        "planner": {
+          "route": "offline",
+          "model": "scripted-capable-planner"
+        },
+        "executor": {
+          "route": "offline",
+          "model": "scripted-fast-executor"
+        },
+        "reviewer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "writer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        }
+      },
+      "usage": [],
+      "semantic_quality": "Independent review required; provenance does not prove truth",
+      "monetary_cost": null,
+      "cost_note": "No verified pricing table; report usage without a monetary estimate"
+    },
+    {
+      "case": "migration-scripted-plan",
+      "status": "complete",
+      "terminal_reason": "completed",
+      "artifacts": "outputs\\20261212T131957Z-f4e423fc",
+      "plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "read-1",
+            "objective": "Investigate migration for: Assess a Python service migration to Example Engine version two. Give compatibility checks, cutover acceptance, and rollback safeguards.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/migration"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-1"
+            ]
+          },
+          {
+            "task_id": "read-2",
+            "objective": "Investigate release for: Assess a Python service migration to Example Engine version two. Give compatibility checks, cutover acceptance, and rollback safeguards.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/release"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-2"
+            ]
+          },
+          {
+            "task_id": "synthesize",
+            "objective": "Assess a Python service migration to Example Engine version two. Give compatibility checks, cutover acceptance, and rollback safeguards.",
+            "depends_on": [
+              "read-1",
+              "read-2"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Requested research analysis",
+            "completion_criteria": "Use dependency findings, cite sources, and preserve uncertainty",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "initial_plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "read-1",
+            "objective": "Investigate migration for: Assess a Python service migration to Example Engine version two. Give compatibility checks, cutover acceptance, and rollback safeguards.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/migration"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-1"
+            ]
+          },
+          {
+            "task_id": "read-2",
+            "objective": "Investigate release for: Assess a Python service migration to Example Engine version two. Give compatibility checks, cutover acceptance, and rollback safeguards.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/release"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-2"
+            ]
+          },
+          {
+            "task_id": "synthesize",
+            "objective": "Assess a Python service migration to Example Engine version two. Give compatibility checks, cutover acceptance, and rollback safeguards.",
+            "depends_on": [
+              "read-1",
+              "read-2"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Requested research analysis",
+            "completion_criteria": "Use dependency findings, cite sources, and preserve uncertainty",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "revisions": [],
+      "counts": {
+        "model_calls": 14,
+        "tool_calls": 4,
+        "task_attempts": 3,
+        "revisions": 0,
+        "actions": {
+          "read-1": 4,
+          "read-2": 4,
+          "synthesize": 1
+        }
+      },
+      "latency_seconds": 0.015,
+      "source_count": 2,
+      "expected_source_coverage": {
+        "covered": 2,
+        "expected": 2
+      },
+      "primary_source_count": 2,
+      "accepted_task_count": 3,
+      "required_deliverables_satisfied": true,
+      "limitation_count": 2,
+      "review_outcomes": [
+        "accept",
+        "accept",
+        "accept"
+      ],
+      "cited_findings": 4,
+      "invalid_citation_references": 0,
+      "roles": {
+        "planner": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "executor": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "reviewer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "writer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        }
+      },
+      "usage": [],
+      "semantic_quality": "Independent review required; provenance does not prove truth",
+      "monetary_cost": null,
+      "cost_note": "No verified pricing table; report usage without a monetary estimate"
+    },
+    {
+      "case": "migration-fixed-baseline",
+      "status": "complete",
+      "terminal_reason": "completed",
+      "artifacts": "outputs\\20261212T131957Z-8f12d39b",
+      "plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "collect",
+            "objective": "Assess a Python service migration to Example Engine version two. Give compatibility checks, cutover acceptance, and rollback safeguards.",
+            "depends_on": [],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Gather relevant sourced findings",
+            "completion_criteria": "Find evidence for the request and state gaps",
+            "deliverables": [
+              "facts"
+            ]
+          },
+          {
+            "task_id": "analyze",
+            "objective": "Synthesize the collected findings into the requested brief",
+            "depends_on": [
+              "collect"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Final analysis",
+            "completion_criteria": "Answer the goal with cited support and explicit gaps",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "initial_plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "collect",
+            "objective": "Assess a Python service migration to Example Engine version two. Give compatibility checks, cutover acceptance, and rollback safeguards.",
+            "depends_on": [],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Gather relevant sourced findings",
+            "completion_criteria": "Find evidence for the request and state gaps",
+            "deliverables": [
+              "facts"
+            ]
+          },
+          {
+            "task_id": "analyze",
+            "objective": "Synthesize the collected findings into the requested brief",
+            "depends_on": [
+              "collect"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Final analysis",
+            "completion_criteria": "Answer the goal with cited support and explicit gaps",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "revisions": [],
+      "counts": {
+        "model_calls": 11,
+        "tool_calls": 4,
+        "task_attempts": 2,
+        "revisions": 0,
+        "actions": {
+          "collect": 7,
+          "analyze": 1
+        }
+      },
+      "latency_seconds": 0.0,
+      "source_count": 2,
+      "expected_source_coverage": {
+        "covered": 2,
+        "expected": 2
+      },
+      "primary_source_count": 2,
+      "accepted_task_count": 2,
+      "required_deliverables_satisfied": true,
+      "limitation_count": 2,
+      "review_outcomes": [
+        "accept",
+        "accept"
+      ],
+      "cited_findings": 4,
+      "invalid_citation_references": 0,
+      "roles": {
+        "planner": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "executor": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "reviewer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "writer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        }
+      },
+      "usage": [],
+      "semantic_quality": "Independent review required; provenance does not prove truth",
+      "monetary_cost": null,
+      "cost_note": "No verified pricing table; report usage without a monetary estimate"
+    },
+    {
+      "case": "migration-scripted-role-split",
+      "status": "complete",
+      "terminal_reason": "completed",
+      "artifacts": "outputs\\20261212T131957Z-a19d18c2",
+      "plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "read-1",
+            "objective": "Investigate migration for: Assess a Python service migration to Example Engine version two. Give compatibility checks, cutover acceptance, and rollback safeguards.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/migration"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-1"
+            ]
+          },
+          {
+            "task_id": "read-2",
+            "objective": "Investigate release for: Assess a Python service migration to Example Engine version two. Give compatibility checks, cutover acceptance, and rollback safeguards.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/release"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-2"
+            ]
+          },
+          {
+            "task_id": "synthesize",
+            "objective": "Assess a Python service migration to Example Engine version two. Give compatibility checks, cutover acceptance, and rollback safeguards.",
+            "depends_on": [
+              "read-1",
+              "read-2"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Requested research analysis",
+            "completion_criteria": "Use dependency findings, cite sources, and preserve uncertainty",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "initial_plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "read-1",
+            "objective": "Investigate migration for: Assess a Python service migration to Example Engine version two. Give compatibility checks, cutover acceptance, and rollback safeguards.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/migration"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-1"
+            ]
+          },
+          {
+            "task_id": "read-2",
+            "objective": "Investigate release for: Assess a Python service migration to Example Engine version two. Give compatibility checks, cutover acceptance, and rollback safeguards.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/release"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-2"
+            ]
+          },
+          {
+            "task_id": "synthesize",
+            "objective": "Assess a Python service migration to Example Engine version two. Give compatibility checks, cutover acceptance, and rollback safeguards.",
+            "depends_on": [
+              "read-1",
+              "read-2"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Requested research analysis",
+            "completion_criteria": "Use dependency findings, cite sources, and preserve uncertainty",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "revisions": [],
+      "counts": {
+        "model_calls": 14,
+        "tool_calls": 4,
+        "task_attempts": 3,
+        "revisions": 0,
+        "actions": {
+          "read-1": 4,
+          "read-2": 4,
+          "synthesize": 1
+        }
+      },
+      "latency_seconds": 0.016,
+      "source_count": 2,
+      "expected_source_coverage": {
+        "covered": 2,
+        "expected": 2
+      },
+      "primary_source_count": 2,
+      "accepted_task_count": 3,
+      "required_deliverables_satisfied": true,
+      "limitation_count": 2,
+      "review_outcomes": [
+        "accept",
+        "accept",
+        "accept"
+      ],
+      "cited_findings": 4,
+      "invalid_citation_references": 0,
+      "roles": {
+        "planner": {
+          "route": "offline",
+          "model": "scripted-capable-planner"
+        },
+        "executor": {
+          "route": "offline",
+          "model": "scripted-fast-executor"
+        },
+        "reviewer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "writer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        }
+      },
+      "usage": [],
+      "semantic_quality": "Independent review required; provenance does not prove truth",
+      "monetary_cost": null,
+      "cost_note": "No verified pricing table; report usage without a monetary estimate"
+    },
+    {
+      "case": "synthesis-scripted-plan",
+      "status": "complete",
+      "terminal_reason": "completed",
+      "artifacts": "outputs\\20261212T131957Z-dae6afb0",
+      "plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "read-1",
+            "objective": "Investigate tls for: Explain what the TLS and credentials guide establishes and what it cannot establish about compliance or encryption at rest.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/tls"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-1"
+            ]
+          },
+          {
+            "task_id": "synthesize",
+            "objective": "Explain what the TLS and credentials guide establishes and what it cannot establish about compliance or encryption at rest.",
+            "depends_on": [
+              "read-1"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Requested research analysis",
+            "completion_criteria": "Use dependency findings, cite sources, and preserve uncertainty",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "initial_plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "read-1",
+            "objective": "Investigate tls for: Explain what the TLS and credentials guide establishes and what it cannot establish about compliance or encryption at rest.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/tls"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-1"
+            ]
+          },
+          {
+            "task_id": "synthesize",
+            "objective": "Explain what the TLS and credentials guide establishes and what it cannot establish about compliance or encryption at rest.",
+            "depends_on": [
+              "read-1"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Requested research analysis",
+            "completion_criteria": "Use dependency findings, cite sources, and preserve uncertainty",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "revisions": [],
+      "counts": {
+        "model_calls": 9,
+        "tool_calls": 2,
+        "task_attempts": 2,
+        "revisions": 0,
+        "actions": {
+          "read-1": 4,
+          "synthesize": 1
+        }
+      },
+      "latency_seconds": 0.015,
+      "source_count": 1,
+      "expected_source_coverage": {
+        "covered": 1,
+        "expected": 1
+      },
+      "primary_source_count": 1,
+      "accepted_task_count": 2,
+      "required_deliverables_satisfied": true,
+      "limitation_count": 2,
+      "review_outcomes": [
+        "accept",
+        "accept"
+      ],
+      "cited_findings": 2,
+      "invalid_citation_references": 0,
+      "roles": {
+        "planner": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "executor": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "reviewer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "writer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        }
+      },
+      "usage": [],
+      "semantic_quality": "Independent review required; provenance does not prove truth",
+      "monetary_cost": null,
+      "cost_note": "No verified pricing table; report usage without a monetary estimate"
+    },
+    {
+      "case": "synthesis-fixed-baseline",
+      "status": "complete",
+      "terminal_reason": "completed",
+      "artifacts": "outputs\\20261212T131957Z-6ef6e760",
+      "plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "collect",
+            "objective": "Explain what the TLS and credentials guide establishes and what it cannot establish about compliance or encryption at rest.",
+            "depends_on": [],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Gather relevant sourced findings",
+            "completion_criteria": "Find evidence for the request and state gaps",
+            "deliverables": [
+              "facts"
+            ]
+          },
+          {
+            "task_id": "analyze",
+            "objective": "Synthesize the collected findings into the requested brief",
+            "depends_on": [
+              "collect"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Final analysis",
+            "completion_criteria": "Answer the goal with cited support and explicit gaps",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "initial_plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "collect",
+            "objective": "Explain what the TLS and credentials guide establishes and what it cannot establish about compliance or encryption at rest.",
+            "depends_on": [],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Gather relevant sourced findings",
+            "completion_criteria": "Find evidence for the request and state gaps",
+            "deliverables": [
+              "facts"
+            ]
+          },
+          {
+            "task_id": "analyze",
+            "objective": "Synthesize the collected findings into the requested brief",
+            "depends_on": [
+              "collect"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Final analysis",
+            "completion_criteria": "Answer the goal with cited support and explicit gaps",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "revisions": [],
+      "counts": {
+        "model_calls": 8,
+        "tool_calls": 2,
+        "task_attempts": 2,
+        "revisions": 0,
+        "actions": {
+          "collect": 4,
+          "analyze": 1
+        }
+      },
+      "latency_seconds": 0.016,
+      "source_count": 1,
+      "expected_source_coverage": {
+        "covered": 1,
+        "expected": 1
+      },
+      "primary_source_count": 1,
+      "accepted_task_count": 2,
+      "required_deliverables_satisfied": true,
+      "limitation_count": 2,
+      "review_outcomes": [
+        "accept",
+        "accept"
+      ],
+      "cited_findings": 2,
+      "invalid_citation_references": 0,
+      "roles": {
+        "planner": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "executor": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "reviewer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "writer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        }
+      },
+      "usage": [],
+      "semantic_quality": "Independent review required; provenance does not prove truth",
+      "monetary_cost": null,
+      "cost_note": "No verified pricing table; report usage without a monetary estimate"
+    },
+    {
+      "case": "synthesis-scripted-role-split",
+      "status": "complete",
+      "terminal_reason": "completed",
+      "artifacts": "outputs\\20261212T131957Z-7e6bae76",
+      "plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "read-1",
+            "objective": "Investigate tls for: Explain what the TLS and credentials guide establishes and what it cannot establish about compliance or encryption at rest.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/tls"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-1"
+            ]
+          },
+          {
+            "task_id": "synthesize",
+            "objective": "Explain what the TLS and credentials guide establishes and what it cannot establish about compliance or encryption at rest.",
+            "depends_on": [
+              "read-1"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Requested research analysis",
+            "completion_criteria": "Use dependency findings, cite sources, and preserve uncertainty",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "initial_plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "read-1",
+            "objective": "Investigate tls for: Explain what the TLS and credentials guide establishes and what it cannot establish about compliance or encryption at rest.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/tls"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-1"
+            ]
+          },
+          {
+            "task_id": "synthesize",
+            "objective": "Explain what the TLS and credentials guide establishes and what it cannot establish about compliance or encryption at rest.",
+            "depends_on": [
+              "read-1"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Requested research analysis",
+            "completion_criteria": "Use dependency findings, cite sources, and preserve uncertainty",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "revisions": [],
+      "counts": {
+        "model_calls": 9,
+        "tool_calls": 2,
+        "task_attempts": 2,
+        "revisions": 0,
+        "actions": {
+          "read-1": 4,
+          "synthesize": 1
+        }
+      },
+      "latency_seconds": 0.016,
+      "source_count": 1,
+      "expected_source_coverage": {
+        "covered": 1,
+        "expected": 1
+      },
+      "primary_source_count": 1,
+      "accepted_task_count": 2,
+      "required_deliverables_satisfied": true,
+      "limitation_count": 2,
+      "review_outcomes": [
+        "accept",
+        "accept"
+      ],
+      "cited_findings": 2,
+      "invalid_citation_references": 0,
+      "roles": {
+        "planner": {
+          "route": "offline",
+          "model": "scripted-capable-planner"
+        },
+        "executor": {
+          "route": "offline",
+          "model": "scripted-fast-executor"
+        },
+        "reviewer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "writer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        }
+      },
+      "usage": [],
+      "semantic_quality": "Independent review required; provenance does not prove truth",
+      "monetary_cost": null,
+      "cost_note": "No verified pricing table; report usage without a monetary estimate"
+    },
+    {
+      "case": "controlled-scripted-replanning",
+      "status": "complete",
+      "terminal_reason": "completed",
+      "artifacts": "outputs\\20261212T131957Z-b6fd8a3b",
+      "plan": {
+        "revision": 2,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "read-1",
+            "objective": "Investigate backups-legacy for: Check the assumption that every hosted tier includes daily backups, comparing the historical and current backup policies.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/backups-legacy"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-1"
+            ]
+          },
+          {
+            "task_id": "read-2",
+            "objective": "Investigate backups-current for: Check the assumption that every hosted tier includes daily backups, comparing the historical and current backup policies.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/backups-current"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-2"
+            ]
+          },
+          {
+            "task_id": "synthesize",
+            "objective": "Check the assumption that every hosted tier includes daily backups, comparing the historical and current backup policies.",
+            "depends_on": [
+              "read-1",
+              "read-2"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Requested research analysis",
+            "completion_criteria": "Use dependency findings, cite sources, and preserve uncertainty",
+            "deliverables": [
+              "answer"
+            ]
+          },
+          {
+            "task_id": "updated-synthesis",
+            "objective": "Reconcile the current policy without the invalidated assumption",
+            "depends_on": [
+              "read-2"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Updated conclusion",
+            "completion_criteria": "Use current policy evidence and flag the outdated premise",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "initial_plan": {
+        "revision": 1,
+        "assumptions": [],
+        "tasks": [
+          {
+            "task_id": "read-1",
+            "objective": "Investigate backups-legacy for: Check the assumption that every hosted tier includes daily backups, comparing the historical and current backup policies.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/backups-legacy"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-1"
+            ]
+          },
+          {
+            "task_id": "read-2",
+            "objective": "Investigate backups-current for: Check the assumption that every hosted tier includes daily backups, comparing the historical and current backup policies.",
+            "depends_on": [],
+            "required_inputs": [
+              "https://research.example/backups-current"
+            ],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Supported source findings",
+            "completion_criteria": "Cite fetched source and state limits",
+            "deliverables": [
+              "facts-2"
+            ]
+          },
+          {
+            "task_id": "synthesize",
+            "objective": "Check the assumption that every hosted tier includes daily backups, comparing the historical and current backup policies.",
+            "depends_on": [
+              "read-1",
+              "read-2"
+            ],
+            "required_inputs": [],
+            "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+            "output_description": "Requested research analysis",
+            "completion_criteria": "Use dependency findings, cite sources, and preserve uncertainty",
+            "deliverables": [
+              "answer"
+            ]
+          }
+        ],
+        "required_deliverables": [
+          "answer"
+        ]
+      },
+      "revisions": [
+        {
+          "before": {
+            "revision": 1,
+            "assumptions": [],
+            "tasks": [
+              {
+                "task_id": "read-1",
+                "objective": "Investigate backups-legacy for: Check the assumption that every hosted tier includes daily backups, comparing the historical and current backup policies.",
+                "depends_on": [],
+                "required_inputs": [
+                  "https://research.example/backups-legacy"
+                ],
+                "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+                "output_description": "Supported source findings",
+                "completion_criteria": "Cite fetched source and state limits",
+                "deliverables": [
+                  "facts-1"
+                ]
+              },
+              {
+                "task_id": "read-2",
+                "objective": "Investigate backups-current for: Check the assumption that every hosted tier includes daily backups, comparing the historical and current backup policies.",
+                "depends_on": [],
+                "required_inputs": [
+                  "https://research.example/backups-current"
+                ],
+                "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+                "output_description": "Supported source findings",
+                "completion_criteria": "Cite fetched source and state limits",
+                "deliverables": [
+                  "facts-2"
+                ]
+              },
+              {
+                "task_id": "synthesize",
+                "objective": "Check the assumption that every hosted tier includes daily backups, comparing the historical and current backup policies.",
+                "depends_on": [
+                  "read-1",
+                  "read-2"
+                ],
+                "required_inputs": [],
+                "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+                "output_description": "Requested research analysis",
+                "completion_criteria": "Use dependency findings, cite sources, and preserve uncertainty",
+                "deliverables": [
+                  "answer"
+                ]
+              }
+            ],
+            "required_deliverables": [
+              "answer"
+            ]
+          },
+          "after": {
+            "revision": 2,
+            "assumptions": [],
+            "tasks": [
+              {
+                "task_id": "read-1",
+                "objective": "Investigate backups-legacy for: Check the assumption that every hosted tier includes daily backups, comparing the historical and current backup policies.",
+                "depends_on": [],
+                "required_inputs": [
+                  "https://research.example/backups-legacy"
+                ],
+                "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+                "output_description": "Supported source findings",
+                "completion_criteria": "Cite fetched source and state limits",
+                "deliverables": [
+                  "facts-1"
+                ]
+              },
+              {
+                "task_id": "read-2",
+                "objective": "Investigate backups-current for: Check the assumption that every hosted tier includes daily backups, comparing the historical and current backup policies.",
+                "depends_on": [],
+                "required_inputs": [
+                  "https://research.example/backups-current"
+                ],
+                "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+                "output_description": "Supported source findings",
+                "completion_criteria": "Cite fetched source and state limits",
+                "deliverables": [
+                  "facts-2"
+                ]
+              },
+              {
+                "task_id": "synthesize",
+                "objective": "Check the assumption that every hosted tier includes daily backups, comparing the historical and current backup policies.",
+                "depends_on": [
+                  "read-1",
+                  "read-2"
+                ],
+                "required_inputs": [],
+                "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+                "output_description": "Requested research analysis",
+                "completion_criteria": "Use dependency findings, cite sources, and preserve uncertainty",
+                "deliverables": [
+                  "answer"
+                ]
+              },
+              {
+                "task_id": "updated-synthesis",
+                "objective": "Reconcile the current policy without the invalidated assumption",
+                "depends_on": [
+                  "read-2"
+                ],
+                "required_inputs": [],
+                "source_expectations": "Use relevant retrieved evidence; label uncertainty.",
+                "output_description": "Updated conclusion",
+                "completion_criteria": "Use current policy evidence and flag the outdated premise",
+                "deliverables": [
+                  "answer"
+                ]
+              }
+            ],
+            "required_deliverables": [
+              "answer"
+            ]
+          },
+          "reason": "Supersede historical conclusion and dependent synthesis",
+          "superseded_task_ids": [
+            "read-1",
+            "synthesize"
+          ]
+        }
+      ],
+      "counts": {
+        "model_calls": 17,
+        "tool_calls": 4,
+        "task_attempts": 4,
+        "revisions": 1,
+        "actions": {
+          "read-1": 4,
+          "read-2": 5,
+          "updated-synthesis": 1
+        }
+      },
+      "latency_seconds": 0.015,
+      "source_count": 2,
+      "expected_source_coverage": {
+        "covered": 2,
+        "expected": 2
+      },
+      "primary_source_count": 2,
+      "accepted_task_count": 2,
+      "required_deliverables_satisfied": true,
+      "limitation_count": 2,
+      "review_outcomes": [
+        "accept",
+        "replan",
+        "accept",
+        "accept"
+      ],
+      "cited_findings": 2,
+      "invalid_citation_references": 0,
+      "roles": {
+        "planner": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "executor": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "reviewer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        },
+        "writer": {
+          "route": "offline",
+          "model": "scripted-contract-check"
+        }
+      },
+      "usage": [],
+      "semantic_quality": "Independent review required; provenance does not prove truth",
+      "monetary_cost": null,
+      "cost_note": "No verified pricing table; report usage without a monetary estimate"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "comparison-live-generated": {
+    "revision": 1,
+    "assumptions": [
+      "The fixture corpus is synthetic and frozen as of 2026-12-01; findings reflect only these sources and are not current market research.",
+      "No pricing figures appear in the catalog titles, so cost drivers will be described qualitatively unless the fetched sources contain cost details.",
+      "The unavailable independent performance study cannot be relied upon; its absence will be noted as an evidence gap.",
+      "No seed URLs given, so sources will be drawn from the provided catalog."
+    ],
+    "tasks": [
+      {
+        "task_id": "T1",
+        "objective": "Extract operational and data-control characteristics of the hosted offering from the hosted operations source and the current (2026) backup policy, using the legacy 2024 backup policy only to illustrate superseded guidance.",
+        "depends_on": [],
+        "required_inputs": [
+          "https://research.example/hosted",
+          "https://research.example/backups-current",
+          "https://research.example/backups-legacy"
+        ],
+        "source_expectations": "Prefer the 2026 primary sources; treat backups-legacy as outdated and label any contrast explicitly. Note any missing details rather than inferring them.",
+        "output_description": "Structured notes on hosted operational model (provisioning, backups, tiering), data-control and retention implications, and any stated cost-related items, each with source URL and date.",
+        "completion_criteria": "Each claim cites a fetched source URL and date; current vs legacy backup guidance is distinguished; gaps are flagged.",
+        "deliverables": [
+          "hosted_operations_profile.md"
+        ]
+      },
+      {
+        "task_id": "T2",
+        "objective": "Extract operational and data-control characteristics of the self-hosted engine from the deployment guide, migration/rollback checklist, version two release notes, and TLS/credentials guide, capturing upgrade, rollback, and security obligations the team must own.",
+        "depends_on": [],
+        "required_inputs": [
+          "https://research.example/self-hosted",
+          "https://research.example/migration",
+          "https://research.example/release",
+          "https://research.example/tls"
+        ],
+        "source_expectations": "Use the available primary synthetic sources; label version-specific or guide-scoped statements and note where coverage is absent (e.g., no performance study available).",
+        "output_description": "Structured notes on self-hosted deployment/operations burden, migration and rollback steps, version upgrade considerations, security/credential responsibilities, and stated cost drivers, with source URLs and dates.",
+        "completion_criteria": "Each claim cites a fetched source URL and date; operational ownership items are enumerated; upgrade/rollback and security duties are captured; missing evidence is flagged.",
+        "deliverables": [
+          "self_hosted_operations_profile.md"
+        ]
+      },
+      {
+        "task_id": "T3",
+        "objective": "Request sources describing vector-search architectures and performance considerations to fill gaps, and document which gaps remain (notably the unavailable independent study).",
+        "depends_on": [],
+        "required_inputs": [
+          "search_sources(query)"
+        ],
+        "source_expectations": "Search the catalog for relevant coverage; the unavailable performance study must be recorded as inaccessible rather than summarized.",
+        "output_description": "List of any additional relevant catalog sources with suitability notes, plus an explicit gap register (including the unavailable study) with implications for the comparison.",
+        "completion_criteria": "Searches performed are recorded; unavailable or irrelevant sources are explicitly listed as gaps; no facts are invented for missing sources.",
+        "deliverables": [
+          "evidence_gap_register.md"
+        ]
+      },
+      {
+        "task_id": "T4",
+        "objective": "Synthesize hosted vs self-hosted profiles into a comparison across operations, data control, and cost drivers, then produce a recommendation for a small Python team with conditions and evidence limits.",
+        "depends_on": [
+          "T1",
+          "T2",
+          "T3"
+        ],
+        "required_inputs": [
+          "hosted_operations_profile.md",
+          "self_hosted_operations_profile.md",
+          "evidence_gap_register.md"
+        ],
+        "source_expectations": "Reason only from dependency outputs; carry forward source attributions, dates, and gap disclosures; do not research anew.",
+        "output_description": "A comparison table plus recommendation narrative: operational burden, data control, qualitative cost drivers, decision criteria for a small team, recommended path with conditions, and stated evidence limits (synthetic corpus, unavailable performance study).",
+        "completion_criteria": "Every comparison claim traces to T1/T2 findings; recommendation states assumptions and reversing conditions; evidence limits and unresolved questions are explicit.",
+        "deliverables": [
+          "comparison_and_recommendation.md"
+        ]
+      }
+    ],
+    "required_deliverables": [
+      "hosted_operations_profile.md",
+      "self_hosted_operations_profile.md",
+      "evidence_gap_register.md",
+      "comparison_and_recommendation.md"
+    ]
+  },
+  "migration-live-generated": {
+    "revision": 1,
+    "assumptions": [
+      "Corpus is the synthetic frozen fixture set dated 2026-12-01; no live web research is possible.",
+      "The team deploys a self-hosted Python service but may consume hosted capabilities; both deployment guides are relevant.",
+      "Version two refers to the release described in the Example Engine v2 release notes (2026-10-20).",
+      "No team-specific stack, traffic profile, or SLO figures are supplied, so acceptance criteria are framed as decisions the team must set, not invented numbers.",
+      "The independent performance study is unavailable and cannot be relied upon."
+    ],
+    "tasks": [
+      {
+        "task_id": "T1",
+        "objective": "Establish v2 breaking changes, deprecations, and required configuration or client-code changes from the release notes and migration checklist, plus TLS/credential requirements.",
+        "depends_on": [],
+        "required_inputs": [
+          "https://research.example/release",
+          "https://research.example/migration",
+          "https://research.example/tls"
+        ],
+        "source_expectations": "Primary Example Engine/Platform docs only; extract exact excerpts for each claimed change; note gaps rather than inferring unlisted changes.",
+        "output_description": "Change inventory mapping each v2 change to affected Python client usage, config, or credentials, with exact excerpts and source URLs.",
+        "completion_criteria": "Every compatibility item is tied to an excerpt from the release, migration, or TLS guide; unsupported items are flagged as open questions; no invented version numbers or API names.",
+        "deliverables": [
+          "compatibility_change_inventory.md",
+          "excerpt_citations.json"
+        ]
+      },
+      {
+        "task_id": "T2",
+        "objective": "Determine deployment-topology and operational differences between self-hosted and hosted Example Engine relevant to a v2 cutover, including backup/restore posture using the current (2026-11-20) policy and noting the legacy 2024 policy is superseded.",
+        "depends_on": [],
+        "required_inputs": [
+          "https://research.example/self-hosted",
+          "https://research.example/hosted",
+          "https://research.example/backups-current",
+          "https://research.example/backups-legacy"
+        ],
+        "source_expectations": "Primary deployment and backup sources; current backup policy takes precedence over legacy; record exact excerpts.",
+        "output_description": "Operational profile covering topology, backup/restore, and deployment differences that affect cutover and rollback.",
+        "completion_criteria": "Differences are documented with excerpts; the legacy policy is explicitly marked historical/superseded; residual unknowns are listed.",
+        "deliverables": [
+          "operational_profile.md"
+        ]
+      },
+      {
+        "task_id": "T3",
+        "objective": "Synthesize T1 and T2 into compatibility checks, cutover acceptance criteria, and rollback safeguards for a small Python team, including evidence limits (unavailable performance study, team-specific numbers to be set internally).",
+        "depends_on": [
+          "T1",
+          "T2"
+        ],
+        "required_inputs": [
+          "compatibility_change_inventory.md",
+          "operational_profile.md"
+        ],
+        "source_expectations": "Tool-free reasoning over T1/T2 outputs only; do not introduce new sources.",
+        "output_description": "Decision-ready migration assessment with pre-cutover compatibility checklist, cutover acceptance gates, rollback safeguards, and explicit assumptions and unresolved questions.",
+        "completion_criteria": "Each recommendation traces to T1/T2 evidence IDs; acceptance gates are stated as criteria the team must quantify; rollback safeguards include backup/restore and credential considerations; evidence limits stated.",
+        "deliverables": [
+          "migration_assessment.md",
+          "acceptance_and_rollback_checklist.md"
+        ]
+      }
+    ],
+    "required_deliverables": [
+      "compatibility_change_inventory.md",
+      "excerpt_citations.json",
+      "operational_profile.md",
+      "migration_assessment.md",
+      "acceptance_and_rollback_checklist.md"
+    ]
+  },
+  "synthesis-live-generated": {
+    "revision": 1,
+    "assumptions": [
+      "The question concerns only the named 'Example platform TLS and credentials guide' at https://research.example/tls; other catalog documents are out of scope unless that guide internally references them.",
+      "Fixture mode means all dates and content are synthetic historical evidence from a frozen corpus, not current web research.",
+      "Audience is a Python engineering team that may rely on this guide when making compliance or encryption-at-rest decisions."
+    ],
+    "tasks": [
+      {
+        "task_id": "t1",
+        "objective": "Retrieve and analyze the Example platform TLS and credentials guide to catalog exactly what it states, scopes, and asserts regarding TLS, credentials handling, and any mention of encryption at rest or compliance.",
+        "depends_on": [],
+        "required_inputs": [
+          "Seed URL https://research.example/tls",
+          "Available tools: search_sources, fetch_source, extract_exact_excerpt"
+        ],
+        "source_expectations": "Fetch the named guide in full; use extract_exact_excerpt to capture verbatim passages and page metadata (publisher, published_at 2026-09-10). If the guide is unavailable or truncated, record that as an evidence limit rather than substituting another document.",
+        "output_description": "A structured summary of the guide's scope and explicit statements, with verbatim excerpts and locators for each claim, and an inventory of topics the guide addresses versus omits.",
+        "completion_criteria": "Every statement attributed to the guide is backed by a verbatim excerpt with its location; the summary distinguishes what the guide explicitly says about TLS and credentials from what it does not address; unavailability or partial fetches are noted.",
+        "deliverables": [
+          "guide_scope_summary.md",
+          "verbatim_excerpt_log.json"
+        ]
+      },
+      {
+        "task_id": "t2",
+        "objective": "Derive a careful analysis of which compliance and encryption-at-rest conclusions can and cannot be justified from the guide alone, separating what the guide establishes, what it implies, and what requires outside evidence.",
+        "depends_on": [
+          "t1"
+        ],
+        "required_inputs": [
+          "Outputs of t1",
+          "reason_from_dependency_outputs"
+        ],
+        "source_expectations": "Rely only on t1's verbatim evidence; do not pull in other catalog documents or assume certifications, audit coverage, or encryption-at-rest guarantees not demonstrated in the guide.",
+        "output_description": "A 'can / cannot / undetermined' matrix mapping each candidate claim (e.g., TLS in transit, credential handling, encryption at rest, compliance certification or audit) to the supporting excerpt or explicit gap, with rationale for why each conclusion is or is not supportable from this guide alone.",
+        "completion_criteria": "Each matrix row cites a t1 excerpt or explicitly labels the claim as unsupported or undetermined; no claim rests on facts outside the guide; the boundary between transit security and at-rest encryption, and between technical controls and formal compliance, is clearly articulated.",
+        "deliverables": [
+          "compliance_encryption_matrix.md"
+        ]
+      },
+      {
+        "task_id": "t3",
+        "objective": "Produce a concise briefing for the Python engineering team explaining what the guide establishes and its limits, with practical implications for how the team should treat it as evidence.",
+        "depends_on": [
+          "t1",
+          "t2"
+        ],
+        "required_inputs": [
+          "Outputs of t1 and t2",
+          "reason_from_dependency_outputs"
+        ],
+        "source_expectations": "Synthesize from prior task outputs only; render findings without re-researching. Attribute claims to the guide, label evidence limits and fixture-mode caveats, and avoid inventing URLs, certifications, or dates.",
+        "output_description": "A short engineering-facing briefing: plain-language statement of what the guide establishes (with excerpt citations), explicit list of what it cannot establish about compliance and encryption at rest, and recommended next-step questions for the team without asserting unverified vendor facts.",
+        "completion_criteria": "Briefing covers both 'establishes' and 'cannot establish' sides, every claim traces to t1/t2 evidence or is labeled as a limitation, no new sources or facts are introduced, and it is readable by a small Python engineering team.",
+        "deliverables": [
+          "engineering_briefing.md"
+        ]
+      }
+    ],
+    "required_deliverables": [
+      "guide_scope_summary.md",
+      "verbatim_excerpt_log.json",
+      "compliance_encryption_matrix.md",
+      "engineering_briefing.md"
+    ]
+  }
+}
