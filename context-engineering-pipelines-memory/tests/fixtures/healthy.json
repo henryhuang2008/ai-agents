@@ -1,0 +1,19 @@
+{
+  "tool_calls": [
+    {"name": "read_configuration", "args": {}, "id": "call_config", "type": "tool_call"},
+    {"name": "read_connections", "args": {}, "id": "call_connections", "type": "tool_call"},
+    {"name": "read_logs", "args": {"limit": 10}, "id": "call_logs", "type": "tool_call"}
+  ],
+  "agent_final": "All connections were returned and there are no observed checkout timeouts.",
+  "report": {
+    "identity": "$identity", "summary": "The healthy reference run has no observed checkout failure.",
+    "outcome": "inconclusive",
+    "findings": [{"statement": "All pool connections are available and timeout count is zero", "sources": ["$source:read_connections"]}],
+    "recommended_actions": ["Use the leaky scenario to reproduce the incident"]
+  },
+  "extraction": {
+    "identity": "$identity", "candidates": [
+      {"scope": "$scope", "memory_type": "semantic", "content": "Demo checkout pool size is two", "sources": ["$source:read_configuration"], "service": "checkout", "fact_key": "database.pool_size", "value": 2}
+    ]
+  }
+}

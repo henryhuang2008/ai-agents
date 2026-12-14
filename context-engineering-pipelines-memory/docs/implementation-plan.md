@@ -1,12 +1,14 @@
 # Context engineering and memory: implementation plan
 
-Status: proposed plan; no application implementation has started.
+Status: all seven stages are implemented and verified for the local prototype.
 
 Date: 2026-12-09 (Asia/Shanghai).
 
+Updated: 2026-12-14 (Asia/Shanghai). Stages 4–7 completed; filter/keyword retrieval retained.
+
 This plan consolidates the conversation recorded in [conversation-transcript.md](conversation-transcript.md). Decisions and clarifications are summarized in [conversation-notes.md](conversation-notes.md).
 
-The proposed directory layout and module responsibilities are documented in [project-structure.md](project-structure.md). This is a documented structure only; application scaffolding has not been created.
+The implemented layout is documented in [project-structure.md](project-structure.md). All memory types, scoped Store retrieval, rolling summaries, prompt releases, per-call traces, and the evaluation harness now run on top of the Stage 3 persistence/recovery foundation.
 
 Detailed stage tasks, dependencies, and completion criteria are tracked in [todo.md](todo.md).
 
@@ -14,13 +16,15 @@ Detailed stage tasks, dependencies, and completion criteria are tracked in [todo
 
 Build a runnable incident investigation assistant that demonstrates conversation history, short-term working memory, long-term memory, resumable execution, context assembly, and versioned prompts.
 
-The example application will be a small API service with a reproducible database connection problem. The assistant will investigate actual logs and diagnostic results, record evidence-backed findings, resume an interrupted investigation, and reuse relevant knowledge in a later investigation.
+The example service uses real in-memory SQLite connections to model pool exhaustion. PostgreSQL separately stores workflow history, checkpoints, scoped knowledge, and metadata. The assistant investigates local evidence, resumes across process restarts, and retrieves relevant knowledge in later conversations.
 
 This is a new demonstration project, not a claimed production deployment. No production environment or private incident data is required.
 
-The current deliverable is documentation only. Implementation, package installation, database setup, Git initialization, and publishing are future work.
+Stage 1 provides contracts and configuration; Stage 2 adds the live investigation; Stage 3 adds durable history/checkpoints, artifacts, task configuration snapshots, and recovery. See [Stage 1 contracts](stage-1-contracts.md), [Stage 2 workflow](stage-2-workflow.md), and [Stage 3 persistence](stage-3-persistence.md). Stages 4–7 add searchable long-term memory, bounded context/summaries, immutable prompt releases, local traces, and evaluation. See [the completed implementation](stages-4-7.md), [measured results](evaluation-results.md), and [operations](operations.md). Git initialization and remote publishing are optional and were not performed.
 
-The assistant will run through a Python script at `scripts/run_investigation.py`, launched directly with Python after the environment is configured. The script will supply the request, conversation/task identifiers, and start-or-resume selection as Python data, then call the application's bootstrap and workflow. It will not require an argument parser or an installed console command. Credentials and deployment settings remain external configuration.
+The assistant runs through `scripts/run_investigation.py` with editable Python settings for start/resume and an optional tools-batch pause. It records a session receipt, restores saved identities/scenario on resume, and does not resubmit the original request. No argument parser or installed console command is required. Credentials and deployment settings remain external configuration.
+
+Keep every planned memory type, but use simple memory retrieval: scoped PostgreSQL records, structured fields, and keyword matching. The first version does not include a separate document-RAG system, document ingestion/chunking, embeddings, pgvector, or model-based reranking. Reading a known log/artifact by reference remains part of the diagnostic tools, not a document-search subsystem.
 
 ## 2. Architecture decisions
 
@@ -37,14 +41,14 @@ The assistant will run through a Python script at `scripts/run_investigation.py`
 | Original conversation | Application-owned append-only message/event history | Preserve the original record independently of context compaction |
 | Conversation compaction | A summarization node in the custom graph | Save a compact summary in graph state before building LLM context |
 | Prompt management | Local prompt files, local Git, immutable release references | Version instructions and support reproducible task execution |
-| Semantic retrieval | Optional pgvector addition after baseline retrieval evaluation | Add embeddings when measured retrieval needs justify them |
+| Memory retrieval | Project/type/status filters plus basic keyword matching over stored memory records | Retrieve useful facts, episodes, and procedures without a vector index or a document-RAG subsystem |
 | Large artifacts | Local files initially, referenced by stable IDs and content hashes | Avoid embedding full logs and reports into every checkpoint or prompt |
 
 MemGPT/Letta, Redis, a hosted prompt platform, and GitHub are not required for the first version. LangGraph supplies execution and persistence primitives; the application still decides what to remember and retrieve.
 
 ### DeepSeek integration plan
 
-DeepSeek is the selected LLM provider. The exact model identifier and any reasoning mode remain configurable and will be selected after checking current capabilities and running the integration checks. Start with one supported model configuration across the LLM-powered steps; introduce different per-step models only if evaluation justifies them.
+DeepSeek is the selected LLM provider. The configured `deepseek-flash` model with thinking disabled passed separate Stage 2 live leaky/healthy checks: tool calls, continuation, validated JSON reports, and candidate extraction. Other models/modes remain configurable but require their own checks. Keep this single configuration across the LLM-powered steps; introduce different per-step models only if evaluation justifies them.
 
 - Configure the API key, base URL, model identifier, supported generation settings, request timeout, retry limit, and token budgets outside prompt files. Use environment variables such as `DEEPSEEK_API_KEY`, `DEEPSEEK_BASE_URL`, and `DEEPSEEK_MODEL`. Do not store credentials in prompts, memories, checkpoints, or execution logs.
 - Evaluate the maintained LangChain DeepSeek integration against the chosen package/model versions. If it does not cover the required API features, use a small adapter over DeepSeek's supported API interface. API compatibility does not imply identical support for every provider-specific feature.
@@ -53,7 +57,7 @@ DeepSeek is the selected LLM provider. The exact model identifier and any reason
 - Handle authentication errors, rate limits, timeouts, and transient server errors explicitly. Retry only appropriate failures with bounded backoff; keep LLM-request retries separate from retries of external tool actions.
 - Record provider, model identifier, selected mode, and relevant settings with each run. Pin this configuration alongside the prompt release in task state so an existing task does not silently adopt a new model configuration on resume. Provider model aliases may change, so this does not guarantee identical outputs over time.
 
-Using DeepSeek does not change ownership of history, long-term memory, or checkpoints: these remain in application-managed storage and LangGraph persistence. Only the selected context is sent to the LLM API. Semantic retrieval initially uses scoped metadata and keyword search; DeepSeek chat-model selection does not imply an embedding service is available. Choose an embedding model separately if pgvector is added later.
+Using DeepSeek does not change ownership of history, long-term memory, or checkpoints: these remain in application-managed storage and LangGraph persistence. Only the selected context is sent to the LLM API. The initial retrieval path does not require embeddings or another model/provider.
 
 ## 3. Storage boundaries and memory types
 
@@ -71,6 +75,22 @@ Episodic, semantic, and procedural memories are all forms of long-term memory. W
 | Artifact | Logs, diagnostic output, patches, reports, and their metadata | Write when generated or collected | Read selected sections when evidence is needed |
 
 The same incident can generate a history entry, an episode, a fact, and a checkpoint. These records should link to common evidence rather than be treated as independent confirmations.
+
+### Simple memory retrieval for the first version
+
+Semantic memory means facts and preferences; it does not imply semantic/vector search. Episodic, semantic, and procedural records all remain part of the design.
+
+1. Restore the current thread's working state and summary directly through LangGraph. Do not search a vector index for task state.
+2. Filter long-term records by owner/project, requested memory types, and eligible status; exclude expired and superseded records.
+3. Select current facts using structured keys such as service/configuration name. Match episode and procedure records using simple fields/tags and keywords such as service name, symptom, or error code.
+4. Use a deterministic ordering: stronger field/keyword matches first, verified records before unverified candidates, then a documented recency tie-breaker. Do not use an LLM reranker.
+5. Return a small configurable maximum, retain source IDs, and fit the selected records into the context budget. Return no memories when nothing relevant matches; do not inject unrelated records to fill a quota.
+
+Keep this behind one memory-retrieval interface using the PostgreSQL-backed Store adapter and supported metadata operations. Basic keyword matching can be implemented in the adapter over scoped records if the Store has no suitable keyword operation; it must not silently enable vector search. Start with the small demonstration dataset rather than adding a separate search service.
+
+The resulting flow is: current task -> scoped fact/episode/procedure lookup -> selected memory records -> DeepSeek context. This is memory-assisted generation; no dedicated RAG framework is needed.
+
+Document ingestion, chunking, embeddings, vector search, and advanced ranking are outside the first version. Reconsider them only if later evidence shows important memories are missed by keywords or the user requests searching a substantial document collection. They are not completion requirements for this project version.
 
 ## 4. Identity, metadata, and lifecycle
 
@@ -121,15 +141,15 @@ For each LLM call:
 1. Load or restore the current task/thread state.
 2. Resolve the pinned prompt templates and validate required variables.
 3. Compact older active conversation if needed.
-4. Retrieve scoped project facts, similar episodes, applicable procedures, and relevant documents.
+4. Retrieve scoped project facts, relevant episodes, and applicable procedures using structured filters and basic keywords.
 5. Select current evidence and tools appropriate to the workflow step.
 6. Allocate an input budget based on the selected DeepSeek model, reserving capacity for output, tool interactions, and model-specific reasoning requirements where applicable.
 7. Construct messages using the selected DeepSeek model's supported instruction roles and tool-message format.
 8. Call DeepSeek through the shared client adapter, validate outputs, execute allowed tools, record results, and continue the graph.
 
-Context components are instructions, current user request, selected recent conversation, conversation summary, working state, retrieved memories/documents, relevant tool results, tool definitions, and output requirements.
+Context components are instructions, current user request, selected recent conversation, conversation summary, working state, retrieved memory records, selected tool/artifact excerpts, tool definitions, and output requirements. There is no document-ingestion or document-retrieval stage in the first version.
 
-Do not serialize the entire checkpoint or database into a prompt. Keep instructions distinguishable from retrieved data, and preserve source attribution and verification status. Current authoritative evidence can supersede historical memory. Access scope is enforced before ranking, and retrieved document or memory text must not acquire system-instruction privileges.
+Do not serialize the entire checkpoint or database into a prompt. Keep instructions distinguishable from memory and diagnostic evidence, and preserve source attribution and verification status. Current authoritative evidence can supersede historical memory. Access scope is enforced before matching/ranking, and memory or artifact text must not acquire system-instruction privileges.
 
 Record which context revisions were selected so an answer can be investigated later.
 
@@ -150,7 +170,7 @@ Summarization is not long-term memory extraction. The two operations have separa
 | Application starts | Load DeepSeek client configuration, prompt releases, graph definitions, database connections, checkpointer, and Store; validate required settings without preloading all user memories |
 | Existing thread resumes | Restore its checkpointed state and pinned prompts; reconcile uncertain tool operations; retrieve or refresh relevant knowledge as needed |
 | New task starts | Create fresh task-specific working state; retain thread context only when appropriate; retrieve scoped durable memories |
-| New LLM call begins | Select a bounded context from state, history, memory, documents, and tools |
+| New LLM call begins | Select a bounded context from state, history, filtered memory records, and current tool/artifact evidence |
 
 The example should distinguish a new task in an existing conversation from a wholly new conversation. Neither should inherit irrelevant working hypotheses from an earlier incident.
 
@@ -173,12 +193,12 @@ Prompt release process: edit, validate, run representative evaluations, compare 
 | 1. Define contracts | State, history, memory, identity, artifact, and prompt schemas; DeepSeek client contract and model/package choices | Ownership, lifecycle, persistence boundaries, and required model capabilities are documented |
 | 2. Connect DeepSeek and build the example environment | Python runner script, shared LLM adapter, capability checks, small API service, reproducible connection failure, bounded diagnostic tools, evidence fixtures | The Python script starts an investigation; DeepSeek can complete a tool-call round trip and validated structured extraction; a diagnostic run reproduces the service issue |
 | 3. Add persistence and recovery | PostgreSQL history, LangGraph checkpointer, structured state, idempotent operation records, script-based resume selection | An interrupted task resumes through the Python script using its existing thread identity, with recorded progress and reconciliation of uncertain actions |
-| 4. Add memory lifecycle | Save/retrieve episodes, facts, and procedures; provenance and conflict handling | A later session recalls relevant verified evidence without crossing scope |
-| 5. Add context management | Retrieval, token budgeting, summarization, selected tools and evidence | Long conversations remain within budget while preserving critical constraints |
+| 4. Add memory lifecycle | Save/retrieve episodes, facts, and procedures; provenance, conflict handling, and simple filter/keyword lookup | A later session recalls relevant verified evidence without crossing scope or requiring embeddings |
+| 5. Add context management | Simple memory selection, token budgeting, summarization, selected tools and evidence | Long conversations remain within budget while preserving critical constraints, without a document-RAG pipeline |
 | 6. Add prompt management | Versioned templates, pinned releases, per-call context records | A resumed task resolves the original prompt release after a newer release exists |
 | 7. Evaluate and document | Demonstration walkthrough and focused integration/evaluation cases | The end-to-end scenarios below pass with documented limits |
 
-Phases describe future work and do not authorize production deployment or publishing. No implementation is included in this documentation change.
+All seven phases are complete for the documented prototype. Evidence is recorded in [todo.md](todo.md): 89 regression tests, eight fixture acceptance cases comparing retained prompt releases, and separate live recall/summary/recovery checks. No deployment or remote publishing is included.
 
 ## 12. End-to-end verification plan
 
@@ -189,6 +209,7 @@ Phases describe future work and do not authorize production deployment or publis
 - Interrupted incident: restart at a known boundary and continue without losing completed progress.
 - Ambiguous side effect: simulate interruption after an operation but before result persistence; reconcile before retrying.
 - Similar incident in a new conversation: retrieve useful prior knowledge while starting with clean task state.
+- Simple retrieval: retrieve a fact by structured service/key fields and an episode/procedure by known tags or keywords; verify irrelevant or out-of-scope records are excluded and no relevant match yields an empty result.
 - Changed configuration: supersede an old fact and ensure normal retrieval selects the current fact.
 - Long conversation: compact history without losing explicit user constraints or splitting tool interactions.
 - Isolation: prevent memories from another owner/project from entering retrieval results.
@@ -200,6 +221,19 @@ Begin with deterministic diagnostic fixtures and focused integration tests. Broa
 
 ## 13. Decisions to resolve during implementation
 
-The LLM provider is DeepSeek. Choose the exact DeepSeek model/mode, supported client and LangGraph package versions, local database setup, numeric context budgets, retention periods, and artifact storage location during implementation. An embedding provider/model is a separate decision if semantic vector search is introduced. Start with read-only diagnostic tools. Add mutating operations only when the example's recovery and permission behavior are explicit.
+The initial DeepSeek model/mode, direct dependency versions, configurable budgets/retention defaults, identity contracts, and simple lookup rules are recorded in [stage-1-contracts.md](stage-1-contracts.md). Validate them against live model behavior and the actual database in later stages, refining defaults when measured evidence requires it. No embedding provider or vector database extension needs to be selected for this version. Start with read-only diagnostic tools. Add mutating operations only when the example's recovery and permission behavior are explicit.
 
-These details do not block the architecture plan. The immediate next deliverable is a review of this plan; application implementation has not begun.
+Implementation is complete within the documented promotion and compaction boundaries. Candidate-only extraction is separate from deterministic application promotion; procedures cover the validated read-only workflow. Future vector/document search, general natural-language preference inference, broader remediation verification, hosted services, and production hardening require separate scope.
+
+## 14. Final implementation decisions and evidence
+
+- Official PostgreSQL Store namespaces separate owner/project/type. Candidate isolation, exact diagnostic fact checks, explicit preferences, observed episodes, and validated diagnostic procedures are implemented.
+- Semantic updates use source observation time; delayed tasks cannot overwrite newer facts. Same-value confirmation refreshes evidence without changing the value version.
+- Required context is budget checked with conservative byte bounds. Optional records are dropped first; rolling summaries compact completed earlier task prefixes and retain original history.
+- JSON repair regenerates from original inputs plus concise validation feedback, keeping invalid drafts out of the next prompt while retaining redacted trace evidence.
+- Immutable prompt releases and task pins are local. New workflow 4.0.0 records application/schema/context identifiers; legacy workflow-3 recovery remains supported.
+- Cleanup is explicit and scoped. Evidence needed by active memories is protected; history/checkpoint/artifact categories are retained together until eligible. Receipt/export copies have their own lifecycle.
+- The evaluated release is `r_2a927c954e86a11219f14eaa`; the retained prompt baseline is `r_2aee047292cea330ac59c05e`. Package version is 0.7.0.
+- Matched fixture memory use did not reduce model calls or diagnostic reads and increased input size. No efficiency or model-quality improvement is inferred from fixtures.
+
+Numeric budgets, retention days, and model selection remain configurable. Broader behavior changes should be checked against the acceptance cases rather than silently expanding retrieval scope.

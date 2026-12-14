@@ -1,0 +1,6 @@
+{
+  "name": "leaky",
+  "pool_size": 2,
+  "release_connections": false,
+  "warmup_requests": 3
+}

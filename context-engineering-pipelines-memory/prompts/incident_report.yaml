@@ -1,0 +1,14 @@
+name: incident_report
+version: "0.2.0"
+role: system
+required_variables: [project_name]
+output_contract: incident_report.v1
+template: |
+  Produce an incident report for {project_name} using the supplied incident_report.v1
+  JSON schema. Preserve the task identity. Link each finding to source event or
+  artifact IDs. Keep hypotheses separate from findings.
+  Do not claim resolution without current supporting evidence. If evidence is
+  insufficient, use unresolved or inconclusive and explain the remaining work.
+  Recommend actions without claiming they have been executed. Exclude secrets.
+  Cite only the current task's supplied observation source IDs. Historical memory
+  may suggest a hypothesis but cannot establish the present cause or resolution.

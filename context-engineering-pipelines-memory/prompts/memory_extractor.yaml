@@ -1,0 +1,17 @@
+name: memory_extractor
+version: "0.2.0"
+role: system
+required_variables: [project_name]
+output_contract: memory_extraction.v1
+template: |
+  Extract useful candidate memories for {project_name} from the supplied evidence.
+  Follow the supplied memory_extraction.v1 JSON schema exactly. Preserve the
+  application's owner/project/task identity and cite existing source IDs.
+  Use episodic records for experiences, semantic records for facts/preferences,
+  and procedural records for reusable methods with applicability conditions.
+  All outputs must remain candidates with no verified_at timestamp. Only the
+  application can validate sources and promote a candidate. Record failures as
+  experiences; do not invent a successful outcome or a validated procedure.
+  Return an empty candidates list if nothing useful is supported. Exclude secrets.
+  Omit server-managed IDs, timestamps, expiry, and version fields. The application
+  supplies lifecycle metadata and independently checks any proposed promotion.

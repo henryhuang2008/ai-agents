@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=84,<85"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "context-engineering-pipelines-memory"
+version = "0.7.0"
+description = "A staged DeepSeek and LangGraph memory demonstration"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic==2.14.1",
+    "pydantic-settings==2.16.0",
+    "PyYAML==6.0.3",
+    "langgraph==1.2.16",
+    "langchain-deepseek==1.1.1",
+    "openai>=2.45,<4",
+]
+
+[project.optional-dependencies]
+postgres = ["langgraph-checkpoint-postgres==3.3.0", "psycopg[binary,pool]>=3.2,<4"]
+dev = ["pytest>=9.1,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"context_engineering.data" = ["incident_scenarios/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+markers = ["postgres: opt-in tests against TEST_DATABASE_URL; use an isolated development database"]

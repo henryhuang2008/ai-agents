@@ -1,0 +1,25 @@
+{
+  "tool_calls": [
+    {"name": "read_configuration", "args": {}, "id": "call_config", "type": "tool_call"},
+    {"name": "read_connections", "args": {}, "id": "call_connections", "type": "tool_call"},
+    {"name": "read_logs", "args": {"limit": 10}, "id": "call_logs", "type": "tool_call"}
+  ],
+  "agent_final": "The pool is saturated. Configuration and logs show connections are not returned. No fix was applied.",
+  "report": {
+    "identity": "$identity",
+    "summary": "Checkout exhausts its two-connection demo pool because connections are not returned.",
+    "outcome": "unresolved",
+    "findings": [
+      {"statement": "No pool connections are available", "sources": ["$source:read_connections"]},
+      {"statement": "Connections are configured not to return and logs include POOL_TIMEOUT", "sources": ["$source:read_configuration", "$source:read_logs"]}
+    ],
+    "recommended_actions": ["Review connection cleanup and verify a controlled fix separately"]
+  },
+  "extraction": {
+    "identity": "$identity",
+    "candidates": [
+      {"scope": "$scope", "memory_type": "episodic", "content": "Checkout connection exhaustion observed; no repair applied", "sources": ["$source:read_connections", "$source:read_logs"], "service": "checkout", "situation": "Checkout timeouts", "actions": ["Read pool diagnostics and logs"], "outcome": "Pool saturated; incident unresolved"},
+      {"scope": "$scope", "memory_type": "semantic", "content": "Demo checkout pool size is two", "sources": ["$source:read_configuration"], "service": "checkout", "fact_key": "database.pool_size", "value": 2}
+    ]
+  }
+}

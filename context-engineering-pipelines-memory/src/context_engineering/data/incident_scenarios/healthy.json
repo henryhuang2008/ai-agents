@@ -1,0 +1,6 @@
+{
+  "name": "healthy",
+  "pool_size": 2,
+  "release_connections": true,
+  "warmup_requests": 3
+}
