@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "business-skill-runner"
+version = "0.1.0"
+description = "Provider-neutral business skill runner using Deep Agents and SSE MCP."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "deepagents",
+    "langchain",
+    "langchain-mcp-adapters",
+    "httpx",
+    "mcp>=1.20,<2",
+    "pydantic",
+]
+
+[project.optional-dependencies]
+deepseek = ["langchain-deepseek"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/business_skill_runner"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

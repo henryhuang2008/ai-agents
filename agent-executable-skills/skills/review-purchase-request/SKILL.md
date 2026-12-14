@@ -12,8 +12,8 @@ operational use requires the organization's approved policy and approval matrix.
 
 ## Runtime contract
 
-The MCP server and registered policy tool below are planned, not implemented yet.
-Use them only when exposed by the host. If either is unavailable, report the runtime
+Use the MCP reader and registered policy tool below when exposed by the host.
+If either is unavailable, report the runtime
 limitation and stop; do not substitute a model-only review or claim a tool ran.
 
 Retrieve evidence with MCP tool `get_purchase_request`, using the requested

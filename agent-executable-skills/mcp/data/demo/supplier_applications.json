@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "dataset_version": "demo-2026-12-v1",
+  "records": [
+    {
+      "record_type": "supplier_application",
+      "company_id": "DEMO-CO",
+      "record_id": "APP-2001",
+      "evidence_version": "1",
+      "evidence": {
+        "application_id": "APP-2001",
+        "legal_name": "Example Industrial Parts 2001 LLC",
+        "registration_id": "DEMO-REG-2001",
+        "country": "US",
+        "currency": "USD",
+        "supplier_type": "goods",
+        "request_type": "new_supplier",
+        "review_on": "2026-12-09",
+        "registry_match": "matched",
+        "tax_document_status": "present",
+        "duplicate_search_complete": true,
+        "candidate_supplier_ids": [],
+        "screening_status": "clear",
+        "screening_checked_on": "2026-12-01",
+        "bank_verification": "verified",
+        "source_refs": {
+          "application": "demo:DEMO-CO:supplier_application:APP-2001:application:application:v1",
+          "registry": "demo:DEMO-CO:supplier_application:APP-2001:application:registry:v1",
+          "tax_document": "demo:DEMO-CO:supplier_application:APP-2001:application:tax_document:v1",
+          "supplier_master": "demo:DEMO-CO:supplier_application:APP-2001:application:supplier_master:v1",
+          "screening": "demo:DEMO-CO:supplier_application:APP-2001:application:screening:v1",
+          "bank_verification": "demo:DEMO-CO:supplier_application:APP-2001:application:bank_verification:v1"
+        }
+      }
+    },
+    {
+      "record_type": "supplier_application",
+      "company_id": "DEMO-CO",
+      "record_id": "APP-2002",
+      "evidence_version": "1",
+      "evidence": {
+        "application_id": "APP-2002",
+        "legal_name": "Example Industrial Parts 2002 LLC",
+        "registration_id": "DEMO-REG-2002",
+        "country": "US",
+        "currency": "USD",
+        "supplier_type": "goods",
+        "request_type": "new_supplier",
+        "review_on": "2026-12-09",
+        "registry_match": "matched",
+        "tax_document_status": "missing",
+        "duplicate_search_complete": true,
+        "candidate_supplier_ids": [],
+        "screening_status": "clear",
+        "screening_checked_on": "2026-12-01",
+        "bank_verification": "verified",
+        "source_refs": {
+          "application": "demo:DEMO-CO:supplier_application:APP-2002:application:application:v1",
+          "registry": "demo:DEMO-CO:supplier_application:APP-2002:application:registry:v1",
+          "tax_document": "demo:DEMO-CO:supplier_application:APP-2002:application:tax_document:v1",
+          "supplier_master": "demo:DEMO-CO:supplier_application:APP-2002:application:supplier_master:v1",
+          "screening": "demo:DEMO-CO:supplier_application:APP-2002:application:screening:v1",
+          "bank_verification": "demo:DEMO-CO:supplier_application:APP-2002:application:bank_verification:v1"
+        }
+      }
+    },
+    {
+      "record_type": "supplier_application",
+      "company_id": "DEMO-CO",
+      "record_id": "APP-2003",
+      "evidence_version": "1",
+      "evidence": {
+        "application_id": "APP-2003",
+        "legal_name": "Example Industrial Parts 2003 LLC",
+        "registration_id": "DEMO-REG-2003",
+        "country": "US",
+        "currency": "USD",
+        "supplier_type": "goods",
+        "request_type": "new_supplier",
+        "review_on": "2026-12-09",
+        "registry_match": "matched",
+        "tax_document_status": "present",
+        "duplicate_search_complete": true,
+        "candidate_supplier_ids": [
+          "SUP-018"
+        ],
+        "screening_status": "clear",
+        "screening_checked_on": "2026-12-01",
+        "bank_verification": "verified",
+        "source_refs": {
+          "application": "demo:DEMO-CO:supplier_application:APP-2003:application:application:v1",
+          "registry": "demo:DEMO-CO:supplier_application:APP-2003:application:registry:v1",
+          "tax_document": "demo:DEMO-CO:supplier_application:APP-2003:application:tax_document:v1",
+          "supplier_master": "demo:DEMO-CO:supplier_application:APP-2003:application:supplier_master:v1",
+          "screening": "demo:DEMO-CO:supplier_application:APP-2003:application:screening:v1",
+          "bank_verification": "demo:DEMO-CO:supplier_application:APP-2003:application:bank_verification:v1"
+        }
+      }
+    },
+    {
+      "record_type": "supplier_application",
+      "company_id": "DEMO-CO",
+      "record_id": "APP-2004",
+      "evidence_version": "1",
+      "evidence": {
+        "application_id": "APP-2004",
+        "legal_name": "Example Industrial Parts 2004 LLC",
+        "registration_id": "DEMO-REG-2004",
+        "country": "US",
+        "currency": "USD",
+        "supplier_type": "goods",
+        "request_type": "new_supplier",
+        "review_on": "2026-12-09",
+        "registry_match": "matched",
+        "tax_document_status": "present",
+        "duplicate_search_complete": true,
+        "candidate_supplier_ids": [],
+        "screening_status": "clear",
+        "screening_checked_on": "2026-12-01",
+        "bank_verification": "pending",
+        "source_refs": {
+          "application": "demo:DEMO-CO:supplier_application:APP-2004:application:application:v1",
+          "registry": "demo:DEMO-CO:supplier_application:APP-2004:application:registry:v1",
+          "tax_document": "demo:DEMO-CO:supplier_application:APP-2004:application:tax_document:v1",
+          "supplier_master": "demo:DEMO-CO:supplier_application:APP-2004:application:supplier_master:v1",
+          "screening": "demo:DEMO-CO:supplier_application:APP-2004:application:screening:v1",
+          "bank_verification": "demo:DEMO-CO:supplier_application:APP-2004:application:bank_verification:v1"
+        }
+      }
+    },
+    {
+      "record_type": "supplier_application",
+      "company_id": "DEMO-CO",
+      "record_id": "APP-2005",
+      "evidence_version": "1",
+      "evidence": {
+        "application_id": "APP-2005",
+        "legal_name": "Example Industrial Parts 2005 LLC",
+        "registration_id": "DEMO-REG-2005",
+        "country": "US",
+        "currency": "USD",
+        "supplier_type": "goods",
+        "request_type": "new_supplier",
+        "review_on": "2026-12-09",
+        "registry_match": "matched",
+        "tax_document_status": "present",
+        "duplicate_search_complete": true,
+        "candidate_supplier_ids": [],
+        "screening_status": "clear",
+        "screening_checked_on": "2026-11-09",
+        "bank_verification": "verified",
+        "source_refs": {
+          "application": "demo:DEMO-CO:supplier_application:APP-2005:application:application:v1",
+          "registry": "demo:DEMO-CO:supplier_application:APP-2005:application:registry:v1",
+          "tax_document": "demo:DEMO-CO:supplier_application:APP-2005:application:tax_document:v1",
+          "supplier_master": "demo:DEMO-CO:supplier_application:APP-2005:application:supplier_master:v1",
+          "screening": "demo:DEMO-CO:supplier_application:APP-2005:application:screening:v1",
+          "bank_verification": "demo:DEMO-CO:supplier_application:APP-2005:application:bank_verification:v1"
+        }
+      }
+    },
+    {
+      "record_type": "supplier_application",
+      "company_id": "DEMO-CO",
+      "record_id": "APP-2006",
+      "evidence_version": "1",
+      "evidence": {
+        "application_id": "APP-2006",
+        "legal_name": "Example Industrial Parts 2006 LLC",
+        "registration_id": "DEMO-REG-2006",
+        "country": "US",
+        "currency": "USD",
+        "supplier_type": "goods",
+        "request_type": "new_supplier",
+        "review_on": "2026-12-09",
+        "registry_match": "matched",
+        "tax_document_status": "present",
+        "duplicate_search_complete": true,
+        "candidate_supplier_ids": [],
+        "screening_status": "clear",
+        "screening_checked_on": "2026-11-08",
+        "bank_verification": "verified",
+        "source_refs": {
+          "application": "demo:DEMO-CO:supplier_application:APP-2006:application:application:v1",
+          "registry": "demo:DEMO-CO:supplier_application:APP-2006:application:registry:v1",
+          "tax_document": "demo:DEMO-CO:supplier_application:APP-2006:application:tax_document:v1",
+          "supplier_master": "demo:DEMO-CO:supplier_application:APP-2006:application:supplier_master:v1",
+          "screening": "demo:DEMO-CO:supplier_application:APP-2006:application:screening:v1",
+          "bank_verification": "demo:DEMO-CO:supplier_application:APP-2006:application:bank_verification:v1"
+        }
+      }
+    },
+    {
+      "record_type": "supplier_application",
+      "company_id": "DEMO-CO",
+      "record_id": "APP-2007",
+      "evidence_version": "1",
+      "evidence": {
+        "application_id": "APP-2007",
+        "legal_name": "Example Industrial Parts 2007 LLC",
+        "registration_id": "DEMO-REG-2007",
+        "country": "US",
+        "currency": "USD",
+        "supplier_type": "goods",
+        "request_type": "new_supplier",
+        "review_on": "2026-12-09",
+        "registry_match": "matched",
+        "tax_document_status": "missing",
+        "duplicate_search_complete": true,
+        "candidate_supplier_ids": [],
+        "screening_status": "blocked",
+        "screening_checked_on": "2026-11-08",
+        "bank_verification": "pending",
+        "source_refs": {
+          "application": "demo:DEMO-CO:supplier_application:APP-2007:application:application:v1",
+          "registry": "demo:DEMO-CO:supplier_application:APP-2007:application:registry:v1",
+          "tax_document": "demo:DEMO-CO:supplier_application:APP-2007:application:tax_document:v1",
+          "supplier_master": "demo:DEMO-CO:supplier_application:APP-2007:application:supplier_master:v1",
+          "screening": "demo:DEMO-CO:supplier_application:APP-2007:application:screening:v1",
+          "bank_verification": "demo:DEMO-CO:supplier_application:APP-2007:application:bank_verification:v1"
+        }
+      }
+    },
+    {
+      "record_type": "supplier_application",
+      "company_id": "DEMO-CO",
+      "record_id": "APP-2008",
+      "evidence_version": "1",
+      "evidence": {
+        "application_id": "APP-2008",
+        "legal_name": "Example Industrial Parts 2008 LLC",
+        "registration_id": "DEMO-REG-2008",
+        "country": "US",
+        "currency": "USD",
+        "supplier_type": "goods",
+        "request_type": "new_supplier",
+        "review_on": "2026-12-09",
+        "registry_match": "matched",
+        "tax_document_status": "present",
+        "duplicate_search_complete": false,
+        "candidate_supplier_ids": [],
+        "screening_status": "clear",
+        "screening_checked_on": "2026-12-01",
+        "bank_verification": "verified",
+        "source_refs": {
+          "application": "demo:DEMO-CO:supplier_application:APP-2008:application:application:v1",
+          "registry": "demo:DEMO-CO:supplier_application:APP-2008:application:registry:v1",
+          "tax_document": "demo:DEMO-CO:supplier_application:APP-2008:application:tax_document:v1",
+          "supplier_master": "demo:DEMO-CO:supplier_application:APP-2008:application:supplier_master:v1",
+          "screening": "demo:DEMO-CO:supplier_application:APP-2008:application:screening:v1",
+          "bank_verification": "demo:DEMO-CO:supplier_application:APP-2008:application:bank_verification:v1"
+        }
+      }
+    }
+  ]
+}

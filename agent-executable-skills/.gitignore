@@ -1,0 +1,17 @@
+# Local environments and package/build artifacts (including the independent MCP project).
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.cache/
+
+# Credentials; templates are safe to version.
+.env
+.env.*
+!.env.example
+
+# Generated execution evidence.
+/runs/

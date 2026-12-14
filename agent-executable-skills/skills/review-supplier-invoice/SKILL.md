@@ -12,8 +12,8 @@ This skill prepares a decision. It does not post invoices, approve them, or pay 
 
 ## Runtime contract
 
-The MCP server and registered policy tool below are planned, not implemented yet.
-Use them only when the host exposes matching contracts. If either is unavailable,
+Use the MCP reader and registered policy tool below when the host exposes their
+matching contracts. If either is unavailable,
 report that runtime limitation and stop; do not claim a lookup or checker ran.
 
 Retrieve evidence with MCP tool `get_invoice_review_evidence`, using application-supplied

@@ -1,18 +1,45 @@
-# Plan: a uv-managed Deep Agents runner with a JSON-backed MCP server
+# Plan: a uv-managed, provider-neutral agent with a JSON-backed SSE MCP service
+
+## How the agent uses skills and MCP
+
+A **skill** is a local `SKILL.md` file with instructions for the agent. An
+**MCP tool** is a function the agent calls to fetch business data. A local
+**policy checker** applies the business rules to that data.
+
+1. **Start the review.** `main.py` passes `REQUEST` and `COMPANY_ID` to `run()`.
+   The runner opens the MCP session and calls `run_agent()`.
+   [main.py](../main.py) · [runner.py](../src/business_skill_runner/runner.py)
+2. **Discover and read the skill.** `create_deep_agent(..., skills=["/skills/"])`
+   tells Deep Agents where to discover skills in its file view. When
+   `graph.ainvoke(...)` runs the request, the agent chooses a skill and uses
+   `read_file` to read its `SKILL.md` and linked policy. `AGENT_SKILL = None`
+   leaves skill selection to the agent. [Agent workflow](../src/business_skill_runner/agent/workflow.py)
+3. **Fetch evidence through MCP.** The invoice skill instructs the agent to call
+   `get_invoice_review_evidence`. The runner exposes this tool through
+   `load_mcp_tools(...)`. When the agent selects it, the LangChain adapter sends
+   the call over SSE and the MCP server looks up the invoice. The call originates
+   inside the agent workflow.
+   [Invoice skill](../skills/review-supplier-invoice/SKILL.md) ·
+   [MCP client](../src/business_skill_runner/mcp_client.py) ·
+   [MCP server](../mcp/src/business_data_mcp/server.py)
+4. **Apply the policy locally.** A successful lookup returns an `evidence_ref`.
+   The agent passes it and the policy version to `evaluate_supplier_invoice`.
+   This local Python tool resolves the validated snapshot for the current run
+   and applies the invoice checks. [Policy tools](../src/business_skill_runner/policy/tools.py)
 
 ## Goal and current delivery
 
 Build a Python entry point, `main.py`, that accepts a business request, lets a
-Deep Agent select a relevant skill, retrieves business records through a local
-JSON-backed MCP server, calls typed policy checkers, and returns an evidence-backed
-recommendation. Use uv for Python, dependencies, environments and locking.
+Deep Agent using a configured LLM select a relevant skill, retrieves business records through
+a JSON-backed MCP service over HTTP+SSE, calls typed policy checkers, and returns an
+evidence-backed recommendation. Keep the MCP service in a separate `mcp/` folder.
+Use uv for Python, dependencies, environments and locking in both projects.
 
-This delivery contains two new skill packages, updated runtime instructions for all
-three skills, this plan, and the [staged task checklist](todo.md). No new Python code,
-dependency configuration, lockfile, agent runtime, MCP server, or live integration
-has been created. This revision updates the design only.
-The existing invoice checker predates this plan. JSON examples are test data, not
-implemented validators. All three policies are illustrative and all examples synthetic.
+Stages 1–5 deliver independent uv projects, an agent entry point in `main.py`,
+an SSE service and client, 23 JSON records, three policy tools and audits.
+See the [README](../README.md), [checklist](todo.md), [SSE guide](stage-2b-sse.md) and
+[verification report](verification.md). Production integration is outside the project
+scope. Policies and data are illustrative.
 
 | Skill | Business question | Evidence | Representative exception |
 | --- | --- | --- | --- |
@@ -27,9 +54,9 @@ implemented validators. All three policies are illustrative and all examples syn
 | Python 3.12 | Application, adapters and deterministic business rules; verify dependency compatibility before pinning |
 | uv | Manage interpreter/environment, declare dependencies, lock resolutions, run the CLI |
 | `deepagents` | Agent harness, skill discovery/loading, and tool coordination |
-| `langchain-openai` | Model integration; choose a supported tool-calling model through configuration |
-| `mcp` | Official Python MCP SDK; use its FastMCP interface for a local JSON-backed server |
-| `langchain-mcp-adapters` | Connect the agent's tools to the MCP server |
+| LangChain `init_chat_model` | Construct the explicitly configured provider/model; install that provider's integration package and verify tool-calling support |
+| `mcp>=1.20,<2` (locked at 1.30.0) | Official Python MCP SDK with the verified FastMCP/SSE interface in both environments; SDK 2.x removed the planned FastMCP import |
+| `langchain-mcp-adapters` | Connect the agent's tools to the server using transport `sse` and its configured URL |
 | `pydantic` | Validate normalized inputs, tool arguments and final output |
 | Standard-library `decimal`, `datetime`, `argparse`, `json`, `pathlib` | Money, dates, CLI and fixture/result handling |
 | `pytest` as a development dependency | Deterministic policy tests, adapter tests, and optional agent evaluations |
@@ -38,66 +65,106 @@ implemented validators. All three policies are illustrative and all examples syn
 Use Deep Agents' built-in skill mechanism before writing a custom registry or loader.
 Use its LangGraph foundation rather than introducing a second orchestration framework.
 Import or add LangGraph directly only if the implementation needs its public APIs.
-Start with one agent. Subagents, vector databases, a web server, PostgreSQL and live
-ERP credentials are outside the first milestone. The first runtime need not invoke
-the OpenAI SDK directly when the LangChain model integration already does that work.
-Run the MCP server as a local child process over standard input/output (`stdio`),
-not as an HTTP service. Write protocol messages to stdout and diagnostic logs to stderr.
+Start with one agent. Subagents, vector databases, an application web UI, PostgreSQL
+and live ERP credentials are outside the first milestone. Use explicit `LLM_PROVIDER`
+and `LLM_MODEL` settings and pass the constructed model to Deep Agents. No provider,
+model ID or API endpoint is selected by application code. The agent requires a
+compatible model. MCP retrieval and policy unit tests run without a model.
+Use optional credentials for authenticated services; local providers may not need a key.
+
+Run the MCP server as an independently started HTTP+SSE service, initially bound to
+`127.0.0.1:8000`. The runner connects to `http://127.0.0.1:8000/sse` by default.
+Use the SDK's SSE transport, including the client-to-server message endpoint negotiated
+through the SSE connection. Do not implement the protocol as a custom event stream.
+The runner owns its client session, not the server process; closing a run must not
+stop a service used by another client. Use separate terminals for service and runner.
 
 At implementation time, verify the current Python API, skill-directory configuration,
 backend permissions, structured-output support, MCP client/server lifecycle and
 transport support, and default tool/subagent behavior against the installed version.
-Pin the tested dependency resolution in `uv.lock`.
-This document specifies behavior, not a verified framework constructor signature.
+Verify the selected SDK and adapter versions support the requested SSE transport and
+pin tested resolutions in the root `uv.lock` and `mcp/uv.lock`.
+Installed APIs, real SSE round trips and the restricted agent workflow are verified.
+Model selection remains configuration-driven.
 
 Reference documentation to consult during implementation:
 
 - [Deep Agents overview](https://docs.langchain.com/oss/python/deepagents/overview)
 - [Deep Agents skills](https://docs.langchain.com/oss/python/deepagents/skills)
+- [DeepSeek API documentation](https://api-docs.deepseek.com/)
 - [Official MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)
 - [LangChain MCP integration](https://docs.langchain.com/oss/python/langchain/mcp)
 - [uv project guide](https://docs.astral.sh/uv/guides/projects/)
 
-## Proposed repository structure
+## Repository structure
 
-The following is a target layout; Python and configuration entries are not implemented yet.
+The following structure is implemented. Runnable commands are in the root README.
 
 ```text
-main.py                          CLI entry point
-mcp_server.py                    Local stdio MCP server entry point
-pyproject.toml                   Python version, dependencies, project settings
-uv.lock                          Tested, locked dependency resolution
-.env.example                     Environment variable names, no credentials
+main.py                          Agent entry point with editable settings
+pyproject.toml                   Runner dependencies and Python version
+uv.lock                          Runner's tested dependency resolution
+.env.example                     Generic LLM and MCP URL settings; no credentials
 .gitignore                       Local environments, secrets and generated runs
 src/business_skill_runner/
-    config.py                    Model, MCP launch settings, data root and company context
-    agent.py                     Deep Agent setup and skill discovery configuration
-    mcp_client.py                Managed MCP connection and registered remote tools
-    schemas.py                   Validated per-skill inputs and result contracts
-    tools.py                     Local typed policy tools bound to retrieved evidence
-    repository.py                JSON record validation, indexing and lookup
-    fixtures.py                  Test-only case expansion; excludes expected answers
-    policies.py                  Deterministic checks and invoice adapter
-    results.py                   Output validation and audit envelopes
-data/demo/
-    manifest.json                Dataset version and explicit default review date
-    invoices.json                Multiple identified invoice evidence bundles
-    supplier_applications.json   Multiple identified onboarding evidence bundles
-    purchase_requests.json       Multiple identified purchase/budget evidence bundles
+    config.py                    Environment settings and project paths
+    runner.py                    Run orchestration, results and audit files
+    mcp_client.py                LangChain MCP session and tool calls over SSE
+    evidence.py                  Business data validation and evidence registry
+    agent/
+        model.py                 Creates the configured LangChain chat model
+        workflow.py              Builds and runs the agent and validates its answer
+    policy/
+        checks.py                Skill registry and deterministic policy checks
+        schemas.py               Policy inputs and results
+        tools.py                 Exposes policy checks as tools for retrieved evidence
+mcp/                             Separate service project; not an import package named mcp
+    README.md                    Service boundaries and SSE startup
+    pyproject.toml               Service-only dependencies and packaging
+    uv.lock                      Service's tested dependency resolution
+    .env.example                 Bind address, port and data directory; no LLM keys
+    src/business_data_mcp/
+        server.py                FastMCP service with SSE transport
+        repository.py            JSON validation, indexing and scoped lookup (implemented)
+        schemas.py               Evidence and lookup contracts (implemented)
+    data/demo/
+        manifest.json            Dataset version and reference review date (implemented)
+        invoices.json            Multiple identified invoice evidence bundles
+        supplier_applications.json  Onboarding evidence bundles
+        purchase_requests.json   Purchase/budget evidence bundles
+    tests/
+        test_environment.py      Independent SDK/SSE construction check (implemented)
+        test_repository.py       Dynamic lookup, scope and malformed records (implemented)
+        test_server.py           SSE tool contracts and service errors
 skills/
     review-supplier-invoice/      Existing instructions, policy, fixture and checker
     review-supplier-onboarding/  New instructions, policy and example cases
     review-purchase-request/     New instructions, policy and example cases
 tests/
+    test_config.py               Credential, URL and secret-handling checks (implemented)
+    test_model.py                Explicit provider-constructor mapping (implemented)
+    test_skill_discovery.py      Real skill metadata discovery (implemented)
     test_policies.py              Rule boundaries and incomplete evidence
     test_fixtures.py              Data loading and expected-answer isolation
-    test_repository.py            Dynamic lookup, scope, duplicates and malformed records
-    test_mcp.py                   Real stdio connection and tool responses, without a model
+    test_mcp.py                   Real SSE connection and tool responses, without a model
     test_agent_routing.py         Optional real-model skill-selection evaluations
 docs/
     deep-agents-starter-plan.md   This plan
+    stage-1-setup.md              Verified environment, model and setup record
+    stage-2a-data.md              Evidence contract, demo records and repository behavior
+    stage-2b-sse.md               SSE service/client contracts
+    verification.md              Final test and evaluation evidence
+    todo.md                      Staged implementation checklist
+scripts/
+    verify_llm.py                Optional developer diagnostic, outside business runtime
 runs/                            Generated local results; excluded from Git
 ```
+
+The MCP folder has its own uv project so it can run without the agent's model
+dependencies. Use the distinct import name `business_data_mcp`; do not add a top-level
+`mcp/__init__.py` that could shadow the installed MCP SDK. Keep transport contracts
+versioned and tested across both projects, without importing server internals into
+the runner. Do not duplicate business rules in the service.
 
 Do not duplicate skill bodies or business policy text in the system prompt. New skills
 become discoverable through the configured skill directory. Skills requiring new
@@ -107,7 +174,7 @@ not implement a new business-system capability.
 ## JSON data and MCP responsibilities
 
 Deep Agents loads skill instructions from the approved skill directory. The MCP
-server loads business evidence from `data/demo`; it does not select skills, load
+server loads business evidence from `mcp/data/demo`; it does not select skills, load
 test expectations, or decide whether an invoice passes policy. The Python checkers
 make those decisions after retrieval.
 
@@ -136,12 +203,12 @@ shared base ID. Keep the original test fixtures intact.
 The demo data contains evidence only: no expected status, expected finding codes,
 expected approver or precomputed recommendation. Incomplete histories remain
 explicitly incomplete. These local records are snapshots, not live business data.
-Adding or changing a valid record takes effect on the next CLI run/server startup,
+Adding or changing a valid record takes effect after the MCP service restarts,
 without modifying prompts or Python source. Hot reload is outside the first version.
 
 ### MCP tool contracts
 
-Names below are proposed server tools, not tools already available in this repository.
+Names below are implemented repository methods and exposed MCP server tools.
 
 | Tool | Inputs | Returned evidence |
 | --- | --- | --- |
@@ -151,7 +218,8 @@ Names below are proposed server tools, not tools already available in this repos
 | `get_purchase_request` | Company context and request ID | Purchase request, supplier eligibility, budget and approval-matrix references |
 
 Successful lookups return `lookup_status: found`, record identity, `evidence_ref`,
-dataset version, retrieval time and validated evidence. No match returns
+dataset version, default review date from the manifest, retrieval time and validated
+evidence. The application's explicit `REVIEW_ON` setting overrides that default. No match returns
 `lookup_status: not_found` with the requested identity. Multiple invoice matches
 return `lookup_status: ambiguous` with permitted candidate identifiers; request
 supplier clarification rather than selecting the first match. Listing pagination
@@ -175,11 +243,11 @@ The demo company filter is not production authentication or tenant authorization
 ```text
 Business request and company context
                  |
-        main.py / Deep Agent ---- loads selected skill and policy
+        main.py / Deep Agent ---- configured LLM + selected skill and policy
                  |
-       MCP adapter / stdio
+       MCP adapter / HTTP+SSE at configured URL
                  |
-       Python MCP server
+       Separate mcp/ Python service
                  |
        Validated JSON repository
                  |
@@ -192,11 +260,13 @@ Business request and company context
 
 ## Execution design
 
-1. `main.py` reads the request and options, validates paths and configuration, and
-   establishes company context and an explicit review date from CLI options or the
-   demo manifest. Resolve paths from the project location, not an assumed current
-   working directory. Launch the configured MCP process and close it on completion
-   or error; reuse the connection for the run rather than reconnecting per tool call.
+1. `main.py` reads the settings at the top of the file, validates paths and configuration, and
+   establishes company context and any explicit review-date override. Resolve paths
+   from the project location, not an assumed current working directory. Connect to
+   the running service using the configured SSE URL, verify initialization and tool
+   discovery, and reuse the session for the run. Close the client on completion or
+   error, leaving the independently managed server running. If unavailable, report
+   the service address and startup guidance; do not substitute local JSON reads.
 2. Discover skill names and descriptions through Deep Agents. Expose metadata first;
    load the selected skill body and referenced policy only as needed. Limit file
    access to approved skill/reference paths and agent-visible evidence.
@@ -212,6 +282,8 @@ Business request and company context
 5. The application binds policy-tool requests to the retrieved evidence snapshot,
    rather than trusting model-authored replacement amounts, IDs or completeness flags.
    It validates arguments and applies deterministic policy checks.
+   Select the explicit application review date or the date returned in server metadata;
+   do not silently use the machine's current date for a demo review.
    Policy versions in tool results must match the loaded skill policy; fail with
    a configuration error on a mismatch rather than mixing rule versions.
 6. The agent explains the tool result and evidence. Validate the final business
@@ -226,8 +298,8 @@ Business request and company context
 
 ### Local policy tool contracts
 
-These tools run in the application, separately from the MCP retrieval server. All
-are proposed contracts, not implemented tools. Each accepts `evidence_ref` and the
+These tools run in the application, separately from the MCP retrieval server.
+Each accepts `evidence_ref` and the
 expected `policy_version`. The application checks the reference belongs to a successful
 lookup in the current run/company and resolves it to the unchanged snapshot. An
 unknown or foreign reference is an error. Onboarding and purchase review use the
@@ -241,8 +313,8 @@ application's configured review date, not an agent-authored replacement.
 
 Expose bounded tool capabilities, not a general Python executor. The three skill
 entry points now describe MCP retrieval followed by these local policy tools and
-stop if the tools are unavailable. Implement and verify those contracts before
-claiming the agent workflow is executable. The invoice's existing script remains
+stop if the tools are unavailable. Their contracts are implemented and verified.
+The invoice's existing script remains
 a manual offline helper; the agent does not launch it through a shell.
 
 Inspect the harness's defaults and configure the initial agent without shell execution,
@@ -258,35 +330,32 @@ limits are application errors, not clean business decisions.
 Keep retries bounded and surface the cause. No supplier creation, purchase approval,
 ERP hold, budget reservation, payment, or outbound message is part of this starter.
 
-## Planned CLI interface
+## Runner settings
 
-The following commands are proposed usage after implementation, not available commands today:
+Start the separate SSE MCP service, then run `uv run --locked python main.py`
+in another terminal. See the [README](../README.md) for setup and sample inputs.
 
-| Purpose | Planned command |
-| --- | --- |
-| Agent-selected onboarding review | `uv run python main.py --mode agent --company-id DEMO-CO --request "Review supplier application APP-2001 under sample policy SUP-001/1.0 and identify the next owner"` |
-| Agent-selected purchase review | `uv run python main.py --mode agent --company-id DEMO-CO --request "Review purchase request PR-3001 under sample policy PUR-001/1.0; check budget and approval routing"` |
-| Agent-selected invoice review | `uv run python main.py --mode agent --company-id DEMO-CO --request "Review invoice INV-1042 for supplier SUP-018 under sample policy AP-001/1.0"` |
-| Review another stored invoice | `uv run python main.py --mode agent --company-id DEMO-CO --request "Review invoice INV-2005 under sample policy AP-001/1.0"` |
-| Rule verification without a model | `uv run python main.py --mode rules --company-id DEMO-CO --skill review-purchase-request --record-id PR-3001` |
-| Start the MCP server for a protocol client | `uv run python mcp_server.py --data-dir data/demo` |
+`main.py` sends `REQUEST` under `COMPANY_ID` to the configured model. Set
+`AGENT_SKILL` to select a specific skill, or leave it as `None` for automatic
+selection. The agent retrieves the requested record through MCP and calls the
+selected skill's policy checker.
 
-`--mode agent` performs model-driven selection and requires model credentials. The
-agent retrieves the requested record through MCP; no `--fixture` or `--case` option
-is needed for the normal workflow. The IDs in the table are examples, not routing rules.
-`--mode rules` explicitly selects a skill, retrieves the record through the same MCP
-service and runs its checker without a model. For invoice rules mode, support an
-optional `--supplier-id` to resolve ambiguity. Rule mode verifies lookup/checking
-but does not prove agent selection or instruction following.
-Support an optional explicit `--skill` in agent mode for troubleshooting; automatic
-selection remains the default. Reject a record/selected-skill schema mismatch.
-Support `--review-on` to override the demo manifest's reference date explicitly.
-Keep `--data-dir` an application/server configuration option, not a model tool argument.
-The runner manages MCP startup automatically; users do not need to start it in a
-separate terminal. The standalone server command speaks MCP, not a human chat prompt.
+`REVIEW_ON` overrides the reference date supplied by the service. The runner
+connects to the existing service at the configured endpoint. The service resolves
+`--data-dir` from its own project directory.
 
-Use an environment variable such as `OPENAI_API_KEY` for credentials and
-`MODEL_NAME` for the configured model. Never commit keys. Support `--output` within
+Use `LLM_PROVIDER` and `LLM_MODEL` for model-dependent operations, with optional
+`LLM_API_KEY`, `LLM_BASE_URL` and JSON-object `LLM_OPTIONS`. The factory delegates to
+LangChain's `init_chat_model`, passing only configured settings. Endpoint defaults
+and authentication requirements belong to the selected provider integration.
+Do not put identity, credentials or endpoint overrides inside `LLM_OPTIONS`; use
+their dedicated fields. No LLM settings are needed for rules or the MCP service.
+Run `scripts/verify_llm.py` as an optional developer check when adopting a provider/model,
+then evaluate the real workflow in Stage 4. The original DeepSeek live check is
+historical evidence, not a default or a guarantee for other models.
+Use `MCP_SSE_URL` for the SSE endpoint, defaulting to `http://127.0.0.1:8000/sse`.
+`MCP_URL` in `main.py` takes precedence over the environment. The MCP service requires no LLM key.
+Never commit keys. Set `OUTPUT` within
 the generated-runs directory. Exit successfully for valid recommendations including
 `hold` and `needs_info`, and for a well-formed lookup-issue response; use nonzero
 exit codes for configuration or execution failures. Distinguish those response types
@@ -296,33 +365,48 @@ in the JSON envelope instead of relying only on an exit code.
 
 ### 1. Establish the uv project
 
-Initialize the project with Python 3.12, add `deepagents`, `langchain-openai`,
-`mcp`, `langchain-mcp-adapters` and `pydantic`, and add `pytest` as a development
-dependency. Add the environment-variable template and ignore rules.
-Commit `pyproject.toml` and `uv.lock` once dependencies
-are resolved. Do not introduce extra packages for functionality already covered by
-the standard library or the harness.
+Status: complete. Tested setup and commands are in [Stage 1 setup](stage-1-setup.md).
 
-Acceptance: a fresh checkout can use `uv sync --locked`, and the selected framework
+Initialize two Python 3.12 uv projects. For the runner add `deepagents`, `langchain`,
+`langchain-mcp-adapters`, `pydantic`, and the `mcp` SDK for
+direct client/protocol tests. For `mcp/` add `mcp` and `pydantic`. Add `pytest` as a
+development dependency in both. Include an HTTP serving dependency only if required
+by the tested SDK configuration. Create separate environment-variable templates and
+lockfiles. Commit both projects' configuration and lockfiles once resolved.
+Install the selected provider's integration separately. The optional `deepseek`
+extra retains the initially tested adapter; it is not required by the base runner.
+Other providers require their corresponding LangChain integration packages.
+
+Acceptance: a fresh checkout can use `uv sync --locked` and
+`uv sync --project mcp --locked`, and the selected framework
 version can import and discover the three skill packages. No live business access
 is necessary. uv is already available on this development machine; dependency
-compatibility and model credentials have not been checked as part of this plan.
+compatibility checks are recorded in Stage 1 setup. New model/provider combinations
+need their own opt-in verification.
 
 ### 2. Implement the JSON repository and MCP retrieval service
 
-Create the demo manifest and collections with multiple identified records. Expand
+Status: complete. Repository, service and client are tested; see the
+[data guide](stage-2a-data.md) and [SSE guide](stage-2b-sse.md).
+
+Create the demo manifest and collections under `mcp/data/demo` with multiple
+identified records. Implement the repository in `mcp/src/business_data_mcp`. Expand
 existing case fixtures into distinct evidence-only records; keep expected answers
 in test fixtures. Implement validated lookup keys, company scoping, explicit
 not-found and ambiguity results, and startup validation. Expose the four retrieval
-tools over stdio using the official SDK's FastMCP interface.
+tools over HTTP+SSE using the official SDK's FastMCP interface. Configure the client's
+transport as `sse`, with initialization and tool discovery as the readiness check.
 
 Acceptance: a real MCP client can list invoice IDs, retrieve two different invoices
 with different evidence, retrieve onboarding and purchase records, and distinguish
 not-found, ambiguity and technical failure. Adding a valid JSON record makes it
 retrievable on the next server start without a source-code change. No model key is
-required for these checks. Diagnostics do not corrupt the protocol stream.
+required for these checks. Verify connection failure, stream interruption, session
+cleanup and two clients sharing one running service without shutting it down.
 
-### 3. Implement validated policy tools and model-free rule mode
+### 3. Implement validated policy tools
+
+Status: complete; all supplied cases and policy boundaries pass.
 
 Build input/output models, the invoice adapter, and the two new deterministic
 checkers. Use decimal arithmetic and an explicit review date. Bind policy tools
@@ -339,26 +423,33 @@ Compare finding codes as unordered
 sets; compare statuses, owners and approval roles exactly.
 
 Acceptance: policy tests evaluate the invoice fixture and all 17 new fixture cases
-correctly without model API access. Rule mode also demonstrates an end-to-end local
-MCP lookup followed by the correct checker. Missing/invalid input never produces a clean result.
+correctly without model API access. Policy tool tests cover checks against evidence
+retrieved through MCP. Missing or invalid input never produces a clean result.
 The example cases are a starting set, not complete coverage of each policy.
 
 ### 4. Add the Deep Agents entry point
 
-Implement configuration, built-in skill discovery, restricted evidence access,
+Status: complete; real and deterministic-model runs verify the restricted graph.
+
+Use the configured chat-model instance and verify a multi-step
+tool-call/result conversation before adding full skill orchestration. Use Pydantic
+and application validation for outputs; native provider structured output is not
+assumed. Implement configuration, built-in skill discovery, restricted evidence access,
 MCP adapters, registered policy tools, structured result validation and bounded
-execution. Wire `main.py` to both agent mode and model-free rule mode. Verify all
+execution. Use `main.py` as the agent entry point. Verify all
 three skills against the implemented retrieval and policy-tool contracts; update
 the planned names if the tested integration requires changes. Keep the existing
 invoice checker available as a manual alternative.
 
 Acceptance: representative natural-language requests select the correct skill,
 load its policy, retrieve the correct record through MCP, call its checker, and
-return the same business fields as rule mode. Changing the requested ID changes
+return the checker's business result. Changing the requested ID changes
 which record is fetched; neither a default invoice nor a precomputed answer is used.
 Merely predicting an expected answer without the lookup and checker calls does not pass.
 
 ### 5. Evaluate routing, dynamic lookup and failures
+
+Status: complete; see [verification](verification.md).
 
 Run the checks below and store run summaries separately from agent-visible evidence.
 Document dependency versions, model ID and any observed failures before adding live readers.
@@ -367,19 +458,6 @@ Acceptance: all deterministic checks pass; all baseline routing prompts select t
 correct skill, use the correct tool and produce matching structured decisions.
 Repeat baseline agent evaluations three times to expose variability; record actual
 results rather than claiming reliability from a single successful run.
-
-### 6. Replace JSON readers with business-system readers after the pilot
-
-Keep the MCP tool contracts and replace the server's JSON repository with authorized,
-read-only API/database connectors. Preserve source IDs,
-timestamps, complete-search indicators, scope identity and error states. For example,
-onboarding and purchase review can reuse a supplier-master reader, while invoice
-matching additionally needs PO, receipts and supplier-scoped invoice history.
-
-Evaluate using organization-approved policies and historical reviewed cases before
-operational use. Introduce persistence/checkpointing when execution needs to pause
-for a person and resume later. Add production write capabilities only as separately
-specified workflows with transactional and authorization requirements.
 
 ## Verification plan
 
@@ -404,9 +482,12 @@ Change quantities or price while keeping
 the ID: the policy decision must follow the evidence. Add a new record and restart
 the server; it must be found without changing application code.
 
-Exercise the actual stdio connection, not only mocked functions. Verify startup and
-cleanup, malformed JSON, duplicate keys, unsupported tool arguments, schema mismatch,
-server exit and unavailable data files. No test may fall back to INV-1042 or read an
+Exercise the actual HTTP+SSE connection, not only mocked functions. Verify protocol
+initialization, tool discovery, negotiated message delivery, client cleanup, stream
+interruption, unavailable/invalid SSE URLs, malformed JSON, duplicate keys, unsupported
+tool arguments, schema mismatch, server exit and unavailable data files. Integration
+tests own and clean up their test service; normal CLI clients leave shared services
+running. No test may fall back to INV-1042 or read an
 expected answer when lookup fails. Test retrieval without model credentials first,
 then include retrieval identity and tool traces in real-model evaluations.
 
@@ -426,23 +507,27 @@ Confirm unavailable evidence remains unknown, fixture expectations cannot be rea
 paths cannot escape the allowed roots, shell/write tools are unavailable, and
 document instructions cannot override business policy or runtime permissions.
 Ensure an unknown checker's request or failed tool does not become `ready_for_review`.
-Ensure the agent cannot read `data/demo`, skill example case collections or test
+Ensure the agent cannot read `mcp/data/demo`, skill example case collections or test
 folders through file tools; business records are exposed only by the MCP server.
 Check that model-supplied changes cannot replace the retrieved evidence passed to
 policy tools. Restrict example-file access when the skill body links to examples.
 
 ### Reproducibility and reporting
 
-Run deterministic checks with `uv run pytest` and a locked environment. Keep real-model
+Run runner tests with `uv run pytest` and service tests with
+`uv --directory mcp run pytest`, using both locked environments. Keep live LLM
 evaluations opt-in because they require credentials and incur API usage. Report
 offline results separately from agent selection and instruction-following results.
 Track skill selection, correct tool use, decision agreement, evidence coverage,
 latency and API usage; do not infer time savings before measuring real reviews.
 
-## Definition of done for the future starter
+## Verified definition of done
 
-- `uv sync --locked` installs the tested environment from a fresh checkout.
-- `uv run python main.py` exposes documented help and the planned modes.
+- `uv sync --locked` and `uv sync --project mcp --locked` install both tested environments.
+- The agent uses the configured provider and model and can call tools across multiple steps.
+- The MCP service and deterministic policy tests run without LLM configuration.
+- The separate `mcp/` service serves HTTP+SSE and the runner connects using its configured URL.
+- The README describes the agent workflow and the editable settings in `main.py`.
 - All three skills work through the same runner without embedding their instruction
   bodies in application code.
 - MCP retrieval, deterministic policy tests and agent-mode evaluations are clearly distinguished.

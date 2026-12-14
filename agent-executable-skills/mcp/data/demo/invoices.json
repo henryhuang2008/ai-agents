@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "dataset_version": "demo-2026-12-v1",
+  "records": [
+    {
+      "record_type": "invoice",
+      "company_id": "DEMO-CO",
+      "record_id": "INV-1042",
+      "evidence_version": "1",
+      "evidence": {
+        "invoice_id": "INV-1042",
+        "supplier_id": "SUP-018",
+        "po_id": "PO-7831",
+        "item_id": "WIDGET-A",
+        "currency": "USD",
+        "line_count": 1,
+        "scope": "single-line-goods-net-no-adjustments",
+        "quantity": 100,
+        "unit_price": "25.00",
+        "net_amount": "2500.00",
+        "po_unit_price": "25.00",
+        "ordered_quantity": 100,
+        "received_quantity": 80,
+        "previously_invoiced_quantity": 0,
+        "prior_invoice_ids": [],
+        "history_complete": true,
+        "retrieved_at": "2026-12-09T02:00:00Z",
+        "source_refs": {
+          "invoice": "demo:DEMO-CO:invoice:INV-1042:SUP-018:invoice:v1",
+          "purchase_order": "demo:DEMO-CO:invoice:INV-1042:SUP-018:purchase_order:v1",
+          "receipts": "demo:DEMO-CO:invoice:INV-1042:SUP-018:receipts:v1",
+          "prior_invoices": "demo:DEMO-CO:invoice:INV-1042:SUP-018:prior_invoices:v1"
+        }
+      }
+    },
+    {
+      "record_type": "invoice",
+      "company_id": "DEMO-CO",
+      "record_id": "INV-2005",
+      "evidence_version": "1",
+      "evidence": {
+        "invoice_id": "INV-2005",
+        "supplier_id": "SUP-018",
+        "po_id": "PO-DEMO-0002",
+        "item_id": "WIDGET-A",
+        "currency": "USD",
+        "line_count": 1,
+        "scope": "single-line-goods-net-no-adjustments",
+        "quantity": 80,
+        "unit_price": "25.00",
+        "net_amount": "2000.00",
+        "po_unit_price": "25.00",
+        "ordered_quantity": 100,
+        "received_quantity": 80,
+        "previously_invoiced_quantity": 0,
+        "prior_invoice_ids": [],
+        "history_complete": true,
+        "retrieved_at": "2026-12-09T02:00:00Z",
+        "source_refs": {
+          "invoice": "demo:DEMO-CO:invoice:INV-2005:SUP-018:invoice:v1",
+          "purchase_order": "demo:DEMO-CO:invoice:INV-2005:SUP-018:purchase_order:v1",
+          "receipts": "demo:DEMO-CO:invoice:INV-2005:SUP-018:receipts:v1",
+          "prior_invoices": "demo:DEMO-CO:invoice:INV-2005:SUP-018:prior_invoices:v1"
+        }
+      }
+    },
+    {
+      "record_type": "invoice",
+      "company_id": "DEMO-CO",
+      "record_id": "INV-2006",
+      "evidence_version": "1",
+      "evidence": {
+        "invoice_id": "INV-2006",
+        "supplier_id": "SUP-018",
+        "po_id": "PO-DEMO-0003",
+        "item_id": "WIDGET-A",
+        "currency": "USD",
+        "line_count": 1,
+        "scope": "single-line-goods-net-no-adjustments",
+        "quantity": 80,
+        "unit_price": "25.00",
+        "net_amount": "2000.00",
+        "po_unit_price": "25.00",
+        "ordered_quantity": 100,
+        "received_quantity": 80,
+        "previously_invoiced_quantity": 0,
+        "prior_invoice_ids": [
+          "INV-2006"
+        ],
+        "history_complete": true,
+        "retrieved_at": "2026-12-09T02:00:00Z",
+        "source_refs": {
+          "invoice": "demo:DEMO-CO:invoice:INV-2006:SUP-018:invoice:v1",
+          "purchase_order": "demo:DEMO-CO:invoice:INV-2006:SUP-018:purchase_order:v1",
+          "receipts": "demo:DEMO-CO:invoice:INV-2006:SUP-018:receipts:v1",
+          "prior_invoices": "demo:DEMO-CO:invoice:INV-2006:SUP-018:prior_invoices:v1"
+        }
+      }
+    },
+    {
+      "record_type": "invoice",
+      "company_id": "DEMO-CO",
+      "record_id": "INV-2007",
+      "evidence_version": "1",
+      "evidence": {
+        "invoice_id": "INV-2007",
+        "supplier_id": "SUP-018",
+        "po_id": "PO-DEMO-0004",
+        "item_id": "WIDGET-A",
+        "currency": "USD",
+        "line_count": 1,
+        "scope": "single-line-goods-net-no-adjustments",
+        "quantity": 100,
+        "unit_price": "25.00",
+        "net_amount": "2500.00",
+        "po_unit_price": "25.00",
+        "ordered_quantity": 100,
+        "received_quantity": 0,
+        "previously_invoiced_quantity": 0,
+        "prior_invoice_ids": [],
+        "history_complete": false,
+        "retrieved_at": "2026-12-09T02:00:00Z",
+        "source_refs": {
+          "invoice": "demo:DEMO-CO:invoice:INV-2007:SUP-018:invoice:v1",
+          "purchase_order": "demo:DEMO-CO:invoice:INV-2007:SUP-018:purchase_order:v1",
+          "receipts": "demo:DEMO-CO:invoice:INV-2007:SUP-018:receipts:v1",
+          "prior_invoices": "demo:DEMO-CO:invoice:INV-2007:SUP-018:prior_invoices:v1"
+        }
+      }
+    },
+    {
+      "record_type": "invoice",
+      "company_id": "DEMO-CO",
+      "record_id": "INV-1042",
+      "evidence_version": "1",
+      "evidence": {
+        "invoice_id": "INV-1042",
+        "supplier_id": "SUP-019",
+        "po_id": "PO-DEMO-0005",
+        "item_id": "WIDGET-A",
+        "currency": "USD",
+        "line_count": 1,
+        "scope": "single-line-goods-net-no-adjustments",
+        "quantity": 100,
+        "unit_price": "25.00",
+        "net_amount": "2500.00",
+        "po_unit_price": "25.00",
+        "ordered_quantity": 100,
+        "received_quantity": 100,
+        "previously_invoiced_quantity": 0,
+        "prior_invoice_ids": [],
+        "history_complete": true,
+        "retrieved_at": "2026-12-09T02:00:00Z",
+        "source_refs": {
+          "invoice": "demo:DEMO-CO:invoice:INV-1042:SUP-019:invoice:v1",
+          "purchase_order": "demo:DEMO-CO:invoice:INV-1042:SUP-019:purchase_order:v1",
+          "receipts": "demo:DEMO-CO:invoice:INV-1042:SUP-019:receipts:v1",
+          "prior_invoices": "demo:DEMO-CO:invoice:INV-1042:SUP-019:prior_invoices:v1"
+        }
+      }
+    },
+    {
+      "record_type": "invoice",
+      "company_id": "DEMO-OTHER",
+      "record_id": "INV-1042",
+      "evidence_version": "1",
+      "evidence": {
+        "invoice_id": "INV-1042",
+        "supplier_id": "SUP-018",
+        "po_id": "PO-DEMO-0006",
+        "item_id": "WIDGET-A",
+        "currency": "USD",
+        "line_count": 1,
+        "scope": "single-line-goods-net-no-adjustments",
+        "quantity": 50,
+        "unit_price": "25.00",
+        "net_amount": "1250.00",
+        "po_unit_price": "25.00",
+        "ordered_quantity": 50,
+        "received_quantity": 50,
+        "previously_invoiced_quantity": 0,
+        "prior_invoice_ids": [],
+        "history_complete": true,
+        "retrieved_at": "2026-12-09T02:00:00Z",
+        "source_refs": {
+          "invoice": "demo:DEMO-OTHER:invoice:INV-1042:SUP-018:invoice:v1",
+          "purchase_order": "demo:DEMO-OTHER:invoice:INV-1042:SUP-018:purchase_order:v1",
+          "receipts": "demo:DEMO-OTHER:invoice:INV-1042:SUP-018:receipts:v1",
+          "prior_invoices": "demo:DEMO-OTHER:invoice:INV-1042:SUP-018:prior_invoices:v1"
+        }
+      }
+    }
+  ]
+}
