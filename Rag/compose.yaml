@@ -1,0 +1,23 @@
+name: document-graph-rag
+services:
+  elasticsearch:
+    image: docker.io/library/elasticsearch:8.19.3
+    environment:
+      discovery.type: single-node
+      cluster.name: document-graph-rag-dev
+      xpack.security.enabled: "false"
+      xpack.security.enrollment.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports:
+      - "127.0.0.1:9200:9200"
+    mem_limit: 2g
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:9200/_cluster/health > /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+volumes:
+  elasticsearch-data:

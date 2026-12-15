@@ -1,0 +1,33 @@
+# Credentials and local environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Python and tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# IDE-local settings
+.idea/
+.vscode/
+
+# Local documents and generated evidence
+data/documents/
+data/processed/
+data/state/
+evaluation/results/
+*.log
+
+# Provider/model/download caches
+.cache/
+.uv-cache/
+models/

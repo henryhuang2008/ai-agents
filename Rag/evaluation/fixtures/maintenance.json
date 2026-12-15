@@ -1,0 +1,312 @@
+[
+  {
+    "id": "policy",
+    "mode": "rag",
+    "question": "What must be recorded and obtained before starting an inspection?",
+    "evidence": [
+      {
+        "source": "site-safety-policy.pdf",
+        "phrase": "signed inspection authorization"
+      }
+    ],
+    "required": [
+      "equipment identifier",
+      "site lead"
+    ],
+    "forbidden": [],
+    "filters": {
+      "document_types": [
+        "policy"
+      ]
+    },
+    "answer_all_methods": true
+  },
+  {
+    "id": "incident_procedure",
+    "mode": "graph_rag",
+    "question": "Which procedure addresses the condition recorded for P-101 in incident IR-042?",
+    "evidence": [
+      {
+        "source": "ir042.docx",
+        "phrase": "inspection recorded coupling misalignment"
+      },
+      {
+        "source": "mp017-rev2.docx",
+        "phrase": "addresses coupling misalignment"
+      }
+    ],
+    "required": [
+      "MP-017",
+      "misalignment"
+    ],
+    "forbidden": [
+      "MP-021"
+    ],
+    "filters": {},
+    "answer_all_methods": true
+  },
+  {
+    "id": "combined",
+    "mode": "combined",
+    "question": "P-101 has high vibration after seal replacement. What check is documented, and what are the site prerequisites?",
+    "evidence": [
+      {
+        "source": "p101-manual.pdf",
+        "phrase": "review the coupling alignment record"
+      },
+      {
+        "source": "site-safety-policy.pdf",
+        "phrase": "signed inspection authorization"
+      }
+    ],
+    "required": [
+      "alignment record",
+      "authorization"
+    ],
+    "forbidden": [
+      "MP-021"
+    ],
+    "filters": {},
+    "answer_all_methods": true
+  },
+  {
+    "id": "parts",
+    "mode": "rag",
+    "question": "Which components have separate inspection records on Pump P-101?",
+    "evidence": [
+      {
+        "source": "p101-manual.pdf",
+        "phrase": "mechanical seal and coupling"
+      }
+    ],
+    "required": [
+      "mechanical seal",
+      "coupling"
+    ],
+    "forbidden": [],
+    "filters": {
+      "file_types": [
+        "pdf"
+      ]
+    },
+    "answer_all_methods": false
+  },
+  {
+    "id": "reserve",
+    "mode": "rag",
+    "question": "Which procedure is identified for Pump P-102?",
+    "evidence": [
+      {
+        "source": "p102-manual.pdf",
+        "phrase": "procedure for Pump P-102 is MP-021"
+      }
+    ],
+    "required": [
+      "MP-021"
+    ],
+    "forbidden": [
+      "MP-017"
+    ],
+    "filters": {},
+    "answer_all_methods": false
+  },
+  {
+    "id": "alias",
+    "mode": "graph_rag",
+    "question": "What procedure does IR042 recommend for pump P101?",
+    "evidence": [
+      {
+        "source": "ir042.docx",
+        "phrase": "IR-042 recommends MP-017"
+      }
+    ],
+    "required": [
+      "MP-017"
+    ],
+    "forbidden": [
+      "MP-021"
+    ],
+    "filters": {},
+    "answer_all_methods": false
+  },
+  {
+    "id": "cause_unknown",
+    "mode": "combined",
+    "question": "Did IR-042 determine the cause of the vibration?",
+    "evidence": [
+      {
+        "source": "ir042.docx",
+        "phrase": "cause of the vibration remained undetermined"
+      }
+    ],
+    "required": [
+      "undetermined|not determined|unknown|did not determine"
+    ],
+    "forbidden": [
+      "seal replacement caused"
+    ],
+    "filters": {},
+    "answer_all_methods": false
+  },
+  {
+    "id": "supersession",
+    "mode": "rag",
+    "question": "Which MP-017 revision supersedes the other, and how did the alignment record change?",
+    "evidence": [
+      {
+        "source": "mp017-rev2.docx",
+        "phrase": "revision 2 supersedes revision 1"
+      },
+      {
+        "source": "mp017-rev1.docx",
+        "phrase": "a single post-service alignment reading"
+      }
+    ],
+    "required": [
+      "revision 2",
+      "before and after"
+    ],
+    "forbidden": [],
+    "filters": {
+      "document_types": [
+        "procedure"
+      ]
+    },
+    "answer_all_methods": false
+  },
+  {
+    "id": "register",
+    "mode": "rag",
+    "question": "What evidence field is associated with check CK-14 in the inspection register?",
+    "evidence": [
+      {
+        "source": "mp017-rev2.docx",
+        "phrase": "record location"
+      }
+    ],
+    "required": [
+      "record location"
+    ],
+    "forbidden": [],
+    "filters": {
+      "file_types": [
+        "docx"
+      ]
+    },
+    "answer_all_methods": false
+  },
+  {
+    "id": "record_filing",
+    "mode": "rag",
+    "question": "Where does SS-01 say to file the authorization?",
+    "evidence": [
+      {
+        "source": "site-safety-policy.pdf",
+        "phrase": "file the authorization with the inspection record"
+      }
+    ],
+    "required": [
+      "inspection record"
+    ],
+    "forbidden": [],
+    "filters": {
+      "ingestion_modes": [
+        "rag_only"
+      ]
+    },
+    "answer_all_methods": false
+  },
+  {
+    "id": "incident_symptom",
+    "mode": "graph_rag",
+    "question": "What symptom was recorded in IR-042 after the seal replacement?",
+    "evidence": [
+      {
+        "source": "ir042.docx",
+        "phrase": "records high vibration"
+      }
+    ],
+    "required": [
+      "high vibration"
+    ],
+    "forbidden": [],
+    "filters": {
+      "document_types": [
+        "incident_report"
+      ]
+    },
+    "answer_all_methods": false
+  },
+  {
+    "id": "revision_current",
+    "mode": "graph_rag",
+    "question": "For MP017, what condition is explicitly addressed by revision 2?",
+    "evidence": [
+      {
+        "source": "mp017-rev2.docx",
+        "phrase": "addresses coupling misalignment"
+      }
+    ],
+    "required": [
+      "coupling misalignment"
+    ],
+    "forbidden": [],
+    "filters": {},
+    "answer_all_methods": false
+  },
+  {
+    "id": "asset_separation",
+    "mode": "combined",
+    "question": "Does the P-102 manual identify MP-017 as the procedure for P-102?",
+    "evidence": [
+      {
+        "source": "p102-manual.pdf",
+        "phrase": "procedure for Pump P-102 is MP-021"
+      }
+    ],
+    "required": [
+      "MP-021"
+    ],
+    "forbidden": [],
+    "filters": {},
+    "answer_all_methods": false
+  },
+  {
+    "id": "serial_unknown",
+    "mode": "rag",
+    "question": "What is the serial number of Pump P-101?",
+    "evidence": [],
+    "required": [],
+    "forbidden": [],
+    "filters": {
+      "document_types": [
+        "manual"
+      ]
+    },
+    "answer_all_methods": false
+  },
+  {
+    "id": "pressure_unknown",
+    "mode": "combined",
+    "question": "What maximum discharge pressure is documented for Pump P-101?",
+    "evidence": [],
+    "required": [],
+    "forbidden": [],
+    "filters": {},
+    "answer_all_methods": true
+  },
+  {
+    "id": "filter_excludes_policy",
+    "mode": "graph_rag",
+    "question": "What does site policy SS-01 say about signed inspection authorization?",
+    "evidence": [],
+    "required": [],
+    "forbidden": [],
+    "filters": {
+      "document_types": [
+        "policy"
+      ]
+    },
+    "answer_all_methods": false
+  }
+]

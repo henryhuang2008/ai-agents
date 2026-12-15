@@ -1,0 +1,12 @@
+[project]
+name = "text-to-sql-llamaindex"
+version = "0.1.0"
+description = "PostgreSQL foundation for the text-to-SQL local prototype"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "psycopg[binary]>=3.2,<4",
+    "python-dotenv>=1,<2",
+]
+
+[tool.uv]
+package = false
