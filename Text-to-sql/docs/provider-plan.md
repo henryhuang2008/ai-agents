@@ -1,6 +1,6 @@
 # Provider integration plan
 
-Updated: 2026-12-10. Status: documentation only; no application code, dependency changes, credentials, or configuration files are included.
+Updated 2026-12-15. The provider adapters are implemented and DeepSeek passed its live smoke test. Bailian workspace verification remains pending. See the [Stage 3 guide](stage-3-grounding.md).
 
 ## Confirmed choices
 
@@ -10,7 +10,7 @@ Updated: 2026-12-10. Status: documentation only; no application code, dependency
 | Embeddings | Alibaba Cloud Bailian / Model Studio | Embed approved catalog context and questions for semantic retrieval |
 | Integration framework | LlamaIndex | Connect retrieval and generation to the selected providers |
 
-Provider choices are confirmed by the user. Exact model IDs and deployment-specific settings are not yet confirmed.
+Provider choices are confirmed by the user. The local DeepSeek baseline is `deepseek-flash`. The Bailian model and dimensions are candidates until verified in the selected workspace.
 
 ## DeepSeek integration
 
@@ -34,13 +34,13 @@ Store embedding model, dimensions, endpoint/region identity, preprocessing versi
 
 ## Planned configuration specification
 
-These are proposed setting names for future implementation. They are documentation, not implemented environment-variable support.
+The Stage 3 adapters read these settings from the environment. See the [environment template](../.env.example) for optional request limits.
 
 | Setting | Purpose | Current decision |
 | --- | --- | --- |
 | `DEEPSEEK_API_KEY` | DeepSeek authentication | Supply securely at deployment; never commit |
 | `DEEPSEEK_BASE_URL` | DeepSeek API base URL | Official documented base: `https://api.deepseek.com` |
-| `DEEPSEEK_MODEL` | Exact generation model ID | To be selected through evaluation |
+| `DEEPSEEK_MODEL` | Exact generation model ID | `deepseek-flash` passed the local smoke test |
 | `DASHSCOPE_API_KEY` | Bailian embedding authentication | Supply securely for the chosen region/account |
 | `BAILIAN_BASE_URL` | Bailian embedding API base URL | Copy the applicable API endpoint for the region/workspace |
 | `BAILIAN_REGION` | Region identity for configuration and index metadata | To be confirmed |
@@ -68,7 +68,7 @@ Provider failures should produce bounded retries or a clear failure response. Th
 6. Rebuild an index after an embedding configuration change and verify that incompatible artifacts cannot be reused.
 7. Run the project's held-out business evaluation before selecting final model settings.
 
-No API keys are needed for this planning update. No authenticated provider calls or live integration tests have been performed.
+DeepSeek passed an authenticated smoke test using a synthetic prompt. The Bailian adapter passed simulated checks. An authenticated Bailian test remains pending the workspace API base URL.
 
 ## Official references
 

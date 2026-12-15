@@ -72,7 +72,7 @@ CREATE TABLE IF NOT EXISTS commerce.order_reviews (
     review_comment_message text,
     review_creation_date timestamp,
     review_answer_timestamp timestamp,
-    source_row_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+    source_row_id bigint PRIMARY KEY
 );
 
 -- Preserve all source reviews, including repeated IDs and any missing parent order.

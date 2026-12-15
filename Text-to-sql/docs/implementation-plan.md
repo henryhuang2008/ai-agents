@@ -1,7 +1,7 @@
 # Implementation plan
 
 Date: 2026-12-10  
-Status: Planning and directory scaffold; implementation has not started.
+Status as of 2026-12-15. The authenticated API, bounded recovery, schema refresh, and catalog-only held-out evaluation were verified locally. Live Bailian recall and enterprise release verification remain open. [Service guide](stages-6-8-service.md) · [Evaluation](stage-9-evaluation.md)
 
 The detailed work checklist, stage dependencies, and completion gates are in [Implementation TODO](todo.md).
 
@@ -35,7 +35,7 @@ The initial version supports analytical reads. Database writes, an unrestricted 
 | Evaluation | pytest and curated cases | Grounding, result correctness, permissions, and execution controls |
 | Optional retrieval storage | PostgreSQL full-text search and pgvector | Add only if retrieval evaluation justifies them |
 
-The LLM and embedding providers are selected. Exact model IDs, Bailian region/workspace and endpoint, embedding dimensions, package versions, and supported PostgreSQL version remain implementation decisions. See the [provider integration plan](provider-plan.md). Verify relevant LlamaIndex APIs before wiring generation; do not assume a query engine separates SQL generation from execution by default.
+The local database targets PostgreSQL 17. The initial DeepSeek evaluation model is `deepseek-flash`. The user will add Bailian workspace settings to the environment during provider integration, when model availability, dimensions, and LlamaIndex adapter support will be verified. See the [provider integration plan](provider-plan.md). Verify that the generation path does not automatically execute queries.
 
 ## Architecture
 
@@ -128,7 +128,7 @@ A separate DeepSeek reflection step for table grain, join cardinality, dates, an
 ### Phase 1: Foundation and data
 
 - Configure the Python project and dependency management.
-- Specify separate DeepSeek and Bailian settings and secret handling; confirm the exact model IDs, Bailian region/workspace endpoint, and embedding dimensions before provider calls.
+- Reserve separate DeepSeek and Bailian settings in the environment template. Confirm the actual workspace settings and provider compatibility in Phase 3.
 - Set up local PostgreSQL, ingestion credentials, and a separate restricted query role.
 - Acquire and profile the Olist source files; implement reproducible loading and documented cleaning.
 - Create source tables, validated relationships, approved views, and indexes justified by queries.
@@ -191,9 +191,8 @@ No fixed accuracy or latency result is claimed at planning time. Establish a bas
 
 ## Open decisions
 
-- Confirm Olist as the first domain and obtain the dataset.
-- Choose PostgreSQL version and deployment environment.
-- Select exact DeepSeek and Bailian model IDs, Bailian region/workspace and API endpoint, embedding dimensions, and provider request limits. Providers themselves are confirmed.
+- Choose the enterprise deployment environment and PostgreSQL compatibility target. The local prototype uses PostgreSQL 17 and Olist.
+- Confirm the Bailian workspace, region, API endpoint, model availability, embedding dimensions, and provider request limits. Evaluate the initial model settings before selecting production settings.
 - Confirm enterprise authentication and database permission mapping.
 - Review metric definitions, approved views, sensitive fields, and permitted metadata.
 - Choose refresh frequency, audit retention, resource limits, and release thresholds.

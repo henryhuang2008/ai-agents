@@ -111,11 +111,11 @@ The user requested a detailed staged task list. [Implementation TODO](todo.md) n
 
 ## Current status and next step
 
-The repository contains documentation and empty directory placeholders only. No application code, data ingestion, schema index, dependencies, database policies, or test suite has been implemented.
+Stage 1 implemented the local PostgreSQL setup, reproducible Olist ingestion, reporting views, and actual role checks. The user will add Bailian workspace settings to the local environment during provider integration. See the [local setup and verification](stage-1-setup.md).
 
-Next step: Phase 1 of [the implementation plan](implementation-plan.md), beginning with environment/dependency setup and a reproducible PostgreSQL dataset load.
+Stage 2 added automatic PostgreSQL inspection, a versioned catalog, Olist business definitions, and live privilege checks. Stage 3 added provider configuration and schema grounding. DeepSeek passed a live smoke test and local grounding checks passed with simulated embeddings. Live Bailian verification awaits the workspace API base URL. See the [Stage 3 guide](stage-3-grounding.md).
 
 ## References
 
 - [LlamaIndex Text-to-SQL Guide](https://developers.llamaindex.ai/python/examples/index_structs/struct_indices/sqlindexdemo/): the user's starting example; reviewed during the discussion.
-- [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce): suggested dataset; loading and source-quality checks remain pending.
+- [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), used for the verified local baseline.

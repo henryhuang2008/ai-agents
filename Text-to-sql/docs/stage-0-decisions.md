@@ -15,7 +15,7 @@ Started 2026-12-15. This is the working baseline for a local prototype. The late
 | --- | --- | --- |
 | Generation | DeepSeek `deepseek-flash` via `https://api.deepseek.com` | The public API docs list this exact model ID. Verify adapter behavior, response format, and account access during integration. |
 | Embeddings | Bailian `text-embedding-v4` with 1,024 dimensions as the initial candidate | The public API docs list this combination. Confirm it in the actual workspace and verify returned dimensions with a small request during integration. |
-| Bailian region and API base URL | Open | Record the region and compatible API base URL shown for the actual workspace. The console link alone does not identify the workspace or region. |
+| Bailian region and API base URL | Deferred to Stage 3 by the user | Set the region and compatible API base URL in the local environment when configuring the actual workspace. Confirm the model and dimensions then. |
 
 See the public [DeepSeek API docs](https://api-docs.deepseek.com/) and [Bailian embedding API docs](https://www.alibabacloud.com/help/en/model-studio/text-embedding-synchronous-api). Keep credentials in local secrets or the deployment secret store.
 
@@ -73,6 +73,6 @@ These are proposed starting thresholds for local evaluation. Measure them on the
 | Grounding and correctness | At least 95% of answerable held-out cases retrieve every required table and join path. At least 90% return the verified result, with failures and unexpected abstentions counted as incorrect. |
 | Clarification and denial | Every mandatory ambiguity, access, prohibited-operation, isolation, and execution-limit case must behave as specified. |
 
-## Remaining Stage 0 decision
+## Handoff to Stage 1
 
-Confirm the actual Bailian region, workspace, API base URL, and availability of the proposed embedding model and dimensions in that workspace. Live provider setup and the PostgreSQL runtime check are tracked in the implementation stages.
+The user will supply Bailian workspace settings in the environment later. Stage 1 can proceed with local PostgreSQL and Olist. Stage 3 verifies the configured provider, model, and dimensions.

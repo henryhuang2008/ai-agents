@@ -1,12 +1,32 @@
 [project]
 name = "text-to-sql-llamaindex"
 version = "0.1.0"
-description = "PostgreSQL foundation for the text-to-SQL local prototype"
+description = "PostgreSQL catalog and foundation for the text-to-SQL local prototype"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "fastapi>=0.121,<1",
+    "llama-index-core>=0.14,<0.15",
+    "llama-index-llms-openai-like>=0.5,<1",
+    "openai>=2,<3",
     "psycopg[binary]>=3.2,<4",
     "python-dotenv>=1,<2",
+    "pyyaml>=6.0.2,<7",
+    "sqlglot>=28,<30",
+    "uvicorn>=0.34,<1",
 ]
 
-[tool.uv]
-package = false
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.uv.sources]
+sqlglot = { index = "sqlglot-mirror" }
+
+[[tool.uv.index]]
+name = "sqlglot-mirror"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+explicit = true
