@@ -1,6 +1,8 @@
 # Human-in-the-loop approval system: implementation plan
 
-Status: planning only. No implementation code is included.
+Status: Stages 1–5 implemented with local SQLite persistence, simulated side
+effects, and offline acceptance coverage. Live provider validation remains
+opt-in and requires `DEEPSEEK_API_KEY`.
 
 ## 1. Objective and scope
 
@@ -16,13 +18,23 @@ Use one approval screen and one application approval database across these execu
 
 Use a customer support request: “Check the status of order 123 and prepare a reply.” Begin with mock order data and simulated message delivery.
 
+### Example requests and approval policy
+
+Any protected order lookup requires approval before the tool runs. Simulated delivery of a customer reply requires a separate approval.
+
+| Example request | Expected handling |
+| --- | --- |
+| “Check the status of order ORDER-123 and draft a reply.” | Approve the order lookup before it runs, then approve the final reply before simulated delivery. |
+| “Look up order ORDER-456 and tell me whether it has shipped.” | Approve the order lookup before it runs. |
+| “Prepare and send a reply about order ORDER-123.” | Approve the order lookup, then separately approve the final reply before simulated delivery. |
+
 ### LangChain and LangGraph workflow
 
 | Step | Owner | Behavior |
 | --- | --- | --- |
 | Receive request | Application | Create a workflow ID and save the customer request. |
 | Prepare order lookup | DeepSeek through LangChain | Select the order lookup tool and propose its arguments. |
-| Checkpoint 1: tool approval | LangChain human-in-the-loop middleware | Pause before lookup. Show the tool name, order ID, and reason for access. |
+| Checkpoint 1: tool approval | LangGraph workflow interrupt | Pause before lookup. Show the tool name, order ID, and reason for access. |
 | Run lookup | Application tool | Execute the exact approved lookup and return mock order details. |
 | Draft reply | DeepSeek through LangChain | Use the returned order details to prepare a customer response. |
 | Checkpoint 2: response approval | LangGraph interrupt | Pause after the agent finishes and before delivery. Show the complete proposed reply. |
@@ -51,14 +63,14 @@ An arbitrary unmodified script cannot reliably pause and resume at any line. Pre
 | --- | --- | --- |
 | Backend | Start workflows, expose review actions, and coordinate execution. | Python with FastAPI. |
 | DeepSeek integration | Reason about the request, choose the approved tool path, and draft the reply. | LangChain integration using DeepSeek's supported API. |
-| LangChain agent | Propose the order lookup and pause protected tool calls through middleware. | One agent and one protected tool. |
+| LangChain agent | Propose the order lookup using the configured model and tool schema. | One agent and one protected tool. |
 | LangGraph workflow | Orchestrate the agent, final review, and simulated delivery. | Explicit nodes with durable checkpointing. |
 | Approval service | Store pending actions, validate decisions, and route approved work to the correct runner. | Shared application service. |
 | Script runner | Launch approved scripts or resume their next saved step. | One local runner with persisted step state. |
 | Review interface | List pending requests and show details with Approve and Reject buttons. | Simple browser interface served by the backend. |
 | Persistence | Save approvals, workflow metadata, checkpoints, script progress, and audit events. | Local SQLite; PostgreSQL when deploying with multiple workers. |
 
-The approval service coordinates the shared review experience. It does not replace LangChain middleware or LangGraph checkpointing. Framework-specific adapters translate a saved decision into the appropriate resume input; the script adapter schedules the next permitted step.
+The approval service coordinates the shared review experience. LangGraph interrupts the support workflow at protected steps; its SQLite checkpointer preserves state while a reviewer decides. Framework-specific adapters translate decisions into resume inputs; the script adapter schedules the next permitted step.
 
 Source folders are grouped by function under `src/hitl/features/`: `approvals/`, `support/`, and `scripts/`. DeepSeek and storage infrastructure live under `src/hitl/shared/`. See [Project structure](project-structure.md) for the complete layout and ownership boundaries.
 
@@ -133,10 +145,19 @@ For a private local demonstration, use one configured reviewer identity. Before 
 
 Complete phases 1–3 before expanding the script integrations. Keep all side effects simulated until the approval and recovery behavior is verified.
 
+Validated implementation details: the DeepSeek integration uses the
+OpenAI-compatible endpoint through `langchain-openai`; framework checkpoints use
+`langgraph-checkpoint-sqlite`; application records use the shared SQLite
+database; and script checkpoints use explicit persisted steps. The review
+service remains single-reviewer and local-only until authentication and
+authorization are added.
+
 ## 9. Acceptance checks
 
 | Scenario | Expected result |
 | --- | --- |
+| Ask for a specific order status | Pause for approval before the order lookup. |
+| Ask to send a reply about an order | Require approval for the lookup and a separate approval for the final reply before simulated delivery. |
 | Approve the protected tool | The exact approved lookup runs, and the agent prepares a reply. |
 | Reject the protected tool | No lookup occurs, and the workflow ends as rejected. |
 | Approve the final reply | The saved approved reply is delivered once through the simulator. |

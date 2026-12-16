@@ -4,11 +4,11 @@ Owns the order-status demonstration, from the initial request through approved s
 
 | Folder | Function |
 | --- | --- |
-| `langchain/` | Assemble the DeepSeek-backed agent and approval middleware before order lookup. |
-| `langgraph/` | Orchestrate the agent, interrupt for final-response approval, and coordinate delivery. |
+| `langchain/` | Propose order lookup arguments and draft a reply with the DeepSeek-backed agent. |
+| `langgraph/` | Orchestrate lookup and reply approvals, resume the workflow, and coordinate simulated delivery. |
 | `tools/` | Implement mock order lookup and simulated message delivery. |
 | `adapters/` | Translate framework interruptions and decisions to and from the shared approval contract. |
 
 Use `features/approvals/` for review rules and `shared/` for provider and storage infrastructure. Keep ordinary script execution outside this feature.
 
-Implementation starts with mock tools in Stage 1 and the complete workflow in Stage 3 of the [checklist](../../../../docs/todo.md). No implementation code exists yet.
+The local page starts this workflow with **Start order support**. It requires an order ID and pauses for approval before lookup and simulated delivery.

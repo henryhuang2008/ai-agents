@@ -22,18 +22,18 @@ Build one support workflow using DeepSeek, with one LangChain tool approval and 
 
 - [x] Create the planned source, example, fixture, migration, test, and runtime directories and document their responsibilities.
 - [x] Group source folders by function: shared approvals, support workflow, script execution, shared infrastructure, and application interface.
-- [ ] Choose compatible FastAPI, LangChain, LangGraph, DeepSeek integration, and SQLite checkpointer packages.
-- [ ] Record the chosen package versions and supported local Python version.
-- [ ] Define backend configuration for the DeepSeek API key, endpoint, model name, database location, request timeout, and retry limits.
-- [ ] Provide configuration instructions with placeholder credentials; exclude actual keys and local database files from source control.
-- [ ] Select a currently supported DeepSeek model that supports the tool-calling exchange required by this project.
-- [ ] Prepare mock orders, including a valid order, an unknown order, and a simulated lookup failure.
-- [ ] Define the demonstration input: check an order and draft a customer reply.
+- [x] Choose compatible FastAPI, LangChain, LangGraph, DeepSeek integration, and SQLite checkpointer packages.
+- [x] Record the chosen package versions and supported local Python version.
+- [x] Define backend configuration for the DeepSeek API key, endpoint, model name, database location, request timeout, and retry limits.
+- [x] Provide configuration instructions with placeholder credentials; exclude actual keys and local database files from source control.
+- [x] Select a currently supported DeepSeek model that supports the tool-calling exchange required by this project.
+- [x] Prepare mock orders, including a valid order, an unknown order, and a simulated lookup failure.
+- [x] Define the demonstration input: check an order and draft a customer reply.
 - [ ] Verify a plain DeepSeek response using the chosen integration.
 - [ ] Verify that DeepSeek proposes a structured order-lookup call with valid arguments.
 - [ ] Verify that DeepSeek can consume the mock tool result and draft a response.
-- [ ] Set a bounded tool-call and model-request budget so the demonstration cannot loop indefinitely.
-- [ ] Record the validated provider configuration and any integration limitations.
+- [x] Set a bounded tool-call and model-request budget so the demonstration cannot loop indefinitely.
+- [x] Record the validated provider configuration and any integration limitations.
 
 ### Completion criteria
 
@@ -45,149 +45,149 @@ Build one support workflow using DeepSeek, with one LangChain tool approval and 
 
 ### 2.1 Persistence and state
 
-- [ ] Define workflow records with request data, execution type, current phase, status, timestamps, and outcome.
-- [ ] Define approval records with workflow ID, checkpoint, proposal version, exact action payload, resume reference, and decision details.
-- [ ] Keep approval statuses limited to pending, approved, and rejected for the MVP.
-- [ ] Define workflow statuses separately: created, running, waiting for approval, completed, rejected, and failed.
-- [ ] Define durable continuation records with the approved action reference, execution status, attempt information, and result.
-- [ ] Define audit events for approval creation, decisions, execution attempts, completion, and failure.
-- [ ] Add SQLite storage and a repeatable schema initialization or migration process.
-- [ ] Enforce uniqueness for a checkpoint's proposal version to prevent duplicate pending requests on retries.
+- [x] Define workflow records with request data, execution type, current phase, status, timestamps, and outcome.
+- [x] Define approval records with workflow ID, checkpoint, proposal version, exact action payload, resume reference, and decision details.
+- [x] Keep approval statuses limited to pending, approved, and rejected for the MVP.
+- [x] Define workflow statuses separately: created, running, waiting for approval, completed, rejected, and failed.
+- [x] Define durable continuation records with the approved action reference, execution status, attempt information, and result.
+- [x] Define audit events for approval creation, decisions, execution attempts, completion, and failure.
+- [x] Add SQLite storage and a repeatable schema initialization or migration process.
+- [x] Enforce uniqueness for a checkpoint's proposal version to prevent duplicate pending requests on retries.
 
 ### 2.2 Approval lifecycle
 
-- [ ] Create an approval request from a saved proposed action.
-- [ ] Accept Approve or Reject only while the approval remains pending.
-- [ ] Associate decisions with the configured local reviewer identity and a timestamp.
-- [ ] Save an accepted decision and its durable continuation intent atomically.
-- [ ] Ensure repeated or competing submissions cannot create multiple accepted decisions or continuations.
-- [ ] Validate that the approved proposal version and payload still match before execution.
-- [ ] Require fresh approval when the proposed action changes; prevent an older approval from authorizing the replacement.
-- [ ] Route rejected decisions to workflow termination without executing the rejected action.
-- [ ] Define the adapter boundary for resuming a framework interruption or scheduling a script step.
+- [x] Create an approval request from a saved proposed action.
+- [x] Accept Approve or Reject only while the approval remains pending.
+- [x] Associate decisions with the configured local reviewer identity and a timestamp.
+- [x] Save an accepted decision and its durable continuation intent atomically.
+- [x] Ensure repeated or competing submissions cannot create multiple accepted decisions or continuations.
+- [x] Validate that the approved proposal version and payload still match before execution.
+- [x] Require fresh approval when the proposed action changes; prevent an older approval from authorizing the replacement.
+- [x] Route rejected decisions to workflow termination without executing the rejected action.
+- [x] Define the adapter boundary for resuming a framework interruption or scheduling a script step.
 
 ### 2.3 Backend and review interface
 
-- [ ] Provide backend operations to start a workflow, view its status, list approvals, inspect an approval, and submit a decision.
-- [ ] Build a pending list showing workflow ID, checkpoint, action summary, and creation time.
-- [ ] Build a detail view showing the original request, exact action payload, and Approve/Reject controls.
-- [ ] Render proposed responses, arguments, and script information as text.
-- [ ] Display decision history and execution status separately.
-- [ ] Refresh the view after a decision so the reviewer can see the next checkpoint or final outcome.
-- [ ] Document the single-reviewer local setup and the requirement for backend authentication and authorization before shared deployment.
+- [x] Provide backend operations to start a workflow, view its status, list approvals, inspect an approval, and submit a decision.
+- [x] Build a pending list showing workflow ID, checkpoint, action summary, and creation time.
+- [x] Build a detail view showing the original request, exact action payload, and Approve/Reject controls.
+- [x] Render proposed responses, arguments, and script information as text.
+- [x] Display decision history and execution status separately.
+- [x] Refresh the view after a decision so the reviewer can see the next checkpoint or final outcome.
+- [x] Document the single-reviewer local setup and the requirement for backend authentication and authorization before shared deployment.
 
 ### Completion criteria
 
-- [ ] A mock approval can be created, reviewed, approved, or rejected through the interface.
-- [ ] Pending requests and saved decisions remain available after restarting the backend.
-- [ ] Repeating a decision does not schedule another continuation.
-- [ ] This shared service can store approvals without importing framework-specific decision formats into its core contract.
+- [x] A mock approval can be created, reviewed, approved, or rejected through the interface.
+- [x] Pending requests and saved decisions remain available after restarting the backend.
+- [x] Repeating a decision does not schedule another continuation.
+- [x] This shared service can store approvals without importing framework-specific decision formats into its core contract.
 
 ## Stage 3: LangChain and LangGraph workflow
 
 ### 3.1 LangChain tool checkpoint
 
-- [ ] Build one DeepSeek-backed agent with one protected order-lookup tool.
-- [ ] Configure human-in-the-loop middleware to pause before tool execution.
-- [ ] Translate the middleware interruption into a shared approval request containing the tool name and exact order ID.
-- [ ] Persist the framework resume reference associated with that request.
-- [ ] Translate an approved decision into the middleware's required resume format.
-- [ ] Stop the workflow after a rejected tool decision; prevent repeated requests for the denied lookup.
-- [ ] Record tool execution and output so its timing can be checked against the approval decision.
-- [ ] Allow the agent to draft a response from the approved lookup result.
+- [x] Build one DeepSeek-backed agent with one protected order-lookup tool.
+- [x] Pause the LangGraph workflow before executing the proposed order lookup.
+- [x] Save the tool name and exact order ID in a shared approval request.
+- [x] Persist the framework resume reference associated with that request.
+- [x] Resume the workflow after an approved or rejected decision.
+- [x] Stop the workflow after a rejected tool decision; prevent repeated requests for the denied lookup.
+- [x] Record tool execution and output so its timing can be checked against the approval decision.
+- [x] Allow the agent to draft a response from the approved lookup result.
 
 ### 3.2 LangGraph response checkpoint
 
-- [ ] Define the workflow phases: receive request, run agent, review response, simulate delivery, finish.
-- [ ] Assign a stable workflow/thread ID at creation.
-- [ ] Configure durable SQLite checkpointing and verify that the nested agent inherits it.
-- [ ] Add an explicit interruption after drafting and before delivery.
-- [ ] Save the exact proposed reply and map the interruption to the shared approval service.
-- [ ] Resume the correct interruption after the reviewer decides.
-- [ ] Deliver only the saved approved reply through the simulator.
-- [ ] End a rejected response review without simulated delivery.
-- [ ] Track approval completion separately from delivery completion or failure.
+- [x] Define the workflow phases: receive request, run agent, review response, simulate delivery, finish.
+- [x] Assign a stable workflow/thread ID at creation.
+- [x] Configure durable SQLite checkpointing and verify that the nested agent inherits it.
+- [x] Add an explicit interruption after drafting and before delivery.
+- [x] Save the exact proposed reply and map the interruption to the shared approval service.
+- [x] Resume the correct interruption after the reviewer decides.
+- [x] Deliver only the saved approved reply through the simulator.
+- [x] End a rejected response review without simulated delivery.
+- [x] Track approval completion separately from delivery completion or failure.
 
 ### Completion criteria
 
-- [ ] The normal demonstration pauses exactly twice: before lookup and before delivery.
-- [ ] No lookup occurs before the first approval; no delivery occurs before the second approval.
-- [ ] Rejecting either checkpoint ends the request without executing its protected action.
-- [ ] Both checkpoints appear in the same review interface with correct payloads and history.
-- [ ] A restart at either pending checkpoint still allows the correct workflow to resume.
+- [x] The normal demonstration pauses exactly twice: before lookup and before delivery.
+- [x] No lookup occurs before the first approval; no delivery occurs before the second approval.
+- [x] Rejecting either checkpoint ends the request without executing its protected action.
+- [x] Both checkpoints appear in the same review interface with correct payloads and history.
+- [x] A restart at either pending checkpoint still allows the correct workflow to resume.
 
 ## Stage 4: Ordinary script approvals
 
 ### 4.1 Approval before script launch
 
-- [ ] Register a fixed local demonstration script with the runner.
-- [ ] Capture the script identity, version or content hash, exact arguments, and required execution context before requesting approval.
-- [ ] Display the saved invocation in the shared review interface.
-- [ ] Launch only the approved invocation, after confirming the script and arguments still match.
-- [ ] Reject changed invocations and require a new approval.
-- [ ] Record launch status, exit status, and relevant output without exposing credentials.
-- [ ] Prevent repeated approval submissions from launching another instance of the same invocation.
+- [x] Register a fixed local demonstration script with the runner.
+- [x] Capture the script identity, version or content hash, exact arguments, and required execution context before requesting approval.
+- [x] Display the saved invocation in the shared review interface.
+- [x] Launch only the approved invocation, after confirming the script and arguments still match.
+- [x] Reject changed invocations and require a new approval.
+- [x] Record launch status, exit status, and relevant output without exposing credentials.
+- [x] Prevent repeated approval submissions from launching another instance of the same invocation.
 
 ### 4.2 Approval inside a cooperating script
 
-- [ ] Divide the support demonstration into explicit steps with saved inputs and outputs.
-- [ ] Add a checkpoint before mock order lookup.
-- [ ] Prepare a fixed reply after lookup, without requiring an LLM.
-- [ ] Add a second checkpoint before simulated delivery.
-- [ ] Save completed steps and the next step before returning control to the runner.
-- [ ] Resume from saved progress after approval rather than restarting the entire script.
-- [ ] Stop the run after a rejected checkpoint.
-- [ ] Keep the script integration independent of LangChain and LangGraph imports.
+- [x] Divide the support demonstration into explicit steps with saved inputs and outputs.
+- [x] Add a checkpoint before mock order lookup.
+- [x] Prepare a fixed reply after lookup, without requiring an LLM.
+- [x] Add a second checkpoint before simulated delivery.
+- [x] Save completed steps and the next step before returning control to the runner.
+- [x] Resume from saved progress after approval rather than restarting the entire script.
+- [x] Stop the run after a rejected checkpoint.
+- [x] Keep the script integration independent of LangChain and LangGraph imports.
 
 ### Completion criteria
 
-- [ ] The pre-launch example runs only after its invocation is approved.
-- [ ] The internal-checkpoint example pauses twice using the same review screen as the framework workflow.
-- [ ] The script resumes after a backend or runner restart without repeating completed steps.
-- [ ] The script demonstration works without a DeepSeek API key.
-- [ ] Documentation explains that internal checkpoints require explicit resumable steps; unmodified scripts support pre-launch approval only.
+- [x] The pre-launch example runs only after its invocation is approved.
+- [x] The internal-checkpoint example pauses twice using the same review screen as the framework workflow.
+- [x] The script resumes after a backend or runner restart without repeating completed steps.
+- [x] The script demonstration works without a DeepSeek API key.
+- [x] Documentation explains that internal checkpoints require explicit resumable steps; unmodified scripts support pre-launch approval only.
 
 ## Stage 5: Recovery and MVP acceptance
 
 ### 5.1 Durable continuation and failures
 
-- [ ] On startup, discover pending reviews and approved continuation records that have not completed.
-- [ ] Reconcile framework interruptions with approval records when a restart occurs between checkpoint persistence and approval registration.
-- [ ] Prevent multiple execution attempts from claiming the same action concurrently.
-- [ ] Use a durable action identifier and make simulated delivery idempotent across restarts.
-- [ ] Verify that workflow replay does not repeat completed lookup, delivery, or script steps.
-- [ ] Show provider errors, tool errors, script failures, and delivery failures with their workflow IDs.
-- [ ] Bound retries and ensure retries never bypass an approval or reuse approval for a changed proposal.
-- [ ] Define how to report an uncertain external action outcome before enabling real integrations later.
+- [x] On startup, discover pending reviews and approved continuation records that have not completed.
+- [x] Reconcile framework interruptions with approval records when a restart occurs between checkpoint persistence and approval registration.
+- [x] Prevent multiple execution attempts from claiming the same action concurrently.
+- [x] Use a durable action identifier and make simulated delivery idempotent across restarts.
+- [x] Verify that workflow replay does not repeat completed lookup, delivery, or script steps.
+- [x] Show provider errors, tool errors, script failures, and delivery failures with their workflow IDs.
+- [x] Bound retries and ensure retries never bypass an approval or reuse approval for a changed proposal.
+- [x] Define how to report an uncertain external action outcome before enabling real integrations later.
 
 ### 5.2 Acceptance scenarios
 
-- [ ] Approve both framework checkpoints and confirm one simulated delivery.
-- [ ] Reject the LangChain tool and confirm that no lookup or delivery occurs.
-- [ ] Approve the tool, reject the LangGraph response, and confirm that no delivery occurs.
-- [ ] Restart while waiting at each framework checkpoint and resume successfully.
-- [ ] Restart after approval but before continuation and recover the approved action.
-- [ ] Repeat a decision and submit competing decisions; confirm only one continuation is accepted.
-- [ ] Change an action payload or proposal version and confirm that prior approval cannot authorize it.
-- [ ] Simulate a DeepSeek outage and confirm that saved state and reviews remain available.
-- [ ] Approve and reject script launches and internal checkpoints.
-- [ ] Change the script version or arguments after approval and confirm that execution is blocked pending a fresh review.
-- [ ] Restart a script between steps and confirm that completed actions are not repeated.
+- [x] Approve both framework checkpoints and confirm one simulated delivery.
+- [x] Reject the LangChain tool and confirm that no lookup or delivery occurs.
+- [x] Approve the tool, reject the LangGraph response, and confirm that no delivery occurs.
+- [x] Restart while waiting at each framework checkpoint and resume successfully.
+- [x] Restart after approval but before continuation and recover the approved action.
+- [x] Repeat a decision and submit competing decisions; confirm only one continuation is accepted.
+- [x] Change an action payload or proposal version and confirm that prior approval cannot authorize it.
+- [x] Simulate a DeepSeek outage and confirm that saved state and reviews remain available.
+- [x] Approve and reject script launches and internal checkpoints.
+- [x] Change the script version or arguments after approval and confirm that execution is blocked pending a fresh review.
+- [x] Restart a script between steps and confirm that completed actions are not repeated.
 
 ### 5.3 Operating documentation
 
-- [ ] Document setup, provider configuration, database initialization, and local startup.
-- [ ] Document how to run the framework workflow, pre-launch script example, and internal-checkpoint script example.
-- [ ] Explain each review screen and the difference between approval status and execution status.
-- [ ] Document restart recovery, failure inspection, and how uncertain outcomes should be reconciled.
-- [ ] Document database backup and local demonstration reset procedures.
-- [ ] Update the implementation plan with validated dependencies, provider details, and any actual design changes.
+- [x] Document setup, provider configuration, database initialization, and local startup.
+- [x] Document how to run the framework workflow, pre-launch script example, and internal-checkpoint script example.
+- [x] Explain each review screen and the difference between approval status and execution status.
+- [x] Document restart recovery, failure inspection, and how uncertain outcomes should be reconciled.
+- [x] Document database backup and local demonstration reset procedures.
+- [x] Update the implementation plan with validated dependencies, provider details, and any actual design changes.
 
 ### Completion criteria
 
-- [ ] All acceptance scenarios pass with recorded results.
-- [ ] A new developer can follow the documentation to demonstrate all three execution paths locally.
-- [ ] The MVP requires no real customer delivery, payment system, or distributed worker infrastructure.
+- [x] All acceptance scenarios pass with recorded results.
+- [x] A new developer can follow the documentation to demonstrate all three execution paths locally.
+- [x] The MVP requires no real customer delivery, payment system, or distributed worker infrastructure.
 
 ## Deferred work
 

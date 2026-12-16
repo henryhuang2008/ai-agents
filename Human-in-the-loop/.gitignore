@@ -26,10 +26,10 @@ htmlcov/
 *.sqlite3-*
 
 # Runtime data and logs; preserve directory placeholders
-/var/data/*
-!/var/data/.gitkeep
-/var/logs/*
-!/var/logs/.gitkeep
+/db/*
+!/db/.gitkeep
+/logs/*
+!/logs/.gitkeep
 
 # Local editor settings
 .idea/

@@ -35,16 +35,15 @@ human-in-the-loop-langchain-langgraph/
 |-- examples/
 |   |-- script_launch/
 |   `-- script_checkpoints/
-|-- fixtures/
+|-- mock_data/
 |   `-- orders/
+|-- db/
+|-- logs/
 |-- migrations/
 |-- tests/
 |   |-- unit/
 |   |-- integration/
 |   `-- acceptance/
-`-- var/
-    |-- data/
-    `-- logs/
 ```
 
 ## Application responsibilities
@@ -54,8 +53,8 @@ human-in-the-loop-langchain-langgraph/
 | `src/hitl/app/` | Backend composition, configuration, startup, and eventual application entry point. | Stage 1. |
 | `src/hitl/app/api/` | Workflow submission, status, approval inspection, and decision endpoints. | Stage 2. |
 | `src/hitl/features/approvals/` | Shared approval records, lifecycle rules, proposal versions, and decision validation. | Stage 2. |
-| `src/hitl/features/support/langchain/` | DeepSeek-backed agent and protected-tool middleware for the first checkpoint. | Stage 3. |
-| `src/hitl/features/support/langgraph/` | Support workflow state, routing, final-response interruption, and delivery coordination. | Stage 3. |
+| `src/hitl/features/support/langchain/` | DeepSeek-backed agent that proposes order lookups and drafts customer replies. | Stage 3. |
+| `src/hitl/features/support/langgraph/` | Support workflow state, approval interruptions, resume routing, and simulated delivery. | Stage 3. |
 | `src/hitl/features/support/tools/` | Mock order lookup and simulated delivery, separate from agent wiring. | Stages 1 and 3. |
 | `src/hitl/features/support/adapters/` | Map framework interruptions to shared approvals and decisions to the appropriate resume inputs. | Stage 3. |
 | `src/hitl/features/scripts/` | Framework-independent runner coordination and persisted script progress. | Stage 4. |
@@ -74,13 +73,13 @@ human-in-the-loop-langchain-langgraph/
 | --- | --- |
 | `examples/script_launch/` | A fixed demonstration script registered for approval before execution. |
 | `examples/script_checkpoints/` | A cooperating script with explicit lookup and delivery checkpoints. |
-| `fixtures/orders/` | Mock orders and representative missing-order or failure scenarios. |
+| `mock_data/orders/` | Mock orders and representative missing-order or failure scenarios. |
 | `migrations/` | Versioned migrations for application-owned tables. Framework checkpoint tables remain managed by the selected integration. |
 | `tests/unit/` | Focused checks for approval transitions, proposal matching, and decision validation. |
 | `tests/integration/` | Storage, provider integration, framework resume behavior, and script runner checks. |
 | `tests/acceptance/` | End-to-end approval, rejection, restart, and duplicate-execution scenarios. |
-| `var/data/` | Local runtime databases and saved execution artifacts; contents are ignored by version control. |
-| `var/logs/` | Local runtime logs; contents are ignored by version control. |
+| `db/` | Local runtime databases and saved execution artifacts; contents are ignored by version control. |
+| `logs/` | Local runtime logs; contents are ignored by version control. |
 
 ## Dependency boundaries
 
@@ -91,7 +90,7 @@ human-in-the-loop-langchain-langgraph/
 - Let the backend coordinate decisions and continuations. The browser displays proposals and submits decisions; it does not call DeepSeek or execute protected actions.
 - Keep DeepSeek credentials in backend configuration. Add a placeholder environment configuration example during Stage 1; do not commit actual credentials.
 - Separate persistent application records from framework-managed checkpoint tables, even when both use SQLite.
-- Keep mock fixtures separate from runtime data. A fresh demonstration should not depend on a previously created local database.
+- Keep mock data separate from runtime data. A fresh demonstration should not depend on a previously created local database.
 
 ## Next steps
 

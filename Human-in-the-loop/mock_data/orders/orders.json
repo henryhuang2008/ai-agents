@@ -1,0 +1,14 @@
+[
+  {
+    "order_id": "ORDER-123",
+    "status": "shipped",
+    "item": "Wireless keyboard",
+    "expected_delivery": "2026-12-18"
+  },
+  {
+    "order_id": "ORDER-DELIVERED",
+    "status": "delivered",
+    "item": "USB-C hub",
+    "expected_delivery": null
+  }
+]
