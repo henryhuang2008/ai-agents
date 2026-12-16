@@ -1,58 +1,59 @@
 # Implementation TODO
 
-Updated: 2026-12-12.
+Updated: 2026-12-16.
 
-Status: planning only. The previous code was deleted. All implementation tasks below are pending; historical scaffold checks do not count as completion for the new project.
+Status: Stage 0 is complete, Stage 2 offline work is complete, and Stage 1 provider capability checks remain pending.
 
 The source of scope and decisions is [PLAN.md](PLAN.md). Use LangChain `langchain-deepseek` and `ChatDeepSeek` for DeepSeek. Keep `main.py` as a plain script and use uv for Python and dependency management.
 
-## Stage 0: Review and authorization
+## Stage 0: Review and authorization — complete
 
 Goal: settle the revised design before recreating any implementation.
 
-- [ ] Confirm the revised scope and proposed retail reference scenario.
-- [ ] Confirm the supervisor and three specialist responsibilities.
-- [ ] Confirm approval, rejection, and evidence-escalation behavior.
-- [ ] Receive explicit user approval of `PLAN.md` and `TODO.md` and authorization to begin implementation.
+- [x] Confirm the revised scope and proposed retail reference scenario.
+- [x] Confirm the supervisor and three specialist responsibilities.
+- [x] Confirm approval, rejection, and evidence-escalation behavior.
+- [x] Receive explicit user approval of `PLAN.md` and `TODO.md` and authorization to begin implementation.
 
 Done when: the plan is reviewed and the user explicitly authorizes coding. Until then, changes remain limited to documentation.
 
-## Stage 1: Foundation and LangChain DeepSeek verification
+## Stage 1: Foundation and LangChain DeepSeek verification — in progress
 
 Dependency: Stage 0.
 
-- [ ] Initialize the Python 3.12 project and package using uv.
-- [ ] Add LangChain, `langchain-deepseek`, LangGraph, settings validation, and required persistence dependencies.
-- [ ] Add appropriate lint, type-check, and test tools; generate `uv.lock` through uv.
-- [ ] Create the plain `main.py` starter without a CLI framework.
-- [ ] Add settings, placeholder environment documentation, and ignore rules for secrets and generated state.
-- [ ] Implement one shared `ChatDeepSeek` model factory with configurable alias, timeout, and retry limits.
-- [ ] Verify offline startup and clear handling of missing credentials or invalid settings.
-- [ ] Add a separately invoked live smoke script and verify a basic DeepSeek response.
+- [x] Initialize the Python 3.12 project and package using uv.
+- [x] Add LangChain, `langchain-deepseek`, LangGraph, settings validation, and required persistence dependencies.
+- [x] Add appropriate lint, type-check, and test tools; generate `uv.lock` through uv.
+- [x] Create the plain `main.py` starter without a CLI framework.
+- [x] Add settings, placeholder environment documentation, and ignore rules for secrets and generated state.
+- [x] Implement one shared `ChatDeepSeek` model factory with configurable alias, timeout, and retry limits.
+- [x] Verify offline startup and clear handling of missing credentials or invalid settings.
+- [x] Add a separately invoked live smoke script.
+- [ ] Run the live smoke script and verify a basic DeepSeek response.
 - [ ] Verify a complete model-to-tool-to-model round trip through LangChain DeepSeek.
 - [ ] Verify structured-output behavior with the intended tool configuration and document the validated response approach.
-- [ ] Record dependency versions, model alias, observed capabilities, and limitations in the documentation.
+- [x] Record dependency versions, candidate model alias, and unverified capability limitations in the documentation.
 
 Deliverables: project metadata, generated lockfile, startup script, settings, model factory, smoke script, and capability evidence.
 
 Done when: installation is reproducible and real provider checks establish the capabilities needed by the supervisor. Local client construction alone is insufficient.
 
-## Stage 2: Contracts and synthetic business layer
+## Stage 2: Contracts and synthetic business layer — complete
 
 Dependency: Stage 1 foundation. Offline domain work can proceed while live capability verification is pending, after implementation is authorized.
 
-- [ ] Define validated case, specialist task/result, proposal, policy, approval, and action contracts.
-- [ ] Define case states, evidence references, uncertainty, and required-input statuses.
-- [ ] Validate consistent money representation and timezone-aware deadlines.
-- [ ] Define adapter interfaces for orders, carrier records, inventory, and payments.
-- [ ] Add stable synthetic records for the reference case and failure scenarios.
-- [ ] Enforce customer ownership and allowed-record scope in business lookups.
-- [ ] Define and document concrete refund, replacement, approval, and escalation rules.
-- [ ] Implement deterministic policy evaluation.
-- [ ] Implement simulated refund and replacement actions.
-- [ ] Add a transactional action ledger with unique keys and durable receipts.
-- [ ] Reject conflicting key reuse and prevent duplicate remedies under policy.
-- [ ] Verify meaningful policy boundaries, record access, repeated execution, and rollback behavior offline.
+- [x] Define validated case, specialist task/result, proposal, policy, approval, and action contracts.
+- [x] Define case states, evidence references, uncertainty, and required-input statuses.
+- [x] Validate consistent money representation and timezone-aware deadlines.
+- [x] Define adapter interfaces for orders, carrier records, inventory, and payments.
+- [x] Add stable synthetic records for the reference case and failure scenarios.
+- [x] Enforce customer ownership and allowed-record scope in business lookups.
+- [x] Define and document concrete refund, replacement, approval, and escalation rules.
+- [x] Implement deterministic policy evaluation.
+- [x] Implement simulated refund and replacement actions.
+- [x] Add a transactional action ledger with unique keys and durable receipts.
+- [x] Reject conflicting key reuse and prevent duplicate remedies under policy.
+- [x] Verify meaningful policy boundaries, record access, repeated execution, and rollback behavior offline.
 
 Deliverables: contracts, fixture adapters, domain policy, simulated executor, ledger, and relevant behavior tests.
 
@@ -136,4 +137,4 @@ Done when: the third level improves the selected cases and preserves contracts a
 
 ## Current next action
 
-Review and refine the plan. Do not begin Stage 1, recreate deleted code, or run dependency setup until the user explicitly authorizes implementation.
+Run the separately invoked live DeepSeek checks with explicit credentials. Stage 3 depends on that capability verification.

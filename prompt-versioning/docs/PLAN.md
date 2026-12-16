@@ -1,6 +1,6 @@
 # Project plan: Prompt versioning
 
-Status: proposed implementation plan. Only documentation is being created at this stage.
+Status: implemented. The offline workflow is verified; live DeepSeek verification remains optional and credential-dependent.
 
 ## Purpose
 

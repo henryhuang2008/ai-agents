@@ -1,6 +1,6 @@
 # Proposed project structure
 
-This tree describes a future implementation. The current project contains planning documentation only: `docs/PLAN.md`, `docs/PROJECT_STRUCTURE.md`, and `docs/todo.md`.
+This tree describes the delivered implementation. Application code and offline tests are complete; `prompts/` is local, credential-free history excluded from Git.
 
 ```text
 prompt-versioning/
