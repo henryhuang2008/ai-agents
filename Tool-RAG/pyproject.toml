@@ -1,0 +1,22 @@
+[project]
+name = "tool-rag"
+version = "0.1.0"
+description = "Retrieval-augmented tool calling demo for LangGraph and DeepSeek"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "langchain>=0.3,<0.4",
+  "langchain-core>=0.3,<0.4",
+  "langchain-deepseek>=0.1,<0.2",
+  "langgraph>=0.2,<0.3",
+  "rank-bm25>=0.2,<0.3",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tool_rag"]

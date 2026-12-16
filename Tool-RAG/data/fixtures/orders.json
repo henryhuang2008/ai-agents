@@ -1,0 +1,99 @@
+{
+  "ORD-1042": {
+    "order_id": "ORD-1042",
+    "status": "delivered",
+    "fulfillment": "Completed",
+    "payment": {"status": "captured", "amount": 89.50, "currency": "USD"},
+    "invoice": {"number": "INV-1042", "date": "2026-12-01", "total": 89.50},
+    "shipments": [{
+      "carrier": "UPS",
+      "tracking_number": "1Z1042",
+      "latest_event": "Delivered",
+      "event_at": "2026-12-08T14:20:00Z",
+      "estimated_delivery": {"from": "2026-12-08", "to": "2026-12-08"}
+    }],
+    "return_eligible": {"eligible": true, "deadline": "2027-01-07"},
+    "returns": [{
+      "return_id": "RET-204",
+      "item": "Navy knit sweater",
+      "status": "received",
+      "received_at": "2026-12-09"
+    }],
+    "refunds": [{
+      "refund_id": "RFD-204",
+      "linked_return_id": "RET-204",
+      "status": "pending",
+      "amount": 89.50,
+      "currency": "USD",
+      "estimated_issue_date": null
+    }]
+  },
+  "ORD-2001": {
+    "order_id": "ORD-2001",
+    "status": "processing",
+    "fulfillment": "Awaiting shipment",
+    "payment": {"status": "authorized", "amount": 49.00, "currency": "USD"},
+    "invoice": null,
+    "shipments": [],
+    "return_eligible": {"eligible": false, "deadline": null, "reason": "The order has not been delivered"},
+    "returns": [],
+    "refunds": []
+  },
+  "ORD-3003": {
+    "order_id": "ORD-3003",
+    "status": "shipped",
+    "fulfillment": "In transit",
+    "payment": {"status": "captured", "amount": 125.00, "currency": "USD"},
+    "invoice": {"number": "INV-3003", "date": "2026-11-30", "total": 125.00},
+    "shipments": [{
+      "carrier": "FedEx",
+      "tracking_number": "FX3003",
+      "latest_event": "In transit",
+      "event_at": "2026-12-12T09:15:00Z",
+      "estimated_delivery": {"from": "2026-12-17", "to": "2026-12-19"}
+    }],
+    "return_eligible": {"eligible": false, "deadline": null, "reason": "The order has not been delivered"},
+    "returns": [],
+    "refunds": []
+  },
+  "ORD-4004": {
+    "order_id": "ORD-4004",
+    "status": "delivered",
+    "fulfillment": "Completed",
+    "payment": {"status": "captured", "amount": 210.00, "currency": "USD"},
+    "invoice": {"number": "INV-4004", "date": "2026-11-20", "total": 210.00},
+    "shipments": [{
+      "carrier": "USPS",
+      "tracking_number": "US4004",
+      "latest_event": "Delivered",
+      "event_at": "2026-11-28T16:10:00Z",
+      "estimated_delivery": {"from": "2026-11-28", "to": "2026-11-28"}
+    }],
+    "return_eligible": {"eligible": true, "deadline": "2026-12-28"},
+    "returns": [
+      {"return_id": "RET-401", "item": "Leather boots", "status": "received", "received_at": "2026-12-01"},
+      {"return_id": "RET-402", "item": "Canvas tote", "status": "in_review", "received_at": "2026-12-10"}
+    ],
+    "refunds": [
+      {"refund_id": "RFD-401", "linked_return_id": "RET-401", "status": "issued", "amount": 140.00, "currency": "USD", "estimated_issue_date": "2026-12-01"},
+      {"refund_id": "RFD-402", "linked_return_id": "RET-402", "status": "pending", "amount": 70.00, "currency": "USD", "estimated_issue_date": null}
+    ]
+  },
+  "ORD-5005": {
+    "order_id": "ORD-5005",
+    "status": "delivered",
+    "fulfillment": "Completed",
+    "payment": {"status": "captured", "amount": 60.00, "currency": "USD"},
+    "invoice": {"number": "INV-5005", "date": "2026-12-05", "total": 60.00},
+    "shipments": [{
+      "carrier": "UPS",
+      "tracking_number": "1Z5005",
+      "latest_event": "Delivered",
+      "event_at": "2026-12-10T11:00:00Z",
+      "estimated_delivery": {"from": "2026-12-10", "to": "2026-12-10"}
+    }],
+    "return_eligible": {"eligible": true, "deadline": "2027-01-09"},
+    "returns": [],
+    "refunds": []
+  }
+}

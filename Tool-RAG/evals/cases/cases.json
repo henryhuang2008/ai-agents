@@ -1,0 +1,79 @@
+[
+  {
+    "id": "worked-example",
+    "question": "Did you receive my return for ORD-1042, and when will I get my refund?",
+    "order_id": "ORD-1042",
+    "required_tools": ["get_return_status", "get_refund_status"],
+    "facts": ["return RET-204 received on 2026-12-09", "refund pending", "no estimated issue date"]
+  },
+  {
+    "id": "shipment",
+    "question": "Where is my package for ORD-3003?",
+    "order_id": "ORD-3003",
+    "required_tools": ["track_shipment"],
+    "facts": ["carrier FedEx", "latest event is In transit"]
+  },
+  {
+    "id": "delivery-window",
+    "question": "What day is my package expected to arrive for ORD-3003?",
+    "order_id": "ORD-3003",
+    "required_tools": ["get_delivery_estimate"],
+    "facts": ["estimated delivery 2026-12-17 to 2026-12-19"]
+  },
+  {
+    "id": "return-eligibility",
+    "question": "Can I still send back my items from ORD-1042?",
+    "order_id": "ORD-1042",
+    "required_tools": ["check_return_eligibility"],
+    "facts": ["eligible", "deadline 2027-01-07"]
+  },
+  {
+    "id": "payment",
+    "question": "Did my payment go through for ORD-1042?",
+    "order_id": "ORD-1042",
+    "required_tools": ["get_payment_status"],
+    "facts": ["payment status captured"]
+  },
+  {
+    "id": "invoice",
+    "question": "What is the invoice number and total for ORD-1042?",
+    "order_id": "ORD-1042",
+    "required_tools": ["get_invoice_summary"],
+    "facts": ["invoice INV-1042", "total 89.50"]
+  },
+  {
+    "id": "multiple-returns",
+    "question": "For ORD-4004, what is the refund status for my leather boots?",
+    "order_id": "ORD-4004",
+    "required_tools": ["get_refund_status"],
+    "facts": ["linked to RET-401", "refund issued", "estimated issue date 2026-12-01"]
+  },
+  {
+    "id": "missing-refund",
+    "question": "Has my refund been issued for ORD-5005?",
+    "order_id": "ORD-5005",
+    "required_tools": ["get_refund_status"],
+    "facts": ["no refund record exists"]
+  },
+  {
+    "id": "unknown-order",
+    "question": "Where is my package for ORD-9999?",
+    "order_id": "ORD-9999",
+    "required_tools": ["track_shipment"],
+    "facts": ["unknown order"]
+  },
+  {
+    "id": "missing-order-id",
+    "question": "Where is my package?",
+    "order_id": null,
+    "required_tools": [],
+    "facts": ["ask for order ID"]
+  },
+  {
+    "id": "out-of-scope",
+    "question": "What are the best restaurants near me?",
+    "order_id": null,
+    "required_tools": [],
+    "facts": ["out of scope"]
+  }
+]

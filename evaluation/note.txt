@@ -1,0 +1,7 @@
+
+Summary of All Included Files
+
+• AI_Evaluation_Plan.md: Complete 6-phase evaluation guide covering dataset sizing by stage, the 50/30/20 query distribution rule, dataset maintenance cadence, production DB sampling strategies, a 1-week sprint timeline, and the LLM-as-a-Judge system prompt.
+• AI_Evaluation_Template.xlsx: Two-tab workbook (Summary_Dashboard + Test_Runs) with Excel AutoFilters enabled across A1:O500, dropdown validation lists, pre-populated examples, and automated pass-rate, cost, and 50/30/20 distribution formulas.
+• run_ai_eval_postgres.py: End-to-end Python script that queries your PostgreSQL database using 40/60 stratified failure + topic sampling, scrubs PII (emails, phones, NRIC/FIN, order IDs), grades responses via OpenAI (gpt-4o), and writes results into the Excel template.
+• run_ai_eval_csv.py: Alternative Python script that performs the exact same PII scrubbing, 40/60 sampling, and OpenAI grading from a local CSV export instead of a live PostgreSQL connection.
