@@ -1,5 +1,9 @@
 # Planned Architecture
 
+> **Superseded integration decision:** The current live path uses the in-process
+> LiteLLM Python SDK, not a proxy. Gateway-specific controls below are not provided
+> by this deployment and must not be assumed to exist.
+
 Status: design only. All components and flows below are future implementation work.
 
 ## 1. Responsibilities and trust boundaries

@@ -1,6 +1,26 @@
 # Detailed Implementation Tasks
 
+> **Update:** The LiteLLM Proxy plan below is superseded by the in-process LiteLLM
+> SDK. Proxy-specific checks and status claims do not apply to the current design.
+
 Status: planning complete; implementation has not started. Checked items describe planning artifacts only. Leave implementation tasks unchecked until their acceptance criteria are verified.
+
+## Implementation status
+
+| Stage | Status |
+| --- | --- |
+| 0. Contracts and threat model | Complete |
+| 1. Python and uv foundation | Complete |
+| 2. Synthetic domain and tools | Complete |
+| 3. LiteLLM and DeepSeek integration | Implemented; live provider contract blocked until credentials and proxy are available |
+| 4. LangGraph workflow | Complete |
+| 5. Guardrails | Offline checks complete; live blocking gateway checks require configuration |
+| 6. Retrieval | Complete |
+| 7. Approval and recovery | Complete for synthetic SQLite behavior |
+| 8. Audit and operational controls | Offline audit/budget behavior complete |
+| 9. Offline adversarial and quality evaluation | Deterministic baseline complete |
+| 10. LiteLLM operational readiness | Blocked on live gateway/provider credentials |
+| 11. Learning release | Runbook and demos complete; live clean-environment proof blocked |
 
 ## Planning deliverables
 

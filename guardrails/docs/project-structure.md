@@ -1,5 +1,15 @@
 # Project Structure
 
+> **Update:** Live model calls use the LiteLLM Python SDK directly. The proxy
+> topology and gateway configuration described below are historical.
+
+The implementation and deterministic test scaffold now exist. Live DeepSeek
+acceptance remains credential-dependent.
+
+The implementation package is organized by responsibility under `src/guardrails_agent/`:
+`config`, `domain`, `graph`, `guardrails`, `observability`, `providers`, `retrieval`,
+`storage`, and `tools`.
+
 ## Current filesystem
 
 The planning phase creates these Markdown files and empty working directories. No Python files, dependency manifests, lockfiles, environment files, data fixtures, or runtime artifacts are created.

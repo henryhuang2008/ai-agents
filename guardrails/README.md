@@ -1,20 +1,19 @@
 # Guardrails Agent
 
-A planned Python learning project for building and evaluating a reliable, guarded agent with DeepSeek, LiteLLM Proxy, LangGraph, and LangChain.
+A Python learning project for building and evaluating a guarded agent with DeepSeek, the LiteLLM Python SDK, and LangGraph.
 
-**Current status: documentation only.** No application code, dependency configuration, credentials, or runtime integrations have been created.
+**Current status:** The synthetic demo uses DeepSeek. A provider credential is required.
 
 ## Agreed constraints
 
 - Use DeepSeek as the LLM provider.
-- Use LiteLLM Proxy as the required model gateway from the first live model integration.
+- Use the LiteLLM Python SDK for model calls; no proxy or gateway URL is required.
 - Use Python and uv for development, dependencies, and execution.
-- Use a root Python script, `main.py`, as the eventual entry point.
-- Plan before implementation; do not write application code in this phase.
+- Use a root Python script, `main.py`, as the entry point.
 
-The intended application command after implementation is `uv run python main.py`. LiteLLM Proxy is a separate local service that must be ready before live mode starts; its startup will also use uv-managed dependencies. Neither path is runnable yet.
-
-The required live model path is `main.py -> LangGraph/LangChain -> LiteLLM Proxy -> DeepSeek`. The application uses a LangChain OpenAI-compatible client configured for the gateway, while the gateway owns the upstream DeepSeek credential. All application model calls, including repairs, optional judges, and live evaluations, follow this path; offline tests use fakes. Direct application-to-DeepSeek calls are outside the design.
+Set `DEEPSEEK_API_KEY` in the application environment, then run
+`uv run python main.py`. The path is `main.py -> LangGraph -> LiteLLM SDK -> DeepSeek`.
+The SDK runs in-process, so proxy-specific guardrails, authentication, and accounting do not apply.
 
 ## Learning scenario
 
@@ -22,9 +21,9 @@ Build a customer-support agent that reads synthetic customer orders and approved
 
 ## Planning documents
 
-- [Implementation plan](docs/plan.md): scope, stack, stages, and completion gates.
-- [Architecture](docs/architecture.md): trust boundaries, graph flow, enforcement, and failure behavior.
-- [LiteLLM integration](docs/litellm.md): required gateway topology, credentials, guardrail boundaries, and operational gates.
+- [Implementation plan](docs/plan.md): original scope and completion gates.
+- [Architecture](docs/architecture.md): original trust boundaries and graph design.
+- [LiteLLM integration](docs/litellm.md): original proxy design, superseded by the SDK.
 - [Project structure](docs/project-structure.md): proposed files, directories, and ownership.
 - [Detailed tasks](todo.md): staged implementation checklist and acceptance criteria.
 

@@ -1,5 +1,9 @@
 # Implementation Plan
 
+> **Superseded integration decision:** Live calls now use the LiteLLM Python SDK
+> directly with DeepSeek, not LiteLLM Proxy. Proxy-specific stages and guarantees
+> below are historical and have not been verified for the SDK design.
+
 ## 1. Objective and constraints
 
 Learn to design, implement, and evaluate a guarded agent through a realistic customer-support workflow. Cover prompt injection, sensitive-data handling, toxicity, short-circuiting, controlled tools, grounding, approval, reliable execution, observability, and regression evaluation.

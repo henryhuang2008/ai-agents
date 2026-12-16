@@ -1,5 +1,10 @@
 # Required LiteLLM Integration
 
+> **Superseded design:** The application now uses `litellm.completion` in-process
+> with `deepseek/deepseek-chat` and `DEEPSEEK_API_KEY`. No proxy is used. The
+> proxy-specific architecture, controls, and acceptance checks below are historical;
+> they are not guarantees of the SDK integration.
+
 Status: planning only. No gateway configuration, dependencies, service, credentials, or application code have been created.
 
 ## 1. Architecture decision
