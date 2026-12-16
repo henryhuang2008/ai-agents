@@ -2,11 +2,11 @@
 
 ## Scope and status
 
-This document defines the implementation to build next. Only documentation is being created at this stage; the application files and directories listed below are proposed, not implemented.
+This document records the implementation and verified integration contracts. Stages 1–8 are complete except for the explicitly pending live DeepSeek integration checks in `todo.md`.
 
 User-shared API directory: [public-apis/public-apis on GitHub](https://github.com/public-apis/public-apis). Use this reference to discover and evaluate public APIs for agent tools.
 
-The first version will answer weather questions through a Python script using DeepSeek, LangChain tool calling, and Open-Meteo. Open-Meteo is the proposed initial API provider; the public-apis repository is a discovery directory, not an API endpoint. Confirm the provider's current endpoint contracts, usage terms, and limits before implementation.
+The first version answers weather questions through a Python script using DeepSeek, LangChain tool calling, and Open-Meteo. Open-Meteo is the selected initial API provider; its endpoint contracts, usage terms, and limits are recorded below. The public-apis repository is a discovery directory, not an API endpoint.
 
 ## 1. Python script entry point
 
@@ -17,7 +17,34 @@ The first version will answer weather questions through a Python script using De
 - Read `DEEPSEEK_API_KEY` from the environment. Support a local `.env` file for development and exclude it from version control.
 - Validate required configuration before making model or API calls. Never print the API key.
 
-Proposed model integration: LangChain `create_agent` with `ChatDeepSeek` from `langchain-deepseek`, using a DeepSeek model that supports tool calling. Validate the selected model's tool-calling and streaming support during implementation.
+Use LangChain `create_agent` with `ChatDeepSeek` from `langchain-deepseek`, configured with `model="deepseek-chat"`. Current LangChain integration documentation identifies this model as supporting both tool calling and token-level streaming; `deepseek-reasoner` does not support tool calling. The integration uses `DEEPSEEK_API_KEY`, supports `timeout` and `max_retries`, and exposes the model through LangChain's standard chat-model interface.
+
+Stage 1 selected Python 3.12 and these exact dependency versions, checked against PyPI metadata on 2026-12-16:
+
+| Dependency | Version | Python requirement |
+| --- | --- | --- |
+| `langchain` | `1.7.0` | `>=3.11` |
+| `langchain-deepseek` | `1.2.1` | `>=3.11` |
+| `requests` | `2.34.2` | `>=3.10` |
+| `python-dotenv` | `1.2.4` | `>=3.10` |
+| `pytest` | `9.2.0` | `>=3.10` |
+| `tzdata` | `2026.6` | `>=2` |
+
+`tzdata` is included so IANA timezone validation and location-local date handling work on Windows systems that do not provide an operating-system timezone database.
+
+For incremental output, use LangChain's `stream_mode="messages"` with `version="v2"` and render only text content blocks from model messages; tool-call argument chunks are not user-facing text. Use LangChain tool callbacks (`on_tool_start`, `on_tool_end`, and `on_tool_error`) for one progress event per tool invocation, keyed by its run ID. Do not also render tool progress from agent state updates, which would duplicate callback notifications. Live DeepSeek tool-call verification requires an API key and remains pending.
+
+The public API endpoints are `https://geocoding-api.open-meteo.com/v1/search` and `https://api.open-meteo.com/v1/forecast`. Geocoding accepts `name`, optional `count` (1–100), `language`, and `format=json`; successful results are under `results` and include coordinates, country, and IANA timezone. Forecast requests accept coordinates, `daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code`, explicit `temperature_unit`, `timezone`, and `start_date`/`end_date`; daily arrays are returned under `daily` with ISO dates, units under `daily_units`. The forecast API supports up to 16 forecast days and 92 past days. Daily aggregations require a timezone. The free API is for non-commercial use under CC-BY 4.0 attribution, with published limits of 10,000 calls/day, 5,000/hour, and 600/minute; this starter must identify Open-Meteo as its data source and must not be used commercially without an appropriate service plan.
+
+References checked for these contracts:
+
+- [LangChain DeepSeek integration](https://docs.langchain.com/oss/python/integrations/chat/deepseek)
+- [LangChain agent streaming](https://docs.langchain.com/oss/python/langchain/streaming)
+- [DeepSeek tool calls](https://api-docs.deepseek.com/guides/tool_calls)
+- [Open-Meteo forecast API](https://open-meteo.com/en/docs)
+- [Open-Meteo geocoding API](https://open-meteo.com/en/docs/geocoding-api)
+- [Open-Meteo terms of use](https://open-meteo.com/en/terms)
+- [PyPI package metadata](https://pypi.org/)
 
 ## 2. Shared HTTP requests library
 
@@ -58,7 +85,7 @@ Resolve relative dates such as “tomorrow” in the selected location's timezon
 
 ## 3. Streaming responses
 
-Consume LangChain's agent streaming interface so the script can display model text as it arrives and show tool execution progress. Use supported message and agent-update stream modes, verifying their event shapes against the dependency versions selected during implementation.
+Consume LangChain's agent streaming interface so the script can display model text as it arrives and show tool execution progress. Use the verified `messages` stream mode with `version="v2"` for text and tool callbacks for progress.
 
 Expected flow:
 
@@ -76,13 +103,13 @@ Public API responses will be normal JSON responses. Streaming refers to model ou
 
 Avoid printing the same answer twice when both token events and completed state updates contain it. Keep progress messages visually separate from answer text, and do not display hidden reasoning. Apply a bounded agent execution limit so repeated tool calls cannot run indefinitely. On interruption or a streaming failure, stop cleanly and mark any partially displayed answer as incomplete.
 
-## Proposed project structure
+## Project structure
 
-The planning deliverables are `README.md`, this plan, and the [detailed implementation checklist](todo.md). All other files below are intended for the implementation stage.
+The project includes this plan, the [detailed implementation checklist](todo.md), and the application files below.
 
 ```text
 agent-tool-calling/
-|-- README.md                         # Overview and, later, setup instructions
+|-- README.md                         # Overview and setup instructions
 |-- docs/
 |   |-- implementation-plan.md        # This plan
 |   `-- todo.md                       # Detailed stages and completion criteria
@@ -93,18 +120,27 @@ agent-tool-calling/
 |-- agent_app/
 |   |-- __init__.py
 |   |-- config.py                     # Environment loading and configuration checks
-|   |-- http_client.py                # Shared requests.Session and HTTP behavior
-|   |-- weather_service.py            # Open-Meteo endpoints and normalized results
-|   |-- tools.py                      # Typed tool definitions and delegation
 |   |-- agent.py                      # DeepSeek model and LangChain agent setup
-|   `-- streaming.py                  # Stream event handling and output rendering
+|   |-- streaming.py                  # Stream event handling and output rendering
+|   |-- clients/
+|   |   |-- __init__.py
+|   |   `-- http.py                   # Shared requests.Session and HTTP behavior
+|   |-- services/
+|   |   |-- __init__.py
+|   |   `-- weather.py                # Open-Meteo endpoints and normalized results
+|   `-- tools/
+|       |-- __init__.py
+|       `-- weather.py                # Typed tool definitions and delegation
 `-- tests/
     |-- test_http_client.py           # HTTP failures, timeout and retry behavior
     |-- test_weather_tools.py         # Validation and provider result handling
-    `-- test_streaming.py             # Event ordering and duplicate-output prevention
+    |-- test_streaming.py             # Event ordering and duplicate-output prevention
+    |-- test_agent.py                 # Offline agent construction
+    |-- test_config.py                # Configuration and secret handling
+    `-- test_main.py                  # Entry-point error handling
 ```
 
-### Planned dependencies
+### Dependencies
 
 | Dependency | Purpose |
 | --- | --- |
@@ -113,8 +149,9 @@ agent-tool-calling/
 | `requests` | Shared public API HTTP client |
 | `python-dotenv` | Optional development environment loading |
 | `pytest` | Focused implementation tests |
+| `tzdata` | IANA timezone data on Windows |
 
-Select and pin compatible versions during implementation. No dependency installation is part of this documentation stage.
+Exact versions are pinned in `requirements.txt`; selected versions and supported Python requirements are recorded in Stage 1 above.
 
 ## Implementation sequence
 
