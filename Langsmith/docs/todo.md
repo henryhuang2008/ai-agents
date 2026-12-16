@@ -31,17 +31,17 @@ Objective: prepare a reproducible Python application that can be configured safe
 
 Depends on: stage 0. This stage begins implementation when implementation is requested.
 
-- [ ] Select a supported Python version compatible with the chosen SDK versions.
-- [ ] Initialize the uv manifest, source package configuration, Python version file, and lockfile.
-- [ ] Add the initial provider SDK, LangSmith SDK, and configuration-loading dependencies.
-- [ ] Add ignore rules before creating local environment files or generated artifacts.
-- [ ] Add an environment template containing variable names and safe placeholders only.
-- [ ] Implement configuration loading and validation using the names in `plan.md`.
-- [ ] Require Bailian settings only when an embedding operation is requested.
-- [ ] Validate supported environment names and their LangSmith project routing; prevent accidental routing of test traffic into production.
-- [ ] Create the root entry script accepting a question, `session_id`, and opaque `user_id`.
-- [ ] Document setup and invocation through uv, including how users provide keys locally.
-- [ ] Add focused checks for missing configuration, invalid environments, and secret-free error messages.
+- [x] Select a supported Python version compatible with the chosen SDK versions.
+- [x] Initialize the uv manifest, source package configuration, Python version file, and lockfile.
+- [x] Add the initial provider SDK, LangSmith SDK, and configuration-loading dependencies.
+- [x] Add ignore rules before creating local environment files or generated artifacts.
+- [x] Add an environment template containing variable names and safe placeholders only.
+- [x] Implement configuration loading and validation using the names in `plan.md`.
+- [x] Require Bailian settings only when an embedding operation is requested.
+- [x] Validate supported environment names and their LangSmith project routing; prevent accidental routing of test traffic into production.
+- [x] Create the root entry script accepting a question, `session_id`, and opaque `user_id`.
+- [x] Document setup and invocation through uv, including how users provide keys locally.
+- [x] Add focused checks for missing configuration, invalid environments, and secret-free error messages.
 
 Practice exercise: run without a required setting and explain the resulting configuration error.
 
@@ -192,10 +192,10 @@ Update this table as stages are completed. Use trace/experiment links and saniti
 | Stage | Status | Evidence | Findings / remaining work |
 | --- | --- | --- | --- |
 | 0. Planning | Complete | `plan.md`, `project-structure.md`, this checklist | Documentation and empty folders only. |
-| 1. Foundation | Not started | Pending | Implementation has not been requested. |
-| 2. Generation and traces | Not started | Pending | Live verification needs DeepSeek and LangSmith keys. |
-| 3. RAG | Not started | Pending | Live verification also needs Bailian access. |
-| 4. Evaluation | Not started | Pending | Requires an observable RAG baseline. |
-| 5. Experiments | Not started | Pending | Requires the first evaluation results. |
-| 6. Tools and conversations | Not started | Pending | Uses synthetic account fixtures. |
-| 7. Monitoring | Not started | Pending | Uses bounded synthetic traffic. |
+| 1. Foundation | Complete | Python 3.12 package, uv lockfile, CLI, settings validation, and unit checks | Live provider configuration remains staged for later stages. |
+| 2. Generation and traces | Implementation complete; live pending | DeepSeek client, nested trace decorators, redaction, metadata, and trace setup | Live verification needs DeepSeek and LangSmith keys. |
+| 3. RAG | Implementation complete; live pending | 4 synthetic documents, Bailian client, local cosine index, and retrieval workflow | Live embedding verification needs Bailian credentials. |
+| 4. Evaluation | Implementation complete; live pending | 25-case dataset, deterministic evaluator, baseline experiment export | LangSmith upload/run requires workspace credentials. |
+| 5. Experiments | Implementation complete; live pending | Dataset upload and experiment scripts plus baseline export | Actual LangSmith comparison needs workspace credentials. |
+| 6. Tools and conversations | Implementation complete; live pending | Synthetic lookup/tickets, bounded tool behavior, isolated session history | Live tool support needs DeepSeek credentials. |
+| 7. Monitoring | Implementation complete; live pending | Synthetic traffic, incident report/runbook, redaction, and limitation log | Workspace access and retention review need credentials. |

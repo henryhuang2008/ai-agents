@@ -1,0 +1,7 @@
+{
+  "id": "troubleshooting",
+  "title": "Billing troubleshooting",
+  "policy_version": "2026-01",
+  "effective_date": "2026-01-01",
+  "text": "For an unexpected charge, verify the invoice line items, billing period, subscription plan, and transaction status. Synthetic support staff can open a ticket only after identifying the relevant customer account."
+}

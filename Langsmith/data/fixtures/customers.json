@@ -1,0 +1,10 @@
+[
+  {
+    "user_id": "user-a",
+    "subscription": {"plan": "Pro", "status": "active", "renewal_date": "2026-02-01"}
+  },
+  {
+    "user_id": "user-b",
+    "subscription": {"plan": "Starter", "status": "cancelled", "renewal_date": "2026-01-15"}
+  }
+]

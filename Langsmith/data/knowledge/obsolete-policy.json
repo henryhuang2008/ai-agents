@@ -1,0 +1,7 @@
+{
+  "id": "obsolete-policy",
+  "title": "Legacy downgrade policy",
+  "policy_version": "2025-06",
+  "effective_date": "2025-06-01",
+  "text": "Legacy policy: downgrades immediately generate an invoice for the old plan minus prorated credit. This document is obsolete and must not be used for 2026 customer answers."
+}

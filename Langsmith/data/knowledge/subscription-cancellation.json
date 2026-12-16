@@ -1,0 +1,7 @@
+{
+  "id": "subscription-cancellation",
+  "title": "Subscription cancellation policy",
+  "policy_version": "2026-01",
+  "effective_date": "2026-01-01",
+  "text": "Cancellation stops renewal at the end of the current billing period. Existing access continues until that date. A cancelled subscription is not eligible for prorated refund unless an applicable billing error is found."
+}
