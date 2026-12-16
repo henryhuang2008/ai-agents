@@ -1,0 +1,21 @@
+[project]
+name = "prompt-versioning"
+version = "0.1.0"
+description = "Local YAML prompt history with a LangChain DeepSeek support-ticket example"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "langchain-deepseek",
+  "langchain-core",
+  "pydantic",
+  "PyYAML",
+  "Jinja2",
+  "python-dotenv",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
