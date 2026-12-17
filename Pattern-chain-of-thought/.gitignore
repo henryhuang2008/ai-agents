@@ -1,22 +1,5 @@
-# Local environment and credentials
-.env
-.env.*
-!.env.example
-
-# Python build and runtime files
 .venv/
-.venv-test/
 __pycache__/
-*.py[cod]
 .pytest_cache/
-build/
-dist/
-*.egg-info/
-
-# Local research data and experiment outputs
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
-results/*
-!results/.gitkeep
+.env
+*.py[cod]

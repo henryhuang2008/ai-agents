@@ -1,0 +1,349 @@
+{
+  "case_id": "airline",
+  "fixture_version": "v1",
+  "question": "On which day did the focal cancellation rate diverge most, using shared-airport weighted comparison?",
+  "answer": {
+    "days": [
+      {
+        "date": "2026-07-01",
+        "shared_airports": [
+          "LAX",
+          "SEA",
+          "SFO"
+        ],
+        "excluded_airports": [],
+        "focal_counts": {
+          "scheduled": 360,
+          "cancelled": 9
+        },
+        "comparison_counts": {
+          "scheduled": 585,
+          "cancelled": 12
+        },
+        "focal_rate_pct": 2.5,
+        "weighted_comparison_rate_pct": 2.0335,
+        "gap_percentage_points": 0.4665
+      },
+      {
+        "date": "2026-07-02",
+        "shared_airports": [
+          "LAX",
+          "SEA",
+          "SFO"
+        ],
+        "excluded_airports": [],
+        "focal_counts": {
+          "scheduled": 360,
+          "cancelled": 9
+        },
+        "comparison_counts": {
+          "scheduled": 585,
+          "cancelled": 12
+        },
+        "focal_rate_pct": 2.5,
+        "weighted_comparison_rate_pct": 2.0501,
+        "gap_percentage_points": 0.4499
+      },
+      {
+        "date": "2026-07-03",
+        "shared_airports": [
+          "LAX",
+          "SEA",
+          "SFO"
+        ],
+        "excluded_airports": [],
+        "focal_counts": {
+          "scheduled": 360,
+          "cancelled": 9
+        },
+        "comparison_counts": {
+          "scheduled": 585,
+          "cancelled": 12
+        },
+        "focal_rate_pct": 2.5,
+        "weighted_comparison_rate_pct": 2.0517,
+        "gap_percentage_points": 0.4483
+      },
+      {
+        "date": "2026-07-04",
+        "shared_airports": [
+          "LAX",
+          "SEA",
+          "SFO"
+        ],
+        "excluded_airports": [],
+        "focal_counts": {
+          "scheduled": 360,
+          "cancelled": 9
+        },
+        "comparison_counts": {
+          "scheduled": 585,
+          "cancelled": 12
+        },
+        "focal_rate_pct": 2.5,
+        "weighted_comparison_rate_pct": 2.0335,
+        "gap_percentage_points": 0.4665
+      },
+      {
+        "date": "2026-07-05",
+        "shared_airports": [
+          "SEA",
+          "SFO"
+        ],
+        "excluded_airports": [
+          "LAX"
+        ],
+        "focal_counts": {
+          "scheduled": 220,
+          "cancelled": 12
+        },
+        "comparison_counts": {
+          "scheduled": 364,
+          "cancelled": 7
+        },
+        "focal_rate_pct": 5.4545,
+        "weighted_comparison_rate_pct": 1.915,
+        "gap_percentage_points": 3.5395
+      },
+      {
+        "date": "2026-07-06",
+        "shared_airports": [
+          "LAX",
+          "SEA",
+          "SFO"
+        ],
+        "excluded_airports": [],
+        "focal_counts": {
+          "scheduled": 360,
+          "cancelled": 42
+        },
+        "comparison_counts": {
+          "scheduled": 585,
+          "cancelled": 12
+        },
+        "focal_rate_pct": 11.6667,
+        "weighted_comparison_rate_pct": 2.0517,
+        "gap_percentage_points": 9.615
+      },
+      {
+        "date": "2026-07-07",
+        "shared_airports": [
+          "LAX",
+          "SEA",
+          "SFO"
+        ],
+        "excluded_airports": [],
+        "focal_counts": {
+          "scheduled": 360,
+          "cancelled": 18
+        },
+        "comparison_counts": {
+          "scheduled": 585,
+          "cancelled": 12
+        },
+        "focal_rate_pct": 5.0,
+        "weighted_comparison_rate_pct": 2.0335,
+        "gap_percentage_points": 2.9665
+      },
+      {
+        "date": "2026-07-08",
+        "shared_airports": [
+          "LAX",
+          "SEA",
+          "SFO"
+        ],
+        "excluded_airports": [],
+        "focal_counts": {
+          "scheduled": 360,
+          "cancelled": 9
+        },
+        "comparison_counts": {
+          "scheduled": 585,
+          "cancelled": 12
+        },
+        "focal_rate_pct": 2.5,
+        "weighted_comparison_rate_pct": 2.0501,
+        "gap_percentage_points": 0.4499
+      },
+      {
+        "date": "2026-07-09",
+        "shared_airports": [
+          "LAX",
+          "SEA",
+          "SFO"
+        ],
+        "excluded_airports": [],
+        "focal_counts": {
+          "scheduled": 360,
+          "cancelled": 9
+        },
+        "comparison_counts": {
+          "scheduled": 585,
+          "cancelled": 12
+        },
+        "focal_rate_pct": 2.5,
+        "weighted_comparison_rate_pct": 2.0517,
+        "gap_percentage_points": 0.4483
+      },
+      {
+        "date": "2026-07-10",
+        "shared_airports": [
+          "LAX",
+          "SEA",
+          "SFO"
+        ],
+        "excluded_airports": [],
+        "focal_counts": {
+          "scheduled": 360,
+          "cancelled": 9
+        },
+        "comparison_counts": {
+          "scheduled": 585,
+          "cancelled": 12
+        },
+        "focal_rate_pct": 2.5,
+        "weighted_comparison_rate_pct": 2.0335,
+        "gap_percentage_points": 0.4665
+      },
+      {
+        "date": "2026-07-11",
+        "shared_airports": [
+          "LAX",
+          "SEA",
+          "SFO"
+        ],
+        "excluded_airports": [],
+        "focal_counts": {
+          "scheduled": 360,
+          "cancelled": 9
+        },
+        "comparison_counts": {
+          "scheduled": 585,
+          "cancelled": 12
+        },
+        "focal_rate_pct": 2.5,
+        "weighted_comparison_rate_pct": 2.0501,
+        "gap_percentage_points": 0.4499
+      }
+    ],
+    "largest_absolute_gap_days": [
+      "2026-07-06"
+    ],
+    "largest_absolute_gap_pp": 9.615
+  },
+  "evidence": {
+    "notices": [
+      {
+        "notice_id": "AIR-N-001",
+        "classification": "attributed_explanation"
+      },
+      {
+        "notice_id": "AIR-N-002",
+        "classification": "documented_finding"
+      },
+      {
+        "notice_id": "AIR-N-003",
+        "classification": "unresolved"
+      }
+    ],
+    "flight_count_ids": [
+      "FC-001",
+      "FC-002",
+      "FC-003",
+      "FC-004",
+      "FC-005",
+      "FC-006",
+      "FC-007",
+      "FC-008",
+      "FC-009",
+      "FC-010",
+      "FC-011",
+      "FC-012",
+      "FC-013",
+      "FC-014",
+      "FC-015",
+      "FC-016",
+      "FC-017",
+      "FC-018",
+      "FC-019",
+      "FC-020",
+      "FC-021",
+      "FC-022",
+      "FC-023",
+      "FC-024",
+      "FC-025",
+      "FC-026",
+      "FC-027",
+      "FC-028",
+      "FC-029",
+      "FC-030",
+      "FC-031",
+      "FC-032",
+      "FC-033",
+      "FC-034",
+      "FC-035",
+      "FC-036",
+      "FC-037",
+      "FC-038",
+      "FC-039",
+      "FC-040",
+      "FC-041",
+      "FC-042",
+      "FC-043",
+      "FC-044",
+      "FC-045",
+      "FC-046",
+      "FC-047",
+      "FC-048",
+      "FC-049",
+      "FC-050",
+      "FC-051",
+      "FC-052",
+      "FC-053",
+      "FC-054",
+      "FC-055",
+      "FC-056",
+      "FC-057",
+      "FC-058",
+      "FC-059",
+      "FC-060",
+      "FC-061",
+      "FC-062",
+      "FC-063",
+      "FC-064",
+      "FC-065",
+      "FC-066",
+      "FC-067",
+      "FC-068",
+      "FC-069",
+      "FC-070",
+      "FC-071",
+      "FC-072",
+      "FC-073",
+      "FC-074",
+      "FC-075",
+      "FC-076",
+      "FC-077",
+      "FC-078",
+      "FC-079",
+      "FC-080",
+      "FC-081",
+      "FC-082",
+      "FC-083",
+      "FC-084",
+      "FC-085",
+      "FC-086",
+      "FC-087",
+      "FC-088",
+      "FC-089",
+      "FC-090",
+      "FC-091",
+      "FC-092",
+      "FC-093",
+      "FC-094",
+      "FC-095",
+      "FC-096",
+      "FC-097"
+    ]
+  }
+}

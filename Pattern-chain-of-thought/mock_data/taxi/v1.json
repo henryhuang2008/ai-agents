@@ -1,0 +1,807 @@
+{
+  "case": "taxi",
+  "version": "v1",
+  "seed": 7419,
+  "trips": [
+    {
+      "trip_id": "T001",
+      "base_fare_cents": 1504,
+      "surcharges_cents": 0,
+      "tip_cents": 0,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1504
+    },
+    {
+      "trip_id": "T002",
+      "base_fare_cents": 2873,
+      "surcharges_cents": 0,
+      "tip_cents": 350,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3223
+    },
+    {
+      "trip_id": "T003",
+      "base_fare_cents": 2785,
+      "surcharges_cents": 0,
+      "tip_cents": 100,
+      "tolls_cents": 275,
+      "recorded_total_cents": 3160
+    },
+    {
+      "trip_id": "T004",
+      "base_fare_cents": 2173,
+      "surcharges_cents": 125,
+      "tip_cents": 700,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2998
+    },
+    {
+      "trip_id": "T005",
+      "base_fare_cents": 3014,
+      "surcharges_cents": 0,
+      "tip_cents": 700,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3714
+    },
+    {
+      "trip_id": "T006",
+      "base_fare_cents": 1173,
+      "surcharges_cents": 125,
+      "tip_cents": 350,
+      "tolls_cents": 275,
+      "recorded_total_cents": 1923
+    },
+    {
+      "trip_id": "T007",
+      "base_fare_cents": 2562,
+      "surcharges_cents": 125,
+      "tip_cents": 200,
+      "tolls_cents": 275,
+      "recorded_total_cents": 3562
+    },
+    {
+      "trip_id": "T008",
+      "base_fare_cents": 1742,
+      "surcharges_cents": 0,
+      "tip_cents": 500,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2242
+    },
+    {
+      "trip_id": "T009",
+      "base_fare_cents": 2391,
+      "surcharges_cents": 0,
+      "tip_cents": 700,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3091
+    },
+    {
+      "trip_id": "T010",
+      "base_fare_cents": 3121,
+      "surcharges_cents": 375,
+      "tip_cents": 0,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3496
+    },
+    {
+      "trip_id": "T011",
+      "base_fare_cents": 1465,
+      "surcharges_cents": 0,
+      "tip_cents": 100,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1365
+    },
+    {
+      "trip_id": "T012",
+      "base_fare_cents": 1732,
+      "surcharges_cents": 250,
+      "tip_cents": 0,
+      "tolls_cents": 275,
+      "recorded_total_cents": 2257
+    },
+    {
+      "trip_id": "T013",
+      "base_fare_cents": 2145,
+      "surcharges_cents": 250,
+      "tip_cents": 200,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2595
+    },
+    {
+      "trip_id": "T014",
+      "base_fare_cents": 1442,
+      "surcharges_cents": 250,
+      "tip_cents": 100,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1892
+    },
+    {
+      "trip_id": "T015",
+      "base_fare_cents": 2583,
+      "surcharges_cents": 0,
+      "tip_cents": 700,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3283
+    },
+    {
+      "trip_id": "T016",
+      "base_fare_cents": 2925,
+      "surcharges_cents": 125,
+      "tip_cents": 0,
+      "tolls_cents": 525,
+      "recorded_total_cents": 3575
+    },
+    {
+      "trip_id": "T017",
+      "base_fare_cents": 3122,
+      "surcharges_cents": 250,
+      "tip_cents": 700,
+      "tolls_cents": 275,
+      "recorded_total_cents": 4347
+    },
+    {
+      "trip_id": "T018",
+      "base_fare_cents": 1727,
+      "surcharges_cents": 375,
+      "tip_cents": 100,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2202
+    },
+    {
+      "trip_id": "T019",
+      "base_fare_cents": 2781,
+      "surcharges_cents": 0,
+      "tip_cents": 200,
+      "tolls_cents": 275,
+      "recorded_total_cents": 3256
+    },
+    {
+      "trip_id": "T020",
+      "base_fare_cents": 3143,
+      "surcharges_cents": 0,
+      "tip_cents": 700,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3843
+    },
+    {
+      "trip_id": "T021",
+      "base_fare_cents": 964,
+      "surcharges_cents": 0,
+      "tip_cents": 500,
+      "tolls_cents": 525,
+      "recorded_total_cents": 1989
+    },
+    {
+      "trip_id": "T022",
+      "base_fare_cents": 2644,
+      "surcharges_cents": 0,
+      "tip_cents": 200,
+      "tolls_cents": 275,
+      "recorded_total_cents": 3519
+    },
+    {
+      "trip_id": "T023",
+      "base_fare_cents": 2129,
+      "surcharges_cents": 0,
+      "tip_cents": 500,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2629
+    },
+    {
+      "trip_id": "T024",
+      "base_fare_cents": 1648,
+      "surcharges_cents": 0,
+      "tip_cents": 100,
+      "tolls_cents": 275,
+      "recorded_total_cents": 2023
+    },
+    {
+      "trip_id": "T025",
+      "base_fare_cents": 2008,
+      "surcharges_cents": 375,
+      "tip_cents": 0,
+      "tolls_cents": 275,
+      "recorded_total_cents": 2308
+    },
+    {
+      "trip_id": "T026",
+      "base_fare_cents": 1180,
+      "surcharges_cents": 250,
+      "tip_cents": 0,
+      "tolls_cents": 525,
+      "recorded_total_cents": 1955
+    },
+    {
+      "trip_id": "T027",
+      "base_fare_cents": 1012,
+      "surcharges_cents": 250,
+      "tip_cents": 700,
+      "tolls_cents": 275,
+      "recorded_total_cents": 2237
+    },
+    {
+      "trip_id": "T028",
+      "base_fare_cents": 775,
+      "surcharges_cents": 0,
+      "tip_cents": 350,
+      "tolls_cents": 275,
+      "recorded_total_cents": 1400
+    },
+    {
+      "trip_id": "T029",
+      "base_fare_cents": 2251,
+      "surcharges_cents": 375,
+      "tip_cents": 100,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2726
+    },
+    {
+      "trip_id": "T030",
+      "base_fare_cents": 3001,
+      "surcharges_cents": 250,
+      "tip_cents": 0,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3251
+    },
+    {
+      "trip_id": "T031",
+      "base_fare_cents": 2639,
+      "surcharges_cents": 250,
+      "tip_cents": 0,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3289
+    },
+    {
+      "trip_id": "T032",
+      "base_fare_cents": 1577,
+      "surcharges_cents": 0,
+      "tip_cents": 500,
+      "tolls_cents": 275,
+      "recorded_total_cents": 2352
+    },
+    {
+      "trip_id": "T033",
+      "base_fare_cents": 2126,
+      "surcharges_cents": 125,
+      "tip_cents": 200,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2451
+    },
+    {
+      "trip_id": "T034",
+      "base_fare_cents": 1818,
+      "surcharges_cents": 125,
+      "tip_cents": 200,
+      "tolls_cents": 275,
+      "recorded_total_cents": 2418
+    },
+    {
+      "trip_id": "T035",
+      "base_fare_cents": 1055,
+      "surcharges_cents": 125,
+      "tip_cents": 100,
+      "tolls_cents": 525,
+      "recorded_total_cents": 1805
+    },
+    {
+      "trip_id": "T036",
+      "base_fare_cents": 833,
+      "surcharges_cents": 125,
+      "tip_cents": 350,
+      "tolls_cents": 275,
+      "recorded_total_cents": 1233
+    },
+    {
+      "trip_id": "T037",
+      "base_fare_cents": 1801,
+      "surcharges_cents": 125,
+      "tip_cents": 350,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2276
+    },
+    {
+      "trip_id": "T038",
+      "base_fare_cents": 2164,
+      "surcharges_cents": 0,
+      "tip_cents": 200,
+      "tolls_cents": 525,
+      "recorded_total_cents": 2889
+    },
+    {
+      "trip_id": "T039",
+      "base_fare_cents": 2202,
+      "surcharges_cents": 375,
+      "tip_cents": 700,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3277
+    },
+    {
+      "trip_id": "T040",
+      "base_fare_cents": 909,
+      "surcharges_cents": 0,
+      "tip_cents": 350,
+      "tolls_cents": 525,
+      "recorded_total_cents": 1784
+    },
+    {
+      "trip_id": "T041",
+      "base_fare_cents": 657,
+      "surcharges_cents": 0,
+      "tip_cents": 0,
+      "tolls_cents": 525,
+      "recorded_total_cents": 1182
+    },
+    {
+      "trip_id": "T042",
+      "base_fare_cents": 2633,
+      "surcharges_cents": 250,
+      "tip_cents": 500,
+      "tolls_cents": 525,
+      "recorded_total_cents": 3908
+    },
+    {
+      "trip_id": "T043",
+      "base_fare_cents": 777,
+      "surcharges_cents": 125,
+      "tip_cents": 200,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1352
+    },
+    {
+      "trip_id": "T044",
+      "base_fare_cents": 2642,
+      "surcharges_cents": 0,
+      "tip_cents": 200,
+      "tolls_cents": 275,
+      "recorded_total_cents": 3117
+    },
+    {
+      "trip_id": "T045",
+      "base_fare_cents": 1698,
+      "surcharges_cents": 125,
+      "tip_cents": 200,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2023
+    },
+    {
+      "trip_id": "T046",
+      "base_fare_cents": 2750,
+      "surcharges_cents": 125,
+      "tip_cents": 350,
+      "tolls_cents": 525,
+      "recorded_total_cents": 3750
+    },
+    {
+      "trip_id": "T047",
+      "base_fare_cents": 2802,
+      "surcharges_cents": 375,
+      "tip_cents": 200,
+      "tolls_cents": 275,
+      "recorded_total_cents": 3652
+    },
+    {
+      "trip_id": "T048",
+      "base_fare_cents": 1768,
+      "surcharges_cents": 0,
+      "tip_cents": 200,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1968
+    },
+    {
+      "trip_id": "T049",
+      "base_fare_cents": 889,
+      "surcharges_cents": 250,
+      "tip_cents": 100,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1039
+    },
+    {
+      "trip_id": "T050",
+      "base_fare_cents": 3009,
+      "surcharges_cents": 0,
+      "tip_cents": 0,
+      "tolls_cents": 275,
+      "recorded_total_cents": 3284
+    },
+    {
+      "trip_id": "T051",
+      "base_fare_cents": 1750,
+      "surcharges_cents": 125,
+      "tip_cents": 0,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1875
+    },
+    {
+      "trip_id": "T052",
+      "base_fare_cents": 787,
+      "surcharges_cents": 0,
+      "tip_cents": 350,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1137
+    },
+    {
+      "trip_id": "T053",
+      "base_fare_cents": 2921,
+      "surcharges_cents": 375,
+      "tip_cents": 100,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3396
+    },
+    {
+      "trip_id": "T054",
+      "base_fare_cents": 2302,
+      "surcharges_cents": 125,
+      "tip_cents": 500,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2927
+    },
+    {
+      "trip_id": "T055",
+      "base_fare_cents": 3037,
+      "surcharges_cents": 125,
+      "tip_cents": 100,
+      "tolls_cents": 275,
+      "recorded_total_cents": 3537
+    },
+    {
+      "trip_id": "T056",
+      "base_fare_cents": 983,
+      "surcharges_cents": 0,
+      "tip_cents": 200,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1183
+    },
+    {
+      "trip_id": "T057",
+      "base_fare_cents": 1074,
+      "surcharges_cents": 250,
+      "tip_cents": 0,
+      "tolls_cents": 275,
+      "recorded_total_cents": 1599
+    },
+    {
+      "trip_id": "T058",
+      "base_fare_cents": 1604,
+      "surcharges_cents": 0,
+      "tip_cents": 700,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2404
+    },
+    {
+      "trip_id": "T059",
+      "base_fare_cents": 2746,
+      "surcharges_cents": 0,
+      "tip_cents": 350,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3096
+    },
+    {
+      "trip_id": "T060",
+      "base_fare_cents": 2306,
+      "surcharges_cents": 0,
+      "tip_cents": 200,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2506
+    },
+    {
+      "trip_id": "T061",
+      "base_fare_cents": 1873,
+      "surcharges_cents": 125,
+      "tip_cents": 350,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2148
+    },
+    {
+      "trip_id": "T062",
+      "base_fare_cents": 1462,
+      "surcharges_cents": 125,
+      "tip_cents": 500,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2087
+    },
+    {
+      "trip_id": "T063",
+      "base_fare_cents": 2195,
+      "surcharges_cents": 0,
+      "tip_cents": 200,
+      "tolls_cents": 275,
+      "recorded_total_cents": 2670
+    },
+    {
+      "trip_id": "T064",
+      "base_fare_cents": 2775,
+      "surcharges_cents": 125,
+      "tip_cents": 350,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3250
+    },
+    {
+      "trip_id": "T065",
+      "base_fare_cents": 1006,
+      "surcharges_cents": 250,
+      "tip_cents": 700,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1956
+    },
+    {
+      "trip_id": "T066",
+      "base_fare_cents": 2305,
+      "surcharges_cents": 250,
+      "tip_cents": 200,
+      "tolls_cents": 275,
+      "recorded_total_cents": 3130
+    },
+    {
+      "trip_id": "T067",
+      "base_fare_cents": 3095,
+      "surcharges_cents": 125,
+      "tip_cents": 100,
+      "tolls_cents": 525,
+      "recorded_total_cents": 3845
+    },
+    {
+      "trip_id": "T068",
+      "base_fare_cents": 2255,
+      "surcharges_cents": 0,
+      "tip_cents": 100,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2355
+    },
+    {
+      "trip_id": "T069",
+      "base_fare_cents": 2000,
+      "surcharges_cents": 250,
+      "tip_cents": 0,
+      "tolls_cents": 525,
+      "recorded_total_cents": 2775
+    },
+    {
+      "trip_id": "T070",
+      "base_fare_cents": 885,
+      "surcharges_cents": 0,
+      "tip_cents": 200,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1085
+    },
+    {
+      "trip_id": "T071",
+      "base_fare_cents": 1411,
+      "surcharges_cents": 0,
+      "tip_cents": 200,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1611
+    },
+    {
+      "trip_id": "T072",
+      "base_fare_cents": 1658,
+      "surcharges_cents": 0,
+      "tip_cents": 350,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2008
+    },
+    {
+      "trip_id": "T073",
+      "base_fare_cents": 2082,
+      "surcharges_cents": 0,
+      "tip_cents": 700,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2682
+    },
+    {
+      "trip_id": "T074",
+      "base_fare_cents": 1124,
+      "surcharges_cents": 125,
+      "tip_cents": 0,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1249
+    },
+    {
+      "trip_id": "T075",
+      "base_fare_cents": 1274,
+      "surcharges_cents": 0,
+      "tip_cents": 700,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1974
+    },
+    {
+      "trip_id": "T076",
+      "base_fare_cents": 2776,
+      "surcharges_cents": 375,
+      "tip_cents": 100,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3251
+    },
+    {
+      "trip_id": "T077",
+      "base_fare_cents": 2179,
+      "surcharges_cents": 250,
+      "tip_cents": 0,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2429
+    },
+    {
+      "trip_id": "T078",
+      "base_fare_cents": 2901,
+      "surcharges_cents": 0,
+      "tip_cents": 100,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3001
+    },
+    {
+      "trip_id": "T079",
+      "base_fare_cents": 2630,
+      "surcharges_cents": 125,
+      "tip_cents": 700,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3555
+    },
+    {
+      "trip_id": "T080",
+      "base_fare_cents": 1290,
+      "surcharges_cents": 250,
+      "tip_cents": 200,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1740
+    },
+    {
+      "trip_id": "T081",
+      "base_fare_cents": 2570,
+      "surcharges_cents": 125,
+      "tip_cents": 200,
+      "tolls_cents": 275,
+      "recorded_total_cents": 3170
+    },
+    {
+      "trip_id": "T082",
+      "base_fare_cents": 2657,
+      "surcharges_cents": 125,
+      "tip_cents": 200,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2982
+    },
+    {
+      "trip_id": "T083",
+      "base_fare_cents": 1173,
+      "surcharges_cents": 250,
+      "tip_cents": 100,
+      "tolls_cents": 525,
+      "recorded_total_cents": 2048
+    },
+    {
+      "trip_id": "T084",
+      "base_fare_cents": 2663,
+      "surcharges_cents": 0,
+      "tip_cents": 700,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3263
+    },
+    {
+      "trip_id": "T085",
+      "base_fare_cents": 1470,
+      "surcharges_cents": 0,
+      "tip_cents": 350,
+      "tolls_cents": 275,
+      "recorded_total_cents": 2095
+    },
+    {
+      "trip_id": "T086",
+      "base_fare_cents": 710,
+      "surcharges_cents": 250,
+      "tip_cents": 500,
+      "tolls_cents": 275,
+      "recorded_total_cents": 1735
+    },
+    {
+      "trip_id": "T087",
+      "base_fare_cents": 2453,
+      "surcharges_cents": 375,
+      "tip_cents": 100,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2928
+    },
+    {
+      "trip_id": "T088",
+      "base_fare_cents": 1822,
+      "surcharges_cents": 250,
+      "tip_cents": 350,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2422
+    },
+    {
+      "trip_id": "T089",
+      "base_fare_cents": 2308,
+      "surcharges_cents": 125,
+      "tip_cents": 350,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2783
+    },
+    {
+      "trip_id": "T090",
+      "base_fare_cents": 3098,
+      "surcharges_cents": 250,
+      "tip_cents": 100,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3448
+    },
+    {
+      "trip_id": "T091",
+      "base_fare_cents": 1659,
+      "surcharges_cents": 375,
+      "tip_cents": 100,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2534
+    },
+    {
+      "trip_id": "T092",
+      "base_fare_cents": 1391,
+      "surcharges_cents": 375,
+      "tip_cents": 200,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1966
+    },
+    {
+      "trip_id": "T093",
+      "base_fare_cents": 2549,
+      "surcharges_cents": 125,
+      "tip_cents": 0,
+      "tolls_cents": 0,
+      "recorded_total_cents": 2674
+    },
+    {
+      "trip_id": "T094",
+      "base_fare_cents": 897,
+      "surcharges_cents": 125,
+      "tip_cents": 100,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1122
+    },
+    {
+      "trip_id": "T095",
+      "base_fare_cents": 2734,
+      "surcharges_cents": 375,
+      "tip_cents": 350,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3459
+    },
+    {
+      "trip_id": "T096",
+      "base_fare_cents": 1420,
+      "surcharges_cents": 0,
+      "tip_cents": 200,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1620
+    },
+    {
+      "trip_id": "T097",
+      "base_fare_cents": 2338,
+      "surcharges_cents": 375,
+      "tip_cents": 350,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3313
+    },
+    {
+      "trip_id": "T098",
+      "base_fare_cents": 3053,
+      "surcharges_cents": 375,
+      "tip_cents": 350,
+      "tolls_cents": 0,
+      "recorded_total_cents": 3778
+    },
+    {
+      "trip_id": "T099",
+      "base_fare_cents": 1239,
+      "surcharges_cents": 375,
+      "tip_cents": 350,
+      "tolls_cents": 0,
+      "recorded_total_cents": 1764
+    },
+    {
+      "trip_id": "T100",
+      "base_fare_cents": 782,
+      "surcharges_cents": 0,
+      "tip_cents": 350,
+      "tolls_cents": 275,
+      "recorded_total_cents": 1407
+    }
+  ]
+}

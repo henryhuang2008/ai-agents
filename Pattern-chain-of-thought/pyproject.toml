@@ -1,28 +1,25 @@
 [build-system]
-requires = ["hatchling>=1.26"]
+requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "cot-research"
+name = "cot-patterns"
 version = "0.1.0"
-description = "Controlled experiments in tool-assisted financial reasoning."
-readme = "README.md"
-requires-python = ">=3.12"
+description = "Local-first demonstrations of reasoning patterns with synthetic case data"
+requires-python = ">=3.12,<3.13"
 dependencies = [
-    "beautifulsoup4>=4.12,<5",
-    "httpx>=0.27,<1",
-    "openai>=1.60,<3",
-    "pandas>=2.2,<4",
-    "pydantic>=2.10,<3",
-    "python-dotenv>=1.0,<2",
+  "langchain-deepseek>=0.1.3",
+  "langgraph>=0.2.60",
+  "pydantic>=2.9",
+  "python-dotenv>=1.0",
 ]
 
-[project.optional-dependencies]
-dev = ["pytest>=8,<10"]
+[project.scripts]
+cot-patterns = "cot_patterns.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/cot_research"]
+packages = ["src/cot_patterns"]
 
 [tool.pytest.ini_options]
+pythonpath = ["src"]
 testpaths = ["tests"]
-addopts = "-ra"

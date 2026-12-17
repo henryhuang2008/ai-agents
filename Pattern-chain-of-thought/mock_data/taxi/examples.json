@@ -1,0 +1,33 @@
+{
+  "fixture_version": "examples-v1",
+  "examples": [
+    {
+      "trip_id": "EX001",
+      "components_cents": {
+        "base_fare": 1000,
+        "surcharges": 100,
+        "tip": 200,
+        "tolls": 0
+      },
+      "recorded_total_cents": 1400,
+      "expected": {
+        "match": true,
+        "difference_cents": 0
+      }
+    },
+    {
+      "trip_id": "EX002",
+      "components_cents": {
+        "base_fare": 1000,
+        "surcharges": 0,
+        "tip": 100,
+        "tolls": 50
+      },
+      "recorded_total_cents": 1200,
+      "expected": {
+        "match": false,
+        "difference_cents": 50
+      }
+    }
+  ]
+}

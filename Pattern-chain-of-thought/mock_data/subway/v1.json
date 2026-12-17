@@ -1,0 +1,156 @@
+{
+  "case": "subway",
+  "version": "v1",
+  "timezone": "America/New_York",
+  "origin": "Harbor",
+  "destination": "Museum",
+  "departure_time": "2026-06-03T08:00:00-04:00",
+  "minimum_transfer_minutes": 4,
+  "closure": {
+    "notice_id": "NOTICE-042",
+    "segment_id": "A-B",
+    "start": "2026-06-03T08:15:00-04:00",
+    "end": "2026-06-03T08:50:00-04:00",
+    "reason": "scheduled track maintenance"
+  },
+  "routes": [
+    {
+      "route_id": "R-FAST",
+      "stations": [
+        "Harbor",
+        "A",
+        "B",
+        "Museum"
+      ],
+      "segments": [
+        {
+          "segment_id": "Harbor-A",
+          "time": "2026-06-03T08:08:00-04:00"
+        },
+        {
+          "segment_id": "A-B",
+          "time": "2026-06-03T08:20:00-04:00"
+        },
+        {
+          "segment_id": "B-Museum",
+          "time": "2026-06-03T08:30:00-04:00"
+        }
+      ],
+      "departure_time": "2026-06-03T08:08:00-04:00",
+      "arrival_time": "2026-06-03T08:38:00-04:00",
+      "evidence_ids": [
+        "TT-101",
+        "NOTICE-042"
+      ]
+    },
+    {
+      "route_id": "R-NORTH",
+      "stations": [
+        "Harbor",
+        "C",
+        "Museum"
+      ],
+      "segments": [
+        {
+          "segment_id": "Harbor-C",
+          "time": "2026-06-03T08:10:00-04:00"
+        },
+        {
+          "segment_id": "C-Museum",
+          "time": "2026-06-03T08:38:00-04:00"
+        }
+      ],
+      "departure_time": "2026-06-03T08:10:00-04:00",
+      "arrival_time": "2026-06-03T08:48:00-04:00",
+      "evidence_ids": [
+        "TT-202"
+      ]
+    },
+    {
+      "route_id": "R-RIVER",
+      "stations": [
+        "Harbor",
+        "D",
+        "Museum"
+      ],
+      "segments": [
+        {
+          "segment_id": "Harbor-D",
+          "time": "2026-06-03T08:12:00-04:00"
+        },
+        {
+          "segment_id": "D-Museum",
+          "time": "2026-06-03T08:34:00-04:00"
+        }
+      ],
+      "departure_time": "2026-06-03T08:12:00-04:00",
+      "arrival_time": "2026-06-03T08:45:00-04:00",
+      "evidence_ids": [
+        "TT-303"
+      ]
+    },
+    {
+      "route_id": "R-EAST",
+      "stations": [
+        "Harbor",
+        "E",
+        "Museum"
+      ],
+      "segments": [
+        {
+          "segment_id": "Harbor-E",
+          "time": "2026-06-03T08:13:00-04:00"
+        },
+        {
+          "segment_id": "E-Museum",
+          "time": "2026-06-03T08:36:00-04:00"
+        }
+      ],
+      "departure_time": "2026-06-03T08:13:00-04:00",
+      "arrival_time": "2026-06-03T08:45:00-04:00",
+      "evidence_ids": [
+        "TT-404"
+      ],
+      "transfers": [
+        {
+          "station": "E",
+          "minutes": 5
+        }
+      ]
+    },
+    {
+      "route_id": "R-QUICK-TRANSFER",
+      "stations": [
+        "Harbor",
+        "C",
+        "F",
+        "Museum"
+      ],
+      "segments": [
+        {
+          "segment_id": "Harbor-C",
+          "time": "2026-06-03T08:11:00-04:00"
+        },
+        {
+          "segment_id": "C-F",
+          "time": "2026-06-03T08:21:00-04:00"
+        },
+        {
+          "segment_id": "F-Museum",
+          "time": "2026-06-03T08:34:00-04:00"
+        }
+      ],
+      "transfers": [
+        {
+          "station": "C",
+          "minutes": 2
+        }
+      ],
+      "departure_time": "2026-06-03T08:11:00-04:00",
+      "arrival_time": "2026-06-03T08:42:00-04:00",
+      "evidence_ids": [
+        "TT-505"
+      ]
+    }
+  ]
+}

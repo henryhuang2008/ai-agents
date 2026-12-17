@@ -1,0 +1,66 @@
+{
+  "case_id": "subway",
+  "fixture_version": "v1",
+  "question": "What is the earliest valid arrival during the simulated closure?",
+  "answer": {
+    "status": "success",
+    "earliest_arrival": "2026-06-03T08:45:00-04:00",
+    "routes": [
+      {
+        "route_id": "R-RIVER",
+        "stations": [
+          "Harbor",
+          "D",
+          "Museum"
+        ],
+        "segments": [
+          {
+            "segment_id": "Harbor-D",
+            "time": "2026-06-03T08:12:00-04:00"
+          },
+          {
+            "segment_id": "D-Museum",
+            "time": "2026-06-03T08:34:00-04:00"
+          }
+        ],
+        "transfers": [],
+        "departure_time": "2026-06-03T08:12:00-04:00",
+        "arrival_time": "2026-06-03T08:45:00-04:00",
+        "evidence_ids": [
+          "TT-303"
+        ]
+      },
+      {
+        "route_id": "R-EAST",
+        "stations": [
+          "Harbor",
+          "E",
+          "Museum"
+        ],
+        "segments": [
+          {
+            "segment_id": "Harbor-E",
+            "time": "2026-06-03T08:13:00-04:00"
+          },
+          {
+            "segment_id": "E-Museum",
+            "time": "2026-06-03T08:36:00-04:00"
+          }
+        ],
+        "transfers": [
+          {
+            "station": "E",
+            "minutes": 5
+          }
+        ],
+        "departure_time": "2026-06-03T08:13:00-04:00",
+        "arrival_time": "2026-06-03T08:45:00-04:00",
+        "evidence_ids": [
+          "TT-404"
+        ]
+      }
+    ],
+    "valid_route_count": 3,
+    "closure_notice_id": "NOTICE-042"
+  }
+}
