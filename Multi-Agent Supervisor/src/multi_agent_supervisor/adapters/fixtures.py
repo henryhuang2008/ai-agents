@@ -11,7 +11,22 @@ from multi_agent_supervisor.adapters.retail import (
     PaymentStatus,
     SyntheticRetailStore,
 )
-from multi_agent_supervisor.contracts import Money
+from multi_agent_supervisor.contracts import CaseRequest, Money
+
+
+def reference_case() -> CaseRequest:
+    """Trusted synthetic identity and a missing-delivery request for the demo."""
+    now = datetime.now(UTC)
+    return CaseRequest(
+        case_id="CASE-SYN-1001",
+        order_id="ORD-SYN-1001",
+        customer_id="CUST-SYN-1001",
+        message=(
+            "My order says delivered, but I have not received it. Can it arrive within two days?"
+        ),
+        reference_time=now,
+        requested_deadline=now + timedelta(days=2),
+    )
 
 
 def reference_store() -> SyntheticRetailStore:

@@ -1,14 +1,14 @@
 # Hierarchical Multi-Agent Supervisor Plan
 
-Updated: 2026-12-12.
+Updated: 2026-12-17.
 
-Status: draft for review. The previous implementation was deleted. The current project contains documentation only; no application, environment, dependencies, or tests are implemented.
+Status: implementation in progress. `main.py` runs a case through the main supervisor, specialist subagents, and deterministic policy evaluation. Foundation and synthetic domain components exist. Persistent Human-in-the-Loop approval and action execution remain Stage 4 work.
 
 ## 1. Working agreement
 
-This revision is planning work only. Do not create source code, scaffold a package, install dependencies, generate a lockfile, or make model requests until the user explicitly authorizes implementation. Approving an architectural detail does not by itself authorize implementation.
+The user has authorized implementation as recorded in Stage 0 of `TODO.md`. Continue within the user-authorized task scope; a request to update startup does not by itself authorize every later project stage.
 
-Use this file for scope and decisions, [TODO.md](TODO.md) for task status, and [architecture.md](architecture.md) for component boundaries. All implementation tasks start unchecked after the reset.
+Use this file for scope and decisions, [TODO.md](TODO.md) for verified task status, and [architecture.md](architecture.md) for component boundaries.
 
 ## 2. Requirements and proposed scope
 
@@ -46,7 +46,7 @@ The user's specific integration choice takes precedence over the parent project 
 
 The factory will load `DEEPSEEK_API_KEY`, the configurable model alias, timeouts, and bounded retry settings through validated environment settings. Secrets belong in a local ignored environment file, with placeholders documented separately. No OpenAI API key is required.
 
-Treat `deepseek-chat` as an initial candidate alias, not a verified model choice. After implementation is authorized, verify availability, a complete tool-call round trip, structured-output behavior, and compatibility with the chosen agent configuration. Keep dependency versions and provider capability evidence separate from assumptions.
+Basic response, tool-round-trip, and standalone structured-output checks have passed for `deepseek-chat`. Case agents use LangChain `ToolStrategy` with validated Pydantic contracts alongside business and delegation tools. Keep live evidence in `INTEGRATION.md` separate from offline test results.
 
 Use the same configured model for every agent initially. Prefer supported structured output; if that combination is unavailable, use constrained parsing and validation with at most one bounded repair attempt. A validation failure must be visible to the parent workflow.
 
@@ -103,14 +103,14 @@ Keep a separate action ledger with unique idempotency keys and stored receipts. 
 
 ## 9. Proposed implementation structure
 
-The following paths are proposals; source directories and files do not currently exist.
+The following paths describe implementation boundaries. Core agent and application modules exist; persistent workflow modules remain planned.
 
 | Proposed path | Responsibility |
 | --- | --- |
 | `main.py` | Direct script entry point and reference demonstration |
 | `pyproject.toml`, `uv.lock` | uv-managed dependencies and resolved versions |
-| `src/multi_agent_supervisor/config.py` | Validated environment settings |
-| `src/multi_agent_supervisor/models.py` | Shared LangChain `ChatDeepSeek` factory |
+| `src/multi_agent_supervisor/settings.py` | Validated environment settings |
+| `src/multi_agent_supervisor/llm.py` | Shared LangChain `ChatDeepSeek` factory |
 | `src/multi_agent_supervisor/contracts.py` | Request, finding, proposal, approval, and action schemas |
 | `src/multi_agent_supervisor/agents/` | Supervisor and specialist definitions |
 | `src/multi_agent_supervisor/tools/` | Specialist wrappers and business tools |
@@ -134,7 +134,7 @@ Introduce modules as their responsibilities are implemented. Document the actual
 | 5. Evaluate the MVP | Demonstrate supported outcomes and failure handling | Passing offline checks and separately recorded live evaluation |
 | 6. Optional deeper hierarchy | Add logistics workers if justified by evidence | Measured improvement relative to the simpler hierarchy |
 
-Stages 1 through 5 form the proposed MVP implementation. [TODO.md](TODO.md) defines tasks and completion criteria; none are implemented after the reset.
+Stages 1 through 5 form the proposed MVP implementation. [TODO.md](TODO.md) records current task completion and remaining work.
 
 ## 11. Acceptance criteria
 
@@ -155,4 +155,4 @@ Use deterministic fakes for offline orchestration and policy checks. Live DeepSe
 
 ## 12. Current next step
 
-Review the scope, reference scenario, Human-in-the-Loop behavior, and stage order. Implementation remains pending until the user explicitly authorizes it. No source files or dependency setup are part of this documentation revision.
+Stage 3 core implementation and its reference live run are complete. Add the Stage 4 persistent workflow and trusted review functions within the authorized scope. Application startup runs an investigation rather than integration diagnostics.
