@@ -26,7 +26,7 @@ Startup validates all selected role configurations before creating provider clie
 
 ## Agent code layout
 
-- `agent/runner.py`: the main execution loop and `run_research` entry point.
+- `agent/runner.py`: the `run_research` entry point and main loop. Helpers handle plan setup, task review and retries, revision feedback, progress, and finalization.
 - `agent/roles/`: planner, executor, reviewer, replanner, and writer implementations.
 - `agent/runtime/`: shared run state and execution limits.
 - `agent/prompts.py`: the role instructions, kept together for comparison and editing.

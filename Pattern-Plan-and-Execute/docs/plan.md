@@ -98,6 +98,8 @@ request -> planner -> validated ResearchPlan
 
 The orchestration is intentionally fixed; the work inside the plan is dynamic. No graph framework or graph node vocabulary is required.
 
+The runner keeps the lifecycle visible in `run_research()`. `_prepare_plan()` handles setup, `_run_task()` executes and routes reviews, and `_revise_with_feedback()` handles a rejected revision. `_finish_run()` records the stop reason and writes the brief. The main loop selects ready tasks and checks the budget between tasks.
+
 ## Contracts and artifacts
 
 | Contract | Required information |

@@ -77,6 +77,8 @@ Version 0.2.0 implements the research agent with ordinary Python. This tree list
 
 `agent/runner.py` manages one sequential run. `agent/roles/planner.py` decomposes the goal once, `agent/roles/executor.py` runs a bounded action loop for the current plan task, `agent/roles/reviewer.py` checks outputs against task criteria and the remaining plan, `agent/roles/replanner.py` validates meaningful plan changes, and `agent/roles/writer.py` renders accepted evidence with a deterministic partial fallback. `agent/runtime/state.py` retains plans, results, supersession, and history; `agent/runtime/budget.py` shares execution limits and a finalization reserve across all components.
 
+`run_research()` selects ready tasks and checks the budget. Its helpers prepare the plan, execute and review each task, accept results, handle revision feedback, report progress, and finalize the run.
+
 `llm/gateway.py` uses the official OpenAI SDK, owns JSON validation/repair and transient retry admission, and records reported usage. `llm/roles.py` supplies independently resolved clients to the roles. Replanning uses the planner assignment.
 
 `tools/search.py` provides the frozen corpus and optional Brave Search adapter. `fetch.py` retrieves bounded public HTML/text, validates addresses/redirects, and extracts visible text. `evidence.py` registers source provenance and validates exact excerpt locations; `registry.py` dispatches typed actions and prevents fetching unobserved URLs.

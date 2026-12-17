@@ -173,3 +173,11 @@ Authorized by the user's request to organize `agent/` by responsibility. Preserv
 - [x] Verify existing offline tests, Ruff lint/format, mypy, and the wheel package after the moves; make no live model requests.
 
 Verification on 2026-12-13: 92 offline tests pass; Ruff lint and formatting pass; mypy passes for 28 application/script modules. The wheel includes the roles/runtime packages, excludes the seven former flat module paths, and imports its runner, role functions, runtime classes, and corpus outside the repository. No live model requests were made for this structural refactor.
+
+## Simplify runner routing - 2026-12-17
+
+- [x] Extract plan setup, task review routing, and revision feedback into named helpers.
+- [x] Preserve run limits, progress events, result handling, and the public entry point.
+- [x] Run offline checks and synchronize the architecture documentation.
+
+Verification on 2026-12-17 showed 92 offline tests passing. Ruff lint and formatting checks passed, and mypy found no issues in 28 source files. No live model requests were made for this refactor.
