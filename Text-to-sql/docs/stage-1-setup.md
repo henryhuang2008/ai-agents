@@ -1,59 +1,93 @@
-# Stage 1 local PostgreSQL setup
+# Stage 1 — Local PostgreSQL and Olist ingestion
 
-Use this setup for the local noncommercial Olist prototype. It requires Python 3.12, uv, and a running Docker Desktop Linux engine. The PostgreSQL container listens on Windows loopback port 15432 by default. Set `OLIST_POSTGRES_PORT` in `.env` if another service uses that port.
+The offline project owns the local database setup, source-data loading, profiling, and verification of the database roles used by both projects.
 
-## Start the database
+## Start the local database and load data
 
-From the project root, generate the local settings once and start PostgreSQL.
+Use the version 2 archive of the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). Its published license is CC BY-NC-SA 4.0. The local pilot uses the data for noncommercial development. Review the license before any other use.
+
+Place the archive in `offline/data/raw/olist-v2.zip`. To download it again from the project root in PowerShell, use the versioned Kaggle download endpoint.
 
 ```powershell
-python scripts/stage1.py init-env
+New-Item -ItemType Directory -Force -Path offline/data/raw
+Invoke-WebRequest -Uri 'https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce?datasetVersionNumber=2' -OutFile offline/data/raw/olist-v2.zip
+Get-FileHash offline/data/raw/olist-v2.zip -Algorithm SHA256
+```
+
+The downloaded version 2 archive has SHA-256 `967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784`.
+
+Start Docker Desktop. To rerun Stage 1 after the catalog stage has been enabled, set `PREPARE_DATA = True` and `REFRESH_CATALOG = False` in `offline/main.py`. From `offline/`, activate the project's environment and run its normal entry point.
+
+```powershell
 uv sync --locked
-docker compose up -d --wait
-uv run --locked scripts/stage1.py bootstrap
+.\.venv\Scripts\Activate.ps1
+python main.py
 ```
 
-The environment command creates distinct random PostgreSQL passwords in `.env` and refuses to overwrite an existing file. If you already maintain an environment file, merge the PostgreSQL settings from `.env.example` with your existing values. Supply distinct passwords for all five logins. The PostgreSQL image initializes its administrator password when it first creates the data directory, so preserve that password with the volume.
+Editable defaults in `offline/main.py` select the source archive, report path, local port, and database preparation. With `PREPARE_DATA = True`, each run provisions missing local credential settings, optionally starts the dedicated Docker Compose service, applies the migration, profiles and loads the archive, and checks the actual database roles. Set `START_POSTGRES = False` if the database is already running. A successful repeated load replaces the eight Olist source tables in the dedicated local database with the archive contents. A load failure before commit rolls back all table replacements.
 
-The bootstrap verifies PostgreSQL 17, applies the local schema and reporting views, and configures the following logins.
+## Database and credentials
 
-| Login | Responsibility |
+Docker Compose uses the `text-to-sql-offline` project and a named PostgreSQL data volume. PostgreSQL 17 listens on Windows loopback port 15432 by default. The database is `commerce_analytics`, with source tables in `commerce` and the four approved reporting views in `analytics`.
+
+The first run generates distinct random local database passwords and writes missing settings to the ignored environment files. It preserves existing provider configuration and refuses to use a mismatched or external DSN for the local load. The administrator password must be kept with this database volume.
+
+| Login | Credential setting | Responsibility |
+| --- | --- | --- |
+| `olist_admin` | `OFFLINE_ADMIN_PASSWORD` | Initialize and manage the dedicated local database |
+| `olist_loader` | `OFFLINE_INGEST_DSN` | Stage, read, and replace the eight dedicated source tables |
+| `olist_catalog` | `OFFLINE_CATALOG_DSN` | Inspect PostgreSQL structural metadata |
+| `olist_sales` | `ONLINE_SALES_DSN` | Query the approved sales views |
+| `olist_delivery` | `ONLINE_DELIVERY_DSN` | Query the approved delivery views |
+
+Administrative, ingestion, and catalog settings are in `offline/.env`. The two analyst DSNs are in `online/.env`. The online project receives restricted credentials. DeepSeek and Bailian configuration is deferred to provider integration.
+
+## Data preparation and reconciliation
+
+The migration at `offline/migrations/001_olist.sql` defines the source tables, constraints, indexes, and reporting views. `offline/ingestion/olist.py` reads CSVs directly from the archive. It builds temporary staging tables, checks nulls, unique keys, numeric scale, timestamp ranges, and foreign-key relationships before inserting into the published tables within one transaction.
+
+| Source table | Primary key or source identity |
 | --- | --- |
-| `olist_admin` | Local database owner and bootstrap |
-| `olist_loader` | Read and replace the eight raw tables in `commerce` |
-| `olist_catalog` | Read reporting view structure via PostgreSQL catalogs |
-| `olist_sales` | Read the two approved sales reporting views |
-| `olist_delivery` | Read the two approved delivery reporting views |
+| `customers` | `customer_id` |
+| `orders` | `order_id` |
+| `order_items` | `(order_id, order_item_id)` |
+| `products` | `product_id` |
+| `sellers` | `seller_id` |
+| `order_payments` | `(order_id, payment_sequential)` |
+| `order_reviews` | Generated `source_row_id` preserving every source record |
+| `category_translations` | `product_category_name` |
 
-The catalog and analyst logins default to read-only transactions. Database grants restrict their access separately from that default. The approved views use two independent access profiles and do not contain raw customer identifiers, payment details, or review text. Stage 1 uses view privileges without tenant row policies.
+The optional geolocation CSV is outside the initial scope. Product category translations are optional lookups, and repeated review identifiers are retained. The loader records original file checksums and source observations in `offline/data/reports/olist-ingestion.json`, including reconciled loaded counts and the observed order-purchase date range. Generated data and reports remain outside version control.
 
-Bailian and DeepSeek settings are reserved in the environment template for Stage 3. The database commands do not require either provider key.
+## Access verification
 
-## Load or reset the dataset
+The sales role can query `analytics.sales_items` and `analytics.sales_customer_repeat_yearly`. The delivery role can query `analytics.delivery_orders` and `analytics.seller_delivery_orders`. The catalog role can inspect view structures. Restricted-role verification checks populated permitted views, denied reads outside the access profile, denied DML and table creation, role defaults, and loader-specific privileges. The denied operations are tested inside read-write transactions to verify PostgreSQL grants independently of the default read-only setting.
 
-Download version 2 of [Olist Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) into `data/raw/olist-v2.zip`, or pass the exact ZIP path using `--archive`. The downloaded archive used for the baseline has SHA-256 `967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784`.
+Stop the database with `docker compose stop` from `offline/`. Restart it using `docker compose up -d --wait`. Both commands preserve the local data volume.
 
-```powershell
-Get-FileHash -Algorithm SHA256 data/raw/olist-v2.zip
-uv run --locked scripts/stage1.py load
-uv run --locked scripts/stage1.py verify
-```
+## Verified results
 
-The loader reads the eight source CSVs directly from the ZIP. It stages and profiles keys, nulls, relationship gaps, and numeric precision before replacing the published tables in a single transaction. Running the load again resets those eight tables to the contents of the selected archive. A failed load leaves the previous snapshot in place. Keep this workflow on the dedicated local development database because a successful reload replaces any changes to the eight source tables.
+Stage 1 was verified on 2026-12-18 using PostgreSQL 17.12 in the dedicated `text-to-sql-offline` Compose container.
 
-The loader writes archive and file checksums, row counts, and purchase date coverage to `reports/olist-ingestion.json`. Kaggle also supplies a geolocation CSV outside the initial scope. The review table keeps a separate source-row identity so repeated review IDs are preserved. Category translations are optional and unmatched source categories remain available.
+| Source table | Loaded rows |
+| --- | ---: |
+| `category_translations` | 71 |
+| `customers` | 99,441 |
+| `products` | 32,951 |
+| `sellers` | 3,095 |
+| `orders` | 99,441 |
+| `order_items` | 112,650 |
+| `order_payments` | 103,886 |
+| `order_reviews` | 99,224 |
+| **Total** | **550,759** |
 
-The verification command connects using the actual sales, delivery, and catalog credentials. It checks that permitted views return data, that reads and writes outside grants are denied, and that the restricted roles cannot create tables. It tests grant enforcement in read-write transactions as well as checking each login's default transaction mode.
+- Source and loaded counts matched for every table, and the reconciliation report had the identical SHA-256 digest after a full repeated load.
+- All primary keys had zero null and duplicate key rows. All enforced foreign-key relationships had zero orphans, and all checked numeric fields met their required scale.
+- Order purchase timestamps ranged from 2016-09-04 21:15:19 through 2018-10-17 17:30:18 in the source wall time. The source timestamp timezone remains to be confirmed for deployment.
+- All review rows were preserved, including 814 occurrences beyond the first occurrence of each review identifier. Thirteen product rows with a non-null category lacked a translation and remain included through the optional category join.
+- The sales, delivery, catalog, and ingestion logins passed 8, 8, 10, and 3 denied-operation checks respectively, in addition to their expected access checks.
+- Five starter business reference queries matched independently authored source-table queries when run through the approved views using the actual analyst logins.
 
-## Verified baseline
+The starter references use 2018 purchase dates and cover monthly delivered item sales, top five categories, repeat customers, late delivery rate, and the top ten seller late-delivery rates with at least 50 eligible orders. Their locally generated results are in `offline/data/reports/olist-reference-results.json`. These references support development and remain distinct from the held-out evaluation in Stage 9.
 
-On 2026-12-15, the local PostgreSQL 17.12 instance loaded **550,759 rows across eight tables**. The second load reproduced the identical reconciliation report. All staged source row counts matched the database, the enforced relationships had zero orphan rows, and the actual analyst and catalog logins passed verification.
-
-| Observation | Result |
-| --- | --- |
-| Order purchase timestamp range | 2016-09-04 21:15:19 through 2018-10-17 17:30:18 in the source wall time |
-| Reviews | 99,224 rows preserved, including 814 occurrences beyond the first occurrence of each review ID |
-| Unmatched category translations | 13 product rows with a non-null category had no translation. The sales view keeps those products. |
-| CSV encoding | The loader removes a leading UTF-8 byte-order mark for CSV parsing. Checksums cover the original bytes. |
-
-`docker compose stop` stops PostgreSQL and preserves the dataset. Re-run the start command to resume.
+The PostgreSQL container remains running for Stage 2 catalog extraction.

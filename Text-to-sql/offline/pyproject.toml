@@ -1,0 +1,23 @@
+[project]
+name = "text-to-sql-offline"
+version = "0.1.0"
+description = "Prepare PostgreSQL schema catalogs and retrieval indexes"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "llama-index-core>=0.14,<0.15",
+    "openai>=2,<3",
+    "psycopg[binary]>=3.2,<4",
+    "python-dotenv>=1,<2",
+    "pyyaml>=6.0.2,<7",
+    "sqlalchemy>=2,<3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<9"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

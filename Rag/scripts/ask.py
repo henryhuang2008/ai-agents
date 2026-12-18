@@ -1,4 +1,4 @@
-"""Edit the settings below and run as a normal Python file."""
+"""Edit the settings below and run this script from the project environment."""
 
 import asyncio
 import json

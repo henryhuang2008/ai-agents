@@ -6,7 +6,7 @@ Build one reusable Python document question-answering project supporting standar
 
 Use Docling for conversion and chunking, LlamaIndex for chunk embedding/indexing orchestration, Alibaba Cloud Bailian for embeddings, and Elasticsearch as the retrieval backend. Use DeepSeek for graph extraction on selected sources and for grounded answer generation in all query modes. Manage the environment and dependencies with uv.
 
-Users run `ingest.py` as a separate batch before retrieval. They then edit the question, query mode, and optional document filters in `ask.py` and run it from their IDE. Both entry points are ordinary Python scripts without application command-line arguments. Batch ingestion is separate from question answering; hosted provider calls still require network access.
+Users run `scripts/ingest.py` as a separate batch before retrieval. They then edit the question, query mode, and optional document filters in `scripts/ask.py` and run it from their IDE. Both entry points are ordinary Python scripts without application command-line arguments. Batch ingestion is separate from question answering; hosted provider calls still require network access.
 
 ### Real-world case: a maintenance document knowledge base
 
@@ -43,7 +43,7 @@ Support ordinary document RAG alongside graph enrichment in the same project. Ea
 
 | Area | Initial decision | Reason |
 | --- | --- | --- |
-| Python workflow | Two root-level scripts with settings in Python and environment variables | Matches the requested execution style |
+| Python workflow | Scripts in `scripts/`, with settings in Python and environment variables | Matches the requested execution style |
 | Dependency management | uv, with committed `pyproject.toml` and `uv.lock` when implementation begins | Reproducible setup |
 | Parsing and chunking | Docling document conversion plus HybridChunker | Preserves headings and useful document context |
 | Orchestration | LlamaIndex nodes, embedding integration, and ElasticsearchStore | Connects document chunks to the requested backend |
@@ -111,7 +111,7 @@ Deliverables:
 - Fetch supporting passages for selected relationships.
 - Fuse, deduplicate, and budget baseline and graph evidence.
 - Ask DeepSeek to answer with citations and to preserve uncertainty or contradictory evidence.
-- Print the answer, source references, and an optional diagnostic summary from `ask.py`.
+- Print the answer, source references, and an optional diagnostic summary from `scripts/ask.py`.
 - Support query modes and consistent category/format/source filters across passage search, graph traversal, and citations. Deduplicate evidence shared by both retrieval paths.
 
 Acceptance: at least one question retrieves necessary evidence through a graph path that the baseline missed. Questions about unrelated equipment do not inherit facts through broad or ambiguous names.

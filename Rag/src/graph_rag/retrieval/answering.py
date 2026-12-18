@@ -226,7 +226,7 @@ async def ask(
     settings: Settings, question: str, *, prefix: str = "rag"
 ) -> tuple[CitedAnswer, Retrieval]:
     if not question.strip():
-        raise ConfigurationError("Set a nonblank question in ask.py")
+        raise ConfigurationError("Set a nonblank question in scripts/ask.py")
     started = perf_counter()
     options = settings.retrieval
     async with create_elasticsearch_client(settings) as client:

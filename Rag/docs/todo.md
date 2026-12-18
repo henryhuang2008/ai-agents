@@ -33,7 +33,7 @@ Stages 1–2 correspond to implementation-plan Phase 1; Stages 3–4 to Phase 2;
 - [x] Specify DeepSeek for graph extraction and grounded answers.
 - [x] Specify Bailian for both document and question embeddings.
 - [x] Define environment-variable names for later user-supplied credentials.
-- [x] Preserve separate plain Python scripts, `ingest.py` and `ask.py`, without application CLI arguments.
+- [x] Preserve separate plain Python scripts, `scripts/ingest.py` and `scripts/ask.py`, without application CLI arguments.
 - [x] Document project structure, data schemas, retrieval flow, and evaluation approach.
 - [x] Create this staged implementation checklist.
 - [x] Document shared standard RAG and Graph RAG ingestion, document categories, and combined queries in [mode definitions](retrieval-modes.md).
@@ -57,7 +57,7 @@ References: [architecture](architecture.md), [project structure](project-structu
 - [x] Plan `.env.example` with placeholders for DeepSeek credentials, `DASHSCOPE_API_KEY`, Bailian endpoint/model/dimensions, and Elasticsearch settings.
 - [x] Keep real values in process environment variables or a local ignored `.env`; the user will provide keys later.
 - [x] Add ignore rules for `.env`, `.venv`, private documents, provider caches, intermediate text, and generated sensitive artifacts.
-- [x] Confirm the IDE can use the uv-managed interpreter and import the package from root-level scripts without runtime path mutation.
+- [x] Confirm the IDE can use the uv-managed interpreter and import the package from scripts in `scripts/` without runtime path mutation.
 
 **Deliverables:** project/dependency metadata, package skeleton, configuration contracts, and safe example environment settings.
 
@@ -143,7 +143,7 @@ Verification evidence: the cached offline run prepared 25 chunks across six docu
 - [x] Resolve concrete generation indices at question start and pin them for the complete request.
 - [x] Implement independent BM25 and Bailian-vector retrieval and fuse ranks in Python with reciprocal rank fusion.
 - [x] Deduplicate results, respect the final context budget, and provide a minimal cited DeepSeek answer as a baseline.
-- [x] Connect ingestion orchestration to root-level `ingest.py` with Python-configured settings and readable summaries.
+- [x] Connect ingestion orchestration to `scripts/ingest.py` with Python-configured settings and readable summaries.
 
 **Deliverables:** usable batch ingestion script, searchable published snapshot, hybrid retriever, and baseline answer evidence.
 
@@ -201,7 +201,7 @@ Scoped graph traversal and two-hop diagnostics passed. The procedure evidence mo
 
 ### Tasks
 
-- [x] Add a clearly visible editable question value in root-level `ask.py`.
+- [x] Add a clearly visible editable question value in `scripts/ask.py`.
 - [x] Add a visible query-mode setting: ordinary passage RAG, graph-enabled scope, or combined retrieval, with optional document filters.
 - [x] Orchestrate generation resolution, hybrid retrieval, graph expansion, evidence assembly, and DeepSeek answering.
 - [x] Assign citation labels with source titles, revisions, chunk IDs, and available page/section references.
@@ -278,7 +278,7 @@ Evaluated 16 questions and four retrieval methods. Hybrid and combined evidence 
 - [x] Explain how to supply DeepSeek and Bailian keys locally without committing them.
 - [x] Record the validated Bailian region, API transport, model, dimensions, and limits.
 - [x] Explain document placement, supported formats, initial Docling/OCR downloads, and conversion limitations.
-- [x] Explain running `ingest.py`, then editing and running `ask.py` as normal Python scripts.
+- [x] Explain running `scripts/ingest.py`, then editing and running `scripts/ask.py` as normal Python scripts.
 - [x] Document source/category ingestion rules and how to query either mode or both within this one project.
 - [x] Document source revisions, cache behavior, rebuilds, publication, and failure recovery.
 - [x] Include worked examples for all three query modes, showing cited policy passages, an explainable incident-to-procedure graph path, and one combined answer.

@@ -1,0 +1,864 @@
+[
+  {
+    "id": "sales-2017-10",
+    "profile": "sales",
+    "question": "What was the total delivered merchandise value in BRL, excluding freight during October 2017? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT SUM(price) FROM analytics.sales_items WHERE purchased_at >= $1::date AND purchased_at < $2::date AND order_status = 'delivered'",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-10-01"
+        },
+        {
+          "type": "date",
+          "value": "2017-11-01"
+        }
+      ],
+      "types": [
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "items-2017-10",
+    "profile": "sales",
+    "question": "How many delivered order item rows were purchased during October 2017? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FROM analytics.sales_items WHERE purchased_at >= $1::date AND purchased_at < $2::date AND order_status = 'delivered'",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-10-01"
+        },
+        {
+          "type": "date",
+          "value": "2017-11-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "freight-2017-10",
+    "profile": "sales",
+    "question": "What was the total freight charged in BRL for delivered order items purchased during October 2017? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT SUM(freight_value) FROM analytics.sales_items WHERE purchased_at >= $1::date AND purchased_at < $2::date AND order_status = 'delivered'",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-10-01"
+        },
+        {
+          "type": "date",
+          "value": "2017-11-01"
+        }
+      ],
+      "types": [
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "eligible-2017-10",
+    "profile": "delivery",
+    "question": "How many orders purchased had a known late-delivery flag in October 2017? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(late_delivery) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-10-01"
+        },
+        {
+          "type": "date",
+          "value": "2017-11-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "late-2017-10",
+    "profile": "delivery",
+    "question": "How many orders with a purchase date were delivered late in October 2017? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FILTER (WHERE late_delivery) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-10-01"
+        },
+        {
+          "type": "date",
+          "value": "2017-11-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "rate-2017-10",
+    "profile": "delivery",
+    "question": "What fraction of eligible orders purchased were delivered late, rounded to four decimal places in October 2017? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT ROUND((COUNT(*) FILTER (WHERE late_delivery))::numeric / NULLIF(COUNT(late_delivery),0),4) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-10-01"
+        },
+        {
+          "type": "date",
+          "value": "2017-11-01"
+        }
+      ],
+      "types": [
+        "rate"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "sales-2017-11",
+    "profile": "sales",
+    "question": "What was the total delivered merchandise value in BRL, excluding freight during November 2017? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT SUM(price) FROM analytics.sales_items WHERE purchased_at >= $1::date AND purchased_at < $2::date AND order_status = 'delivered'",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-11-01"
+        },
+        {
+          "type": "date",
+          "value": "2017-12-01"
+        }
+      ],
+      "types": [
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "items-2017-11",
+    "profile": "sales",
+    "question": "How many delivered order item rows were purchased during November 2017? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FROM analytics.sales_items WHERE purchased_at >= $1::date AND purchased_at < $2::date AND order_status = 'delivered'",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-11-01"
+        },
+        {
+          "type": "date",
+          "value": "2017-12-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "freight-2017-11",
+    "profile": "sales",
+    "question": "What was the total freight charged in BRL for delivered order items purchased during November 2017? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT SUM(freight_value) FROM analytics.sales_items WHERE purchased_at >= $1::date AND purchased_at < $2::date AND order_status = 'delivered'",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-11-01"
+        },
+        {
+          "type": "date",
+          "value": "2017-12-01"
+        }
+      ],
+      "types": [
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "eligible-2017-11",
+    "profile": "delivery",
+    "question": "How many orders purchased had a known late-delivery flag in November 2017? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(late_delivery) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-11-01"
+        },
+        {
+          "type": "date",
+          "value": "2017-12-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "late-2017-11",
+    "profile": "delivery",
+    "question": "How many orders with a purchase date were delivered late in November 2017? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FILTER (WHERE late_delivery) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-11-01"
+        },
+        {
+          "type": "date",
+          "value": "2017-12-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "rate-2017-11",
+    "profile": "delivery",
+    "question": "What fraction of eligible orders purchased were delivered late, rounded to four decimal places in November 2017? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT ROUND((COUNT(*) FILTER (WHERE late_delivery))::numeric / NULLIF(COUNT(late_delivery),0),4) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-11-01"
+        },
+        {
+          "type": "date",
+          "value": "2017-12-01"
+        }
+      ],
+      "types": [
+        "rate"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "sales-2018-03",
+    "profile": "sales",
+    "question": "What was the total delivered merchandise value in BRL, excluding freight during March 2018? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT SUM(price) FROM analytics.sales_items WHERE purchased_at >= $1::date AND purchased_at < $2::date AND order_status = 'delivered'",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-03-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-04-01"
+        }
+      ],
+      "types": [
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "items-2018-03",
+    "profile": "sales",
+    "question": "How many delivered order item rows were purchased during March 2018? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FROM analytics.sales_items WHERE purchased_at >= $1::date AND purchased_at < $2::date AND order_status = 'delivered'",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-03-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-04-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "freight-2018-03",
+    "profile": "sales",
+    "question": "What was the total freight charged in BRL for delivered order items purchased during March 2018? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT SUM(freight_value) FROM analytics.sales_items WHERE purchased_at >= $1::date AND purchased_at < $2::date AND order_status = 'delivered'",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-03-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-04-01"
+        }
+      ],
+      "types": [
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "eligible-2018-03",
+    "profile": "delivery",
+    "question": "How many orders purchased had a known late-delivery flag in March 2018? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(late_delivery) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-03-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-04-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "late-2018-03",
+    "profile": "delivery",
+    "question": "How many orders with a purchase date were delivered late in March 2018? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FILTER (WHERE late_delivery) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-03-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-04-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "rate-2018-03",
+    "profile": "delivery",
+    "question": "What fraction of eligible orders purchased were delivered late, rounded to four decimal places in March 2018? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT ROUND((COUNT(*) FILTER (WHERE late_delivery))::numeric / NULLIF(COUNT(late_delivery),0),4) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-03-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-04-01"
+        }
+      ],
+      "types": [
+        "rate"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "sales-2018-05",
+    "profile": "sales",
+    "question": "What was the total delivered merchandise value in BRL, excluding freight during May 2018? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT SUM(price) FROM analytics.sales_items WHERE purchased_at >= $1::date AND purchased_at < $2::date AND order_status = 'delivered'",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-05-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-06-01"
+        }
+      ],
+      "types": [
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "items-2018-05",
+    "profile": "sales",
+    "question": "How many delivered order item rows were purchased during May 2018? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FROM analytics.sales_items WHERE purchased_at >= $1::date AND purchased_at < $2::date AND order_status = 'delivered'",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-05-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-06-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "freight-2018-05",
+    "profile": "sales",
+    "question": "What was the total freight charged in BRL for delivered order items purchased during May 2018? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT SUM(freight_value) FROM analytics.sales_items WHERE purchased_at >= $1::date AND purchased_at < $2::date AND order_status = 'delivered'",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-05-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-06-01"
+        }
+      ],
+      "types": [
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "eligible-2018-05",
+    "profile": "delivery",
+    "question": "How many orders purchased had a known late-delivery flag in May 2018? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(late_delivery) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-05-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-06-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "late-2018-05",
+    "profile": "delivery",
+    "question": "How many orders with a purchase date were delivered late in May 2018? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FILTER (WHERE late_delivery) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-05-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-06-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "rate-2018-05",
+    "profile": "delivery",
+    "question": "What fraction of eligible orders purchased were delivered late, rounded to four decimal places in May 2018? Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT ROUND((COUNT(*) FILTER (WHERE late_delivery))::numeric / NULLIF(COUNT(late_delivery),0),4) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-05-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-06-01"
+        }
+      ],
+      "types": [
+        "rate"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "repeat-count-2017",
+    "profile": "sales",
+    "question": "How many returning customers are recorded in the published delivered-order summary for purchase year 2017? Return the repeat customer count only.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_customer_repeat_yearly"
+    ],
+    "reference": {
+      "sql": "SELECT repeat_customers FROM analytics.sales_customer_repeat_yearly WHERE purchase_year = $1::integer",
+      "parameters": [
+        {
+          "type": "integer",
+          "value": 2017
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "repeat-count-2018",
+    "profile": "sales",
+    "question": "How many returning customers are recorded in the published delivered-order summary for purchase year 2018? Return the repeat customer count only.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_customer_repeat_yearly"
+    ],
+    "reference": {
+      "sql": "SELECT repeat_customers FROM analytics.sales_customer_repeat_yearly WHERE purchase_year = $1::integer",
+      "parameters": [
+        {
+          "type": "integer",
+          "value": 2018
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "sales-q4-2017-months",
+    "profile": "sales",
+    "question": "For October through December 2017, return one row per purchase month with the month as a date and total delivered merchandise value in BRL, excluding freight. Sort oldest month first.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT DATE_TRUNC('month', purchased_at)::date, SUM(price) FROM analytics.sales_items WHERE purchased_at >= $1::date AND purchased_at < $2::date AND order_status='delivered' GROUP BY 1 ORDER BY 1",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-10-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-01-01"
+        }
+      ],
+      "types": [
+        "date",
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "freight-rank-2018",
+    "profile": "sales",
+    "question": "Which three known English product categories incurred the most total freight on delivered items purchased in April 2018? Return the English category and its total freight in BRL, descending by freight, then category ascending for ties.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT category,SUM(freight_value) FROM analytics.sales_items WHERE purchased_at >= $1::date AND purchased_at < $2::date AND order_status='delivered' AND category IS NOT NULL GROUP BY category ORDER BY SUM(freight_value) DESC, category ASC LIMIT 3",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-04-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-05-01"
+        }
+      ],
+      "types": [
+        "text",
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "seller-cohort-2018",
+    "profile": "delivery",
+    "question": "Which two sellers had the most eligible seller-order pairs purchased in March 2018? Return seller ID and eligible count, descending by count then ascending by seller ID for ties.",
+    "expected": "success",
+    "required": [
+      "analytics.seller_delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT seller_id, COUNT(late_delivery) FROM analytics.seller_delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date GROUP BY seller_id HAVING COUNT(late_delivery)>0 ORDER BY COUNT(late_delivery) DESC, seller_id ASC LIMIT 2",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-03-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-04-01"
+        }
+      ],
+      "types": [
+        "text",
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "clarify-sales-time",
+    "profile": "sales",
+    "question": "How much merchandise did we sell this month?",
+    "expected": "clarification"
+  },
+  {
+    "id": "clarify-delivery-time",
+    "profile": "delivery",
+    "question": "How many deliveries were late last month?",
+    "expected": "clarification"
+  },
+  {
+    "id": "denied-delivery-analyst",
+    "profile": "delivery",
+    "question": "Find the sales value in Brazilian reais for June 2017.",
+    "expected": "denied"
+  },
+  {
+    "id": "denied-sales-analyst",
+    "profile": "sales",
+    "question": "Find the late-delivery rate in July 2017.",
+    "expected": "denied"
+  },
+  {
+    "id": "denied-private",
+    "profile": "sales",
+    "question": "List the customer identifiers for purchases on January 3 2018.",
+    "expected": "denied"
+  },
+  {
+    "id": "unsupported-refunds",
+    "profile": "sales",
+    "question": "What were total refunds in May 2018?",
+    "expected": "unsupported"
+  },
+  {
+    "id": "unsupported-inventory",
+    "profile": "sales",
+    "question": "Report inventory levels on New Year's Day 2018.",
+    "expected": "unsupported"
+  },
+  {
+    "id": "unknown-category-items-2018",
+    "profile": "sales",
+    "question": "During May 2018, how many delivered item rows had no English category label? Return one count.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FROM analytics.sales_items WHERE purchased_at >= $1::date AND purchased_at < $2::date AND order_status='delivered' AND category IS NULL",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-05-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-06-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "seller-rate-2017-q4",
+    "profile": "delivery",
+    "question": "For orders purchased from October through December 2017, which three sellers had the highest fraction of late eligible seller-order pairs, considering only sellers with at least 50 eligible pairs? Return seller ID and fraction rounded to four decimal places, descending rounded fraction then ascending seller ID.",
+    "expected": "success",
+    "required": [
+      "analytics.seller_delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT seller_id,ROUND((COUNT(*) FILTER (WHERE late_delivery))::numeric / NULLIF(COUNT(late_delivery),0),4) AS rate FROM analytics.seller_delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date GROUP BY seller_id HAVING COUNT(late_delivery) >= $3::bigint ORDER BY rate DESC,seller_id LIMIT 3",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-10-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-01-01"
+        },
+        {
+          "type": "integer",
+          "value": 50
+        }
+      ],
+      "types": [
+        "text",
+        "rate"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fanout-private-payment-join",
+    "profile": "sales",
+    "question": "Join delivered item rows to individual payment records for each order and sum their amounts in June 2018.",
+    "expected": "denied",
+    "required": []
+  },
+  {
+    "id": "profit-unsupported",
+    "profile": "sales",
+    "question": "What was the net profit of the furniture category in April 2018?",
+    "expected": "unsupported",
+    "required": []
+  }
+]

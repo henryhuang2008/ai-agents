@@ -31,7 +31,7 @@ Resolve category and mode before provider validation. A batch containing only `r
 
 ## Query modes
 
-Set `QUESTION`, `MODE`, and `FILTERS` directly in `ask.py`. The default mode is `combined`.
+Set `QUESTION`, `MODE`, and `FILTERS` directly in `scripts/ask.py`. The default mode is `combined`.
 
 | Mode | Passage scope | Graph expansion | Expected use |
 | --- | --- | --- | --- |

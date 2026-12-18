@@ -1,6 +1,6 @@
 # Stage 3 document preparation
 
-Open `prepare_documents.py` with the project's uv environment and run it as a Python file. It defaults to the six synthetic maintenance fixtures in `data/examples/maintenance/`. Set `USE_MAINTENANCE_EXAMPLE` to `False` to use `DOCUMENTS_DIR` and your own Python routing rules in `IngestionOptions`.
+Open `scripts/prepare_documents.py` with the project's uv environment and run it as a Python file. It defaults to the six synthetic maintenance fixtures in `data/examples/maintenance/`. Set `USE_MAINTENANCE_EXAMPLE` to `False` to use `DOCUMENTS_DIR` and your own Python routing rules in `IngestionOptions`.
 
 Install the document dependencies alongside the existing integrations with `uv sync --locked --all-extras`. The first PDF conversion may download Docling's public PDF layout and table models. The script defaults to `.cache/huggingface` if `HF_HOME` is unset. Set `PDF_MODEL_ARTIFACTS` to a compatible local artifact directory when supplying the models yourself. Conversion uses local model inference. The preparation script makes no requests to Bailian, DeepSeek, or Elasticsearch.
 

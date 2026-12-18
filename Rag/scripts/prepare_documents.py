@@ -1,4 +1,4 @@
-"""Run Stage 3 document preparation from the IDE using the settings below."""
+"""Run document preparation from the IDE using the settings below."""
 
 import os
 from pathlib import Path

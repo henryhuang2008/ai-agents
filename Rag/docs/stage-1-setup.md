@@ -95,7 +95,7 @@ settings = Settings(
 )
 ```
 
-This creates settings only. It does not ingest documents or make requests. The root `ingest.py` and `ask.py` scripts are deliberately deferred to their implementation stages.
+This creates settings only. It does not ingest documents or make requests. The `scripts/ingest.py` and `scripts/ask.py` entry points are deliberately deferred to their implementation stages.
 
 ## Verification
 

@@ -2,7 +2,7 @@
 
 Stages 1–10 are complete. The project supports standard RAG, Graph RAG, and combined query modes over shared Elasticsearch generations. The verified synthetic maintenance corpus contains six documents, 25 chunks, 11 entities, and 12 evidence-backed assertions.
 
-Run `ingest.py` to build the corpus, then edit the question and mode in `ask.py` and run it in the uv environment. Follow [the operations guide](docs/operations.md) for settings, source routing and recovery.
+Run `scripts/ingest.py` to build the corpus, then edit the question and mode in `scripts/ask.py` and run it in the uv environment. Follow [the operations guide](docs/operations.md) for settings, source routing and recovery.
 
 ## Agreed requirements
 
@@ -14,9 +14,9 @@ Run `ingest.py` to build the corpus, then edit the question and mode in `ask.py`
 - Select `rag_only` or `graph_rag` ingestion per source or configured business document category, independently of file format.
 - Support `rag`, `graph_rag`, and `combined` question modes using shared chunks, storage, and citations.
 - Run ingestion separately before question answering.
-- Provide ordinary Python scripts: `ingest.py` and `ask.py`. Set the question in Python; do not introduce a CLI or command-line arguments.
+- Provide ordinary Python scripts: `scripts/ingest.py` and `scripts/ask.py`. Set the question in Python; do not introduce a CLI or command-line arguments.
 - Use uv for Python dependencies and the virtual environment.
-- Evaluate the published synthetic corpus with `evaluate.py`.
+- Evaluate the published synthetic corpus with `scripts/evaluation.py`.
 
 ## Documentation
 

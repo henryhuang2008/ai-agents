@@ -33,4 +33,4 @@ The lifecycle test used a real disposable Elasticsearch namespace with synthetic
 
 A repeated mixed rebuild reused all 25 cached vectors and all 22 graph-enabled chunk results and made zero hosted requests. The local test suite passed 53 tests with the Elasticsearch lifecycle test enabled. Ruff and the locked uv environment checks passed.
 
-To reproduce, run [the workflow](operations.md), then open the plain Python `evaluate.py` script with the same index prefix. Detailed results from this run are in the ignored `evaluation/results/20261214142811-2c045eff59fb.json` file.
+To reproduce, run [the workflow](operations.md), then open the plain Python `scripts/evaluation.py` script with the same index prefix. Detailed results from this run are in the ignored `evaluation/results/20261214142811-2c045eff59fb.json` file.

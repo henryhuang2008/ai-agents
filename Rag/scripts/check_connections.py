@@ -1,8 +1,10 @@
-"""Tiny, explicit live checks using synthetic text and a disposable ES index."""
+"""Run synthetic provider and Elasticsearch connection checks."""
 
 import asyncio
+import json
 import math
 from dataclasses import asdict, dataclass, field
+from datetime import UTC, datetime
 from typing import Literal
 from uuid import uuid4
 
@@ -25,6 +27,12 @@ from graph_rag.storage.elasticsearch import (
     create_chunk_store,
     create_elasticsearch_client,
 )
+
+RUN_ELASTICSEARCH = True
+RUN_BAILIAN = True
+RUN_DEEPSEEK = True
+# Application workflows still require DEEPSEEK_MODEL to be configured separately.
+DEEPSEEK_PROBE_MODEL = "deepseek-flash"
 
 
 class ProbeReply(BaseModel):
@@ -220,3 +228,40 @@ def run_compatibility_checks(
             # Provider exception strings can contain request bodies; retain type only.
             results.append(CheckResult(name, "failed", {"error_type": type(exc).__name__}))
     return results
+
+
+def main() -> None:
+    settings = Settings()
+    probe_settings = settings.model_copy(
+        update={
+            "deepseek_model": settings.deepseek_model or DEEPSEEK_PROBE_MODEL,
+            "deepseek_timeout_seconds": 20,
+            "deepseek_max_retries": 0,
+            "deepseek_max_output_tokens": 64,
+            "embedding_timeout_seconds": 20,
+            "embedding_max_retries": 0,
+            "embedding_batch_size": 2,
+            "elasticsearch_timeout_seconds": 10,
+        }
+    )
+    results = run_compatibility_checks(
+        probe_settings,
+        elasticsearch=RUN_ELASTICSEARCH,
+        bailian=RUN_BAILIAN,
+        deepseek=RUN_DEEPSEEK,
+    )
+    report = {
+        "checked_at_utc": datetime.now(UTC).isoformat(),
+        "checks": [result.to_dict() for result in results],
+    }
+    output = settings.resolve_path(settings.state_dir) / "stage-2-compatibility.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    print(f"Local report: {output}")
+    if any(result.status == "failed" for result in results):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -47,7 +47,7 @@ Chunk storage remains LlamaIndex ElasticsearchStore. The server does not choose 
 
 The adapter supports timeouts, bounded transient retries, numeric Retry-After guidance, and a concurrency cap. Permanent configuration/authentication errors fail promptly. Messages do not echo provider response bodies or keys. HTTP contracts are tested with synthetic transports.
 
-The plain Python `check_connections.py` script performs tiny real checks when credentials are present. It reports missing keys as pending, validates both roles, and saves the result locally under `data/state/`. Re-running it uses the provider API; ordinary unit tests do not.
+The plain Python `scripts/check_connections.py` script performs tiny real checks when credentials are present. It reports missing keys as pending, validates both roles, and saves the result locally under `data/state/`. Re-running it uses the provider API; ordinary unit tests do not.
 
 Document ingestion remains a batch separate from retrieval. Both document embedding and question embedding require network access.
 

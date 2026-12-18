@@ -100,7 +100,7 @@ async def resolve_snapshot(
             resolved[alias] = concrete.removeprefix(alias + "_")
     if not resolved:
         if required:
-            raise CorpusError("No active corpus. Run ingest.py first.")
+            raise CorpusError("No active corpus. Run scripts/ingest.py first.")
         return None
     generations = set(resolved.values())
     if resolved.keys() != aliases.keys() or len(generations) != 1:
@@ -134,7 +134,7 @@ async def publish(client, snapshot: Snapshot, previous: Snapshot | None) -> None
 async def snapshot_control(client, snapshot: Snapshot, settings: Settings) -> dict:
     record = (await client.get(index=snapshot.index("documents"), id=CONTROL_ID))["_source"]
     if record["generation_id"] != snapshot.generation or record["schema_version"] != SCHEMA_VERSION:
-        raise CorpusError("Corpus schema is incompatible. Rebuild it with ingest.py.")
+        raise CorpusError("Corpus schema is incompatible. Rebuild it with scripts/ingest.py.")
     if record["embedding"] != embedding_identity(settings):
         raise CorpusError(
             "Bailian settings differ from the active corpus. Restore them or reingest."

@@ -129,6 +129,39 @@ def document_vectors(embedder, cache, identity, chunks, batch_size):
     return vectors
 
 
+def prepare_standard_rag(settings: Settings, chunks: list[dict], cache: ResultCache):
+    """Embed every chunk, including chunks that will also have graph evidence."""
+    identity = embedding_identity(settings)
+    with BailianEmbedding(settings) as embedder:
+        vectors = document_vectors(embedder, cache, identity, chunks, settings.embedding_batch_size)
+        usage = embedder.usage
+    return identity, vectors, usage
+
+
+def prepare_graph_rag(settings: Settings, chunks: list[dict], modes: list[str], cache: ResultCache):
+    """Extract graph evidence only for graph-enabled sources."""
+    contract = {
+        "endpoint": str(settings.deepseek_base_url).rstrip("/"),
+        "model": settings.deepseek_model,
+        "schema": GRAPH_VERSION,
+        "max_output_tokens": settings.deepseek_max_output_tokens,
+    }
+    if "graph_rag" not in modes:
+        return contract, {}, {}, {"requests": 0, "status": "not_requested"}
+
+    graph_chunks = [chunk for chunk in chunks if chunk["metadata"]["ingestion_mode"] == "graph_rag"]
+    with DeepSeekClient(settings) as deepseek:
+        entities, relations = extract_graph(
+            deepseek,
+            cache,
+            contract,
+            graph_chunks,
+            settings.ingestion.extraction_context_chunks,
+        )
+        usage = deepseek.usage
+    return contract, entities, relations, usage
+
+
 def associate_graph(chunks: list[dict], entities: dict, relations: dict) -> None:
     by_id = {chunk["chunk_key"]: chunk for chunk in chunks}
     related = defaultdict(set)
@@ -187,9 +220,72 @@ async def index_records(client, snapshot, family, records):
         )
 
 
+def build_document_records(
+    manifest, chunks, entities, relations, source_root, identity, graph_contract
+):
+    """Enrich evidence and build source records plus the snapshot control record."""
+    associate_graph(chunks, entities, relations)
+    add_source_metadata(chunks, manifest["documents"])
+    documents_by_id = {record["document_id"]: record for record in manifest["documents"]}
+    for relation in relations.values():
+        relation["equipment_ids"] = documents_by_id[relation["document_id"]]["equipment_ids"]
+    relation_counts = Counter(edge["document_id"] for edge in relations.values())
+    documents = {}
+    now = datetime.now(UTC).isoformat()
+    for record in manifest["documents"]:
+        doc_id = record["document_id"]
+        uses_graph = record["ingestion_mode"] == "graph_rag"
+        graph_status = "not_requested"
+        if uses_graph:
+            graph_status = "completed" if relation_counts[doc_id] else "completed_empty"
+        documents[doc_id] = {
+            **record,
+            "kind": "source",
+            "title": Path(record["relative_path"]).stem,
+            "file_size": (source_root / record["relative_path"]).stat().st_size,
+            "prepared_status": "prepared",
+            "published_at": now,
+            "embedding": identity,
+            "chunking": manifest["chunking"],
+            "routing": fingerprint([record["document_type"], record["ingestion_mode"]]),
+            "graph_status": graph_status,
+            "graph_extraction": graph_contract if uses_graph else None,
+        }
+    counts = {
+        "documents": len(documents) + 1,
+        "chunks": len(chunks),
+        "entities": len(entities),
+        "relations": len(relations),
+    }
+    documents[CONTROL_ID] = {
+        "kind": "snapshot",
+        "schema_version": SCHEMA_VERSION,
+        "embedding": identity,
+        "counts": counts,
+        "namespace": manifest["namespace"],
+        "published_at": now,
+    }
+    return documents, counts
+
+
+async def index_chunks(client, snapshot, chunks, vectors):
+    """Index prepared chunks with their vectors and verify their IDs."""
+    nodes = []
+    for chunk in chunks:
+        chunk["metadata"]["generation_id"] = snapshot.generation
+        node = to_node(chunk)
+        node.embedding = vectors[chunk["chunk_key"]]
+        nodes.append(node)
+    store = create_chunk_store(snapshot.index("chunks"), client)
+    ids = await store.async_add(nodes, create_index_if_not_exists=False)
+    if set(ids) != set(vectors) or len(ids) != len(vectors):
+        raise CorpusError("ElasticsearchStore did not preserve the prepared chunk IDs")
+
+
 async def ingest_prepared(
     settings: Settings, manifest_path: Path, source_root: Path, *, prefix: str = "rag"
 ) -> dict:
+    """Validate, build and publish a new generation, recording the outcome."""
     started = perf_counter()
     run_path = settings.resolve_path(settings.state_dir) / f"ingest-{uuid4().hex}.json"
     cache_root = settings.resolve_path(settings.state_dir) / "cache"
@@ -208,73 +304,15 @@ async def ingest_prepared(
         report.update(
             generation=snapshot.generation, previous=previous.generation if previous else None
         )
-        identity = embedding_identity(settings)
-        with BailianEmbedding(settings) as embedder:
-            vectors = document_vectors(
-                embedder, vectors_cache, identity, chunks, settings.embedding_batch_size
-            )
-            report["bailian"] = embedder.usage
-        entities, relations = {}, {}
-        graph_contract = {
-            "endpoint": str(settings.deepseek_base_url).rstrip("/"),
-            "model": settings.deepseek_model,
-            "schema": GRAPH_VERSION,
-            "max_output_tokens": settings.deepseek_max_output_tokens,
-        }
-        if "graph_rag" in modes:
-            with DeepSeekClient(settings) as deepseek:
-                entities, relations = extract_graph(
-                    deepseek,
-                    graph_cache,
-                    graph_contract,
-                    chunks,
-                    settings.ingestion.extraction_context_chunks,
-                )
-                report["deepseek"] = deepseek.usage
-        else:
-            report["deepseek"] = {"requests": 0, "status": "not_requested"}
-        associate_graph(chunks, entities, relations)
-        add_source_metadata(chunks, manifest["documents"])
-        documents_by_id = {record["document_id"]: record for record in manifest["documents"]}
-        for relation in relations.values():
-            relation["equipment_ids"] = documents_by_id[relation["document_id"]]["equipment_ids"]
-        supported = Counter(edge["document_id"] for edge in relations.values())
-        documents = {}
-        now = datetime.now(UTC).isoformat()
-        for record in manifest["documents"]:
-            doc_id = record["document_id"]
-            uses_graph = record["ingestion_mode"] == "graph_rag"
-            documents[doc_id] = {
-                **record,
-                "kind": "source",
-                "title": Path(record["relative_path"]).stem,
-                "file_size": (source_root / record["relative_path"]).stat().st_size,
-                "prepared_status": "prepared",
-                "published_at": now,
-                "embedding": identity,
-                "chunking": manifest["chunking"],
-                "routing": fingerprint([record["document_type"], record["ingestion_mode"]]),
-                "graph_status": (
-                    ("completed" if supported[doc_id] else "completed_empty")
-                    if uses_graph
-                    else "not_requested"
-                ),
-                "graph_extraction": graph_contract if uses_graph else None,
-            }
-        counts = {
-            "documents": len(documents) + 1,
-            "chunks": len(chunks),
-            "entities": len(entities),
-            "relations": len(relations),
-        }
-        documents[CONTROL_ID] = {
-            "kind": "snapshot",
-            "schema_version": SCHEMA_VERSION,
-            "embedding": identity,
-            "counts": counts,
-            "namespace": manifest["namespace"],
-            "published_at": now,
-        }
+
+        identity, vectors, report["bailian"] = prepare_standard_rag(settings, chunks, vectors_cache)
+        graph_contract, entities, relations, report["deepseek"] = prepare_graph_rag(
+            settings, chunks, modes, graph_cache
+        )
+
+        documents, counts = build_document_records(
+            manifest, chunks, entities, relations, source_root, identity, graph_contract
+        )
         await create_staging(client, snapshot, settings.embedding_dimensions)
         for family, records in (
             ("documents", documents),
@@ -282,18 +320,10 @@ async def ingest_prepared(
             ("relations", relations),
         ):
             await index_records(client, snapshot, family, records)
-        nodes = []
-        for chunk in chunks:
-            chunk["metadata"]["generation_id"] = snapshot.generation
-            node = to_node(chunk)
-            node.embedding = vectors[chunk["chunk_key"]]
-            nodes.append(node)
-        store = create_chunk_store(snapshot.index("chunks"), client)
-        ids = await store.async_add(nodes, create_index_if_not_exists=False)
-        if set(ids) != set(vectors) or len(ids) != len(vectors):
-            raise CorpusError("ElasticsearchStore did not preserve the prepared chunk IDs")
+        await index_chunks(client, snapshot, chunks, vectors)
         await validate_staging(client, snapshot, counts, settings.embedding_dimensions)
         verify_source_inventory(settings, source_root, manifest)
+
         try:
             await publish(client, snapshot, previous)
         except Exception:

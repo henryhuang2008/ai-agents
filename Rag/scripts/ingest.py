@@ -7,11 +7,11 @@ from pathlib import Path
 
 from elasticsearch import ApiError, TransportError
 from elasticsearch.helpers import BulkIndexError
+from prepare_documents import MAINTENANCE_OPTIONS
 
 from graph_rag.config import ConfigurationError, Settings
 from graph_rag.llm.transport import ProviderError
 from graph_rag.storage.generations import CorpusError
-from prepare_documents import MAINTENANCE_OPTIONS
 
 USE_MAINTENANCE_EXAMPLE = True
 # Optional explicit manifest to reuse. Source files and routing must still match.

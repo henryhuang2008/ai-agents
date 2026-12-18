@@ -17,7 +17,11 @@ The initial design uses a custom graph expansion layer alongside LlamaIndex retr
 
 The shared pipeline supports `rag_only` and `graph_rag` sources. Resolve business document type and processing mode before checking provider requirements. See [RAG and Graph RAG modes](retrieval-modes.md) for routing precedence, query scopes, and mixed-corpus behavior.
 
-1. `ingest.py` loads typed application settings and ingestion options from Python configuration and environment variables.
+In `ingest_prepared`, `prepare_standard_rag` embeds every chunk. `prepare_graph_rag`
+then extracts graph evidence only from graph-enabled chunks; standard-only batches do
+not open a DeepSeek client. Both paths contribute to the same validated generation.
+
+1. `scripts/ingest.py` loads typed application settings and ingestion options from Python configuration and environment variables.
 2. Resolve each source's business document type and ingestion mode, then validate the source directory, Elasticsearch connection, Bailian credentials/region/model/dimensions, and schema compatibility. Validate DeepSeek only when graph extraction is needed. Keep each provider's client configuration separate.
 3. Allocate a generation ID and record the run manifest. Snapshot source identities and content hashes so the run has a stable inventory.
 4. Convert PDF and DOCX files with Docling. Preserve headings, tables, page provenance when provided, and conversion warnings. Recheck source hashes before publication to detect files edited during ingestion.
@@ -34,7 +38,7 @@ A graph-enabled document with no supported relationship is valid. A standard-onl
 
 ## Question flow
 
-1. `ask.py` contains a clearly visible editable question, `retrieval_mode` (`rag`, `graph_rag`, or `combined`), and optional category/format/source filters. Running the file invokes the workflow directly. `rag` skips graph steps; `graph_rag` restricts all evidence to graph-enabled sources; `combined` searches both ingestion modes and adds eligible graph evidence.
+1. `scripts/ask.py` contains a clearly visible editable question, `retrieval_mode` (`rag`, `graph_rag`, or `combined`), and optional category/format/source filters. Running the file invokes the workflow directly. `rag` skips graph steps; `graph_rag` restricts all evidence to graph-enabled sources; `combined` searches both ingestion modes and adds eligible graph evidence.
 2. Validate the question, then resolve read aliases once and pin their concrete index names for this request. Ensure all four indices belong to the same generation.
 3. Run keyword retrieval over searchable chunk text and dense retrieval using a Bailian question embedding. Validate the same provider, region, model, dimensions, normalization, and preprocessing contract recorded during ingestion, allowing documented query-versus-document role differences. Never use the DeepSeek endpoint or API key for Bailian requests.
 4. Fuse ranked results in Python using reciprocal rank fusion. Keep the retrieval scores and source ranks for diagnostics; scores from different methods are not directly comparable.

@@ -82,7 +82,7 @@ Standard-only ingestion still validates Bailian/Elasticsearch without requiring 
 
 ## Running the Python check
 
-Open `check_connections.py` and run it with the project's uv-managed interpreter. Edit its three `RUN_...` booleans to select checks. No command-line arguments are required.
+Open `scripts/check_connections.py` and run it with the project's uv-managed interpreter. Edit its three `RUN_...` booleans to select checks. No command-line arguments are required.
 
 The script makes small real provider requests when keys are present, uses a disposable index for Elasticsearch, saves a local report, and labels disabled or unconfigured checks pending rather than passed. It exits unsuccessfully when a check fails. Ordinary pytest runs use synthetic responses and do not call providers.
 

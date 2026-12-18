@@ -1,16 +1,16 @@
 # Project structure and script workflow
 
-Run the root Python files with the uv-managed interpreter. Configuration lives in the root scripts and in environment variables. The complete setup and recovery procedure is in [the operations guide](operations.md).
+Run the Python files in `scripts/` with the uv-managed interpreter from the project root. Script settings are configured near the top of each file and through environment variables. The complete setup and recovery procedure is in [the operations guide](operations.md).
 
 | Path | Responsibility |
 | --- | --- |
 | `pyproject.toml`, `uv.lock`, `.python-version` | Locked dependencies, package metadata, and Python version |
 | `.env.example`, `compose.yaml` | Safe settings template and localhost Elasticsearch service |
-| `check_connections.py` | Small synthetic checks for Elasticsearch, Bailian, and DeepSeek |
-| `prepare_documents.py` | Local PDF/DOCX preparation and inspection |
-| `ingest.py` | Prepare the full source inventory, build and validate indices, switch read aliases |
-| `ask.py` | Editable question, retrieval mode, and filters, with cited output |
-| `evaluate.py` | Opt-in benchmark against the synthetic maintenance corpus |
+| `scripts/check_connections.py` | Standalone synthetic checks for Elasticsearch, Bailian, and DeepSeek |
+| `scripts/prepare_documents.py` | Local PDF/DOCX preparation and inspection |
+| `scripts/ingest.py` | Prepare the full source inventory, build and validate indices, switch read aliases |
+| `scripts/ask.py` | Editable question, retrieval mode, and filters, with cited output |
+| `scripts/evaluation.py` | Opt-in benchmark against the synthetic maintenance corpus |
 | `src/graph_rag/config.py`, `models.py` | Typed settings, routing, filters, and mode definitions |
 | `src/graph_rag/ingestion/documents.py`, `chunking.py` | Docling source discovery, conversion, chunks, and citation metadata |
 | `src/graph_rag/ingestion/preparation.py`, `pipeline.py` | Local preparation artifacts, vector reuse, generation validation and publishing |
