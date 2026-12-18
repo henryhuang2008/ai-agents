@@ -151,10 +151,9 @@ Use Pydantic to enforce the proposal contract.
 | `status` | Proposal, clarification required, or unsupported outcome |
 | `sql` | One PostgreSQL read query for a proposal |
 | `parameters` | Values and types to bind separately from SQL text |
-| `selected_objects` | Qualified catalog identifiers referenced by the proposed query |
+| `referenced_objects` | Qualified catalog identifiers referenced by the proposed query |
 | `assumptions` | Applicable business assumptions and date interpretation |
-| `clarification_question` | A focused question when user input is required |
-| `reason` | Concise unsupported or clarification rationale where applicable |
+| `message` | A focused clarification question or a concise unsupported rationale for non-proposal outcomes |
 
 The prompt defines the metric semantics, approved identifiers and joins, expected SQL dialect, and binding convention. Use a single, verified placeholder convention across the generator, SQLGlot validation, and PostgreSQL driver. Require fully qualified source relations and explicit permitted columns. Decode and validate the structured response before returning a proposal to the workflow. Treat model output as untrusted input.
 
@@ -262,7 +261,7 @@ Count provider errors, unexpected abstentions, missing context, and invalid resu
 
 Record the dataset checksum, PostgreSQL and Python versions, active catalog/index version, provider model settings, case results, cost estimates, latency, and remaining limitations. Diagnose retrieval, generation, validation, execution, and explanation problems by phase.
 
-**Output**. A reproducible evaluation report and local readiness assessment.
+**Output**. A reproducible evaluation report and local readiness assessment. See the [Stage 9 evaluation guide](stage-9-evaluation.md) for the final independent holdout results and remaining deployment decisions.
 
 **Acceptance**. Mandatory authorization and operation controls pass, live retrieval and correctness are measured against agreed targets, and outstanding enterprise deployment decisions are recorded.
 

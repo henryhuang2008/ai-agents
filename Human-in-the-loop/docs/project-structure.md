@@ -14,24 +14,25 @@ human-in-the-loop-langchain-langgraph/
 |   `-- project-structure.md
 |-- src/
 |   `-- hitl/
-|       |-- app/
-|       |   `-- api/
-|       |-- features/
-|       |   |-- approvals/
-|       |   |-- support/
-|       |   |   |-- langchain/
-|       |   |   |-- langgraph/
-|       |   |   |-- tools/
-|       |   |   `-- adapters/
-|       |   `-- scripts/
-|       |       |-- launch/
-|       |       `-- checkpoints/
-|       |-- shared/
-|       |   |-- deepseek/
-|       |   `-- persistence/
-|       `-- web/
-|           |-- templates/
-|           `-- static/
+|       |-- main.py
+|       |-- config.py
+|       |-- approvals/
+|       |   `-- service.py
+|       |-- support/
+|       |   |-- agent.py
+|       |   |-- orders.py
+|       |   `-- workflow.py
+|       |-- scripts/
+|       |   |-- launch.py
+|       |   `-- checkpoints.py
+|       |-- infrastructure/
+|       |   |-- database.py
+|       |   |-- deepseek.py
+|       |   `-- recovery.py
+|       `-- service/
+|           |-- common.py
+|           |-- support.py
+|           `-- approvals.py
 |-- examples/
 |   |-- script_launch/
 |   `-- script_checkpoints/
@@ -50,20 +51,13 @@ human-in-the-loop-langchain-langgraph/
 
 | Directory | Planned responsibility | First used |
 | --- | --- | --- |
-| `src/hitl/app/` | Backend composition, configuration, startup, and eventual application entry point. | Stage 1. |
-| `src/hitl/app/api/` | Workflow submission, status, approval inspection, and decision endpoints. | Stage 2. |
-| `src/hitl/features/approvals/` | Shared approval records, lifecycle rules, proposal versions, and decision validation. | Stage 2. |
-| `src/hitl/features/support/langchain/` | DeepSeek-backed agent that proposes order lookups and drafts customer replies. | Stage 3. |
-| `src/hitl/features/support/langgraph/` | Support workflow state, approval interruptions, resume routing, and simulated delivery. | Stage 3. |
-| `src/hitl/features/support/tools/` | Mock order lookup and simulated delivery, separate from agent wiring. | Stages 1 and 3. |
-| `src/hitl/features/support/adapters/` | Map framework interruptions to shared approvals and decisions to the appropriate resume inputs. | Stage 3. |
-| `src/hitl/features/scripts/` | Framework-independent runner coordination and persisted script progress. | Stage 4. |
-| `src/hitl/features/scripts/launch/` | Script registration, approved invocation matching, and process launch. | Stage 4. |
-| `src/hitl/features/scripts/checkpoints/` | Explicit script checkpoints and continuation from saved steps. | Stage 4. |
-| `src/hitl/shared/deepseek/` | Provider settings and model client construction; instantiated only by LLM-dependent paths. | Stage 1. |
-| `src/hitl/shared/persistence/` | Application record storage, transaction boundaries, execution claims, and framework checkpoint configuration. | Stage 2. |
-| `src/hitl/web/templates/` | Backend-served review list, approval detail, and workflow status pages. | Stage 2. |
-| `src/hitl/web/static/` | Review interface styling and browser assets. | Stage 2. |
+| `src/hitl/main.py` | Terminal application entry point and workflow orchestration. | Stage 2. |
+| `src/hitl/config.py` | Environment and runtime settings. | Stage 1. |
+| `src/hitl/service/` | Command handlers and application service orchestration. | Stage 2. |
+| `src/hitl/approvals/` | Shared approval records, lifecycle rules, proposal versions, and decision validation. | Stage 2. |
+| `src/hitl/support/` | Support agent, workflow, and mock orders. | Stages 1 and 3. |
+| `src/hitl/scripts/` | Script launch and checkpoint runners. | Stage 4. |
+| `src/hitl/infrastructure/` | SQLite persistence, recovery, and DeepSeek provider integration. | Stages 1 and 2. |
 
 `hitl` is the planned Python package name. Package metadata, initialization modules, and the application entry point will be added during implementation rather than as empty executable stubs. Feature folders contain short README guides; the tree omits these and directory placeholders for readability.
 
@@ -83,11 +77,11 @@ human-in-the-loop-langchain-langgraph/
 
 ## Dependency boundaries
 
-- Keep `features/approvals/` independent of LangChain and LangGraph. Framework-specific interruption and resume formats belong in `features/support/adapters/`.
-- Keep `features/scripts/` independent of `features/support/`, LangChain, LangGraph, and DeepSeek. Its demonstration must work without an LLM API key.
+- Keep `approvals.py` independent of LangChain and LangGraph.
+- Keep script modules independent of support, LangChain, LangGraph, and DeepSeek. Their demonstrations must work without an LLM API key.
 - Both support and scripts use the shared approval contract and storage interfaces. Neither should depend on the other's execution logic.
 - Keep shared infrastructure independent of feature implementations. Load framework-specific checkpoint dependencies only when starting framework workflows, so script-only execution does not require them.
-- Let the backend coordinate decisions and continuations. The browser displays proposals and submits decisions; it does not call DeepSeek or execute protected actions.
+- Let the terminal entry point coordinate decisions and continuations. The terminal displays proposals and submits decisions; it does not execute protected actions without approval.
 - Keep DeepSeek credentials in backend configuration. Add a placeholder environment configuration example during Stage 1; do not commit actual credentials.
 - Separate persistent application records from framework-managed checkpoint tables, even when both use SQLite.
 - Keep mock data separate from runtime data. A fresh demonstration should not depend on a previously created local database.

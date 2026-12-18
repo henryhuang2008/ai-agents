@@ -18,7 +18,8 @@ class RecoveryLimits:
     def __post_init__(self):
         if type(self.repairs) is not int or not 0 <= self.repairs <= 2:
             raise ValueError("Configure between zero and two repairs.")
-        if not 1 <= self.provider_requests <= 7 or not 1 <= self.seconds <= 30:
+        if (type(self.provider_requests) is not int or type(self.seconds) is not int
+                or not 1 <= self.provider_requests <= 7 or not 1 <= self.seconds <= 30):
             raise ValueError("Keep provider attempts and time within pilot limits.")
 
 

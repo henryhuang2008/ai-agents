@@ -18,7 +18,7 @@ from grounding.artifacts import CatalogArtifactError, fingerprint, read_publishe
 from grounding.live_access import AccessCheckError, authorize_profile
 from grounding.retrieval import ground_question
 from settings import OnlineSettings
-from validation.policy import QueryDenied
+from validation.policy import MetricScopeError, QueryDenied
 from .audit import append_audit
 from .budget import BudgetExceeded, RecoveryLimits, RequestBudget
 
@@ -26,6 +26,8 @@ from .budget import BudgetExceeded, RecoveryLimits, RequestBudget
 CORRECTIONS = {
     "invalid_proposal": "Return a complete structured proposal with valid PostgreSQL syntax and correctly bound parameters. Preserve the metric and filters.",
     "reference_error": "A referenced column or relation was unavailable. Use the supplied authorized identifiers and preserve the original question.",
+    "insufficient_context": "Review the expanded authorized context for the original metric and grain. Select the appropriate reporting object. Do not invent a join or change the question.",
+    "metric_scope": "Use WHERE order_status = 'delivered' before GROUP BY, and SUM(price) as the item-sales measure. A filtered sum over all statuses creates empty groups and does not match the requested delivered-only cohort.",
 }
 
 
@@ -60,7 +62,8 @@ def _generation_context(grounded, initial, current, *, expand=False):
     if not set(requested) <= permitted.keys() or any(permitted[name] != obj for name, obj in requested.items()):
         raise ExecutionError("denied", "The grounded reporting objects changed or lost access.")
     objects = permitted if expand else requested
-    relationships = [edge for edge in current["relationships"] if edge in initial["relationships"]
+    allowed_relationships = initial["relationships"] if expand else grounded["relationships"]
+    relationships = [edge for edge in current["relationships"] if edge in allowed_relationships
                      and edge["from_object"] in objects and edge["to_object"] in objects]
     selected = {**grounded, "objects": objects, "relationships": relationships,
                 "guidance": current["guidance"] if not current["withheld_count"] else []}
@@ -134,6 +137,10 @@ def run_query(question: str, settings: OnlineSettings, catalog_dir: Path, *,
                 if failure in CORRECTIONS:
                     continue
                 return finish({"status": failure, "message": proposal_response["message"]})
+            if status == "unsupported" and attempt < limits.repairs and set(context["objects"]) < set(initial["objects"]):
+                failure = "insufficient_context"
+                trace["phases"].append(failure)
+                continue
             if status != "proposal":
                 return finish({"status": status, "message": proposal_response["message"]})
 
@@ -147,8 +154,11 @@ def run_query(question: str, settings: OnlineSettings, catalog_dir: Path, *,
                 execution = execute_proposal(
                     proposal, settings, catalog_dir, context, cancel_event=expired,
                     limits=replace(query_limits, statement_ms=max(1, min(query_limits.statement_ms, int(remaining * 1000)))),
-                    max_age_seconds=max_age_seconds, connect_timeout=max(1, min(5, ceil(remaining))),
+                    max_age_seconds=max_age_seconds, connect_timeout=max(1, min(5, ceil(remaining))), question=question,
                 )
+            except MetricScopeError:
+                failure = "metric_scope"
+                trace["phases"].append("validation:metric_scope")
             except QueryDenied:
                 trace["phases"].append("validation:denied")
                 return finish({"status": "denied", "message": "The proposal was denied by independent SQL validation."})

@@ -88,8 +88,8 @@ def classify(case, outcome, expected):
     return None if actual == expected_rows else "result_mismatch"
 
 
-def main() -> int:
-    cases = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))[:CASE_LIMIT]
+def main(questions_path=QUESTIONS_PATH, report_path=REPORT_PATH) -> int:
+    cases = json.loads(questions_path.read_text(encoding="utf-8"))[:CASE_LIMIT]
     published = read_published_catalog(CATALOG_DIR)
     settings_by_profile = {name: OnlineSettings.from_environment(name) for name in ("sales", "delivery")}
     config = DeepSeekConfig.from_settings(settings_by_profile["sales"])
@@ -156,6 +156,7 @@ def main() -> int:
               "average_provider_estimate_at_most_0_02_usd": reserved / max(len(records), 1) <= Decimal("0.02"),
               "budget_within_5_usd": reserved <= USD_LIMIT}
     summary = {"evaluated_at": datetime.now(timezone.utc).isoformat(), "python": platform.python_version(),
+               "question_set": questions_path.name,
                "catalog_version": published.version, "source_catalog_version": published.manifest["source_catalog_version"],
                "embedding": published.manifest["embedding"], "model": config.model,
                "dataset": {key: ingestion.get(key) for key in ("dataset", "dataset_version", "archive_sha256", "purchase_timestamp_range")},
@@ -167,8 +168,8 @@ def main() -> int:
                "planning_cny_per_usd": str(PLANNING_CNY_PER_USD),
                "chat_rates_usd_per_million": {key: str(value) for key, value in CHAT_RATES.items()},
                "checks": checks, "cases": records}
-    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_PATH.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: value for key, value in summary.items() if key != "cases"}, indent=2))
     return int(not all(checks.values()))
 

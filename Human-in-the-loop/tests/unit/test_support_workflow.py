@@ -1,6 +1,6 @@
-from hitl.features.approvals.service import ApprovalService
-from hitl.features.support.langgraph.workflow import SimulatedDelivery, SupportWorkflow
-from hitl.shared.persistence.database import Database
+from hitl.approvals.service import ApprovalService
+from hitl.support.workflow import SimulatedDelivery, SupportWorkflow
+from hitl.infrastructure.database import Database
 
 
 class FakeAgent:

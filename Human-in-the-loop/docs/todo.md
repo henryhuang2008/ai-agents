@@ -66,7 +66,7 @@ Build one support workflow using DeepSeek, with one LangChain tool approval and 
 - [x] Route rejected decisions to workflow termination without executing the rejected action.
 - [x] Define the adapter boundary for resuming a framework interruption or scheduling a script step.
 
-### 2.3 Backend and review interface
+### 2.3 Terminal entry point and review interface
 
 - [x] Provide backend operations to start a workflow, view its status, list approvals, inspect an approval, and submit a decision.
 - [x] Build a pending list showing workflow ID, checkpoint, action summary, and creation time.

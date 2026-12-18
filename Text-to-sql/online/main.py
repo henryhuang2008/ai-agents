@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import sys
 
 from execution.runner import QueryLimits
 from settings import OnlineSettings
@@ -25,6 +26,8 @@ INTERACTIVE_CLARIFICATION = True
 
 def main() -> int:
     """Run the complete online question-to-SQL workflow with editable defaults."""
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     try:
         settings = OnlineSettings.from_environment(ACCESS_PROFILE)
         options = {"limits": RecoveryLimits(MAX_REPAIRS, MAX_PROVIDER_REQUESTS, REQUEST_DEADLINE_SECONDS),
@@ -59,10 +62,10 @@ def main() -> int:
             print(f"SQL: {result['sql']}")
         print(result["explanation"])
         if result["assumptions"]:
-            print("Assumptions: " + "; ".join(result["assumptions"]))
+            print("Assumptions: " + " | ".join(result["assumptions"]))
         print(json.dumps({"columns": result["columns"], "rows": result["rows"],
                           "truncated": result["truncated"]}, ensure_ascii=True, indent=2))
-    print(f"Provider attempts: {trace['provider_requests']}; repairs: {trace['repairs']}; elapsed: {trace['elapsed_ms']} ms")
+    print(f"Provider attempts: {trace['provider_requests']}, repairs: {trace['repairs']}, elapsed: {trace['elapsed_ms']} ms")
     if result.get("audit_warning"):
         print(result["audit_warning"])
     return int(result["status"] not in ("success", "clarification", "unsupported", "denied"))

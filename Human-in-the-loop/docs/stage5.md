@@ -11,7 +11,7 @@ Approved actions still require the exact saved proposal version and payload.
 
 Simulated delivery is stored with a unique action ID, so a restart or replay
 returns the original result instead of creating another delivery. Framework and
-script progress are persisted separately from browser or process memory.
+script progress are persisted separately from terminal or process memory.
 
 ## Failure and restart handling
 
@@ -28,7 +28,7 @@ manual reconciliation rather than retried automatically.
 ## Local operations
 
 ```text
-uvicorn hitl.app.api.main:app --reload
+python -m hitl.main support "Check the status of order ORDER-123"
 python -m pytest -q
 ```
 

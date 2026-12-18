@@ -12,7 +12,7 @@ from execution.runner import ExecutionError, QueryLimits, acquire_slot, connect_
 from generation.contract import SQLProposal, ProposalError, ProposalPolicyError, parse_response
 from grounding.artifacts import read_published_catalog
 from settings import OnlineSettings
-from validation.policy import QueryDenied, compile_query
+from validation.policy import MetricScopeError, QueryDenied, compile_query
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,6 +88,16 @@ class ProposalAndPolicyTests(unittest.TestCase):
             compile_query(proposal("SELECT a.id FROM analytics.a a JOIN analytics.b b ON a.other = b.other", a, b), context)
         with self.assertRaises(QueryDenied):
             compile_query(allowed, {**context, "relationships": []})
+
+    def test_item_sales_group_requires_eligible_cohort(self):
+        self.context["objects"][SALES]["business"] = {"metrics": {"item_sales": {}}}
+        wrong = proposal("SELECT date_trunc('month', purchased_at), SUM(price) FILTER (WHERE order_status='delivered') "
+                         "FROM analytics.sales_items GROUP BY 1")
+        with self.assertRaises(MetricScopeError):
+            compile_query(wrong, self.context, question="What were monthly item sales in 2018?")
+        correct = proposal("SELECT date_trunc('month', purchased_at), SUM(price) FROM analytics.sales_items "
+                           "WHERE order_status='delivered' GROUP BY 1")
+        self.assertIn("WHERE", compile_query(correct, self.context, question="What were monthly item sales in 2018?"))
 
 
 @unittest.skipUnless(os.getenv("OLIST_EXECUTION_INTEGRATION") == "1", "Requires local Olist PostgreSQL")

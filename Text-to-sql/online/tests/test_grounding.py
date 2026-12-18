@@ -9,7 +9,7 @@ from llama_index.core.schema import NodeWithScore, TextNode
 from grounding.artifacts import PublishedCatalog, fingerprint
 from grounding.bailian import BailianConfig, BailianQueryEmbedding, ProviderError
 from grounding.live_access import filter_current_objects
-from grounding.retrieval import expand_join_paths, ground_question
+from grounding.retrieval import expand_join_paths, ground_question, rank_hits
 from settings import OnlineSettings
 
 
@@ -48,6 +48,15 @@ class JoinPathTests(unittest.TestCase):
                  edge("ac", "a", "c"), edge("cd", "c", "d")]
         _, _, _, ambiguous = expand_join_paths(objects, links, ["a", "d"])
         self.assertTrue(ambiguous)
+
+    def test_explicit_grain_exclusion_preserves_order_grain(self):
+        objects = {"orders": {"id": "orders", "columns": [], "business": {"grain": "One order"}},
+                   "seller_orders": {"id": "seller_orders", "columns": [], "business": {"grain": "One seller and order"}}}
+        hits = [NodeWithScore(node=TextNode(id_=name, text=name, metadata={"object_id": name}), score=score)
+                for name, score in (("orders", 0.51), ("seller_orders", 0.65))]
+        ranked = rank_hits("Count orders. Use order grain, not seller grain.", hits,
+                           {name: name for name in objects}, objects=objects)
+        self.assertEqual(["orders"], [row["object"] for row in ranked])
 
     def test_competing_paths_between_secondary_candidates(self):
         objects = dict.fromkeys(("a", "b", "c", "d"), {})

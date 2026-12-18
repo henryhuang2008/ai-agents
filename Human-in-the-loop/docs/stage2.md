@@ -7,10 +7,10 @@ formats.
 
 ## Local startup
 
-Copy `.env.example` to `.env`, then initialize and start the review server:
+Copy `.env.example` to `.env`, then start the terminal workflow:
 
 ```text
-uvicorn hitl.app.api.main:app --reload
+python -m hitl.main support "Check the status of order ORDER-123 and draft a reply."
 ```
 
 The server creates the SQLite schema on startup. Set `DATABASE_URL` to a
@@ -19,15 +19,12 @@ The default review identity is `local-reviewer`; this is suitable only for the
 private local MVP. Authentication and authorization are required before shared
 deployment.
 
-## API contract
+## Terminal operations
 
-- `POST /workflows` starts a workflow record.
-- `GET /workflows/{workflow_id}` returns status, phase, request, and outcome.
-- `GET /workflows/{workflow_id}/audit` returns decision and execution history.
-- `POST /approvals` saves a pending proposal.
-- `GET /approvals?status=pending` lists review items.
-- `GET /approvals/{approval_id}` inspects the exact action payload.
-- `POST /approvals/{approval_id}/decision` accepts JSON or the browser form.
+- `python -m hitl.main list` lists pending approvals.
+- `python -m hitl.main review <approval-id>` approves or rejects a proposal.
+- `python -m hitl.main status <workflow-id>` prints workflow status.
+- `python -m hitl.main recovery` prints recovery state.
 
 Approval decisions are limited to `approved` and `rejected`; stored approval
 statuses are `pending`, `approved`, and `rejected`. Workflow status is tracked
@@ -35,16 +32,12 @@ separately. An approved decision creates exactly one durable continuation.
 Continuation claiming validates the proposal version and canonical payload
 hash before execution.
 
-## Using the local page
+## Using the terminal
 
-Open `/` and enter an order-support request:
+Include an order ID such as `ORDER-123`. The script pauses for approval before
+lookup and again before simulated delivery. Approving or rejecting each
+checkpoint advances the workflow and prints the final result.
 
-Click **Start order support** to start the LangChain/LangGraph workflow. Include
-an order ID such as `ORDER-123`. The page pauses for approval before lookup and
-again before simulated delivery. Approving or rejecting each checkpoint
-advances the workflow and opens the next review or result page.
-
-The workflow requires `DEEPSEEK_API_KEY`. The browser review screen lists
-pending requests and links to their detail pages. Payloads and proposed replies
-are rendered as escaped text. No real order system or messaging service is
+The workflow requires `DEEPSEEK_API_KEY`. The terminal review prompt displays
+the exact payload and proposed reply. No real order system or messaging service is
 connected.

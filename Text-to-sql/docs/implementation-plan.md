@@ -1,7 +1,7 @@
 # Implementation plan
 
 Date: 2026-12-10  
-Current direction: two separate Python projects, `offline/` for preparing the catalog and retrieval indexes, and `online/` for answering questions using the published artifacts. Each project has its own `main.py`. The revised project has verified local ingestion, schema catalog preparation, live Bailian index construction, and online grounding. SQL generation, validation, execution, and held-out evaluation remain to be implemented. The delivery phases below describe the revised implementation.
+Current direction: two separate Python projects, `offline/` for preparing the catalog and retrieval indexes, and `online/` for answering questions using the published artifacts. Each project has its own `main.py`. The local pilot has verified ingestion, catalog preparation, live Bailian indexing and grounding, DeepSeek SQL generation, restricted execution, bounded repair, schema evolution, and independent held-out evaluation. Enterprise deployment decisions remain separate. The delivery phases below describe the implemented architecture and acceptance criteria.
 
 Follow the [implementation TODO](todo.md) for stage dependencies and progress, the [detailed stage guide](stages.md) for technical tasks, outputs, and acceptance criteria, and the [Stage 0 decisions](stage-0-decisions.md) for setup instructions and the proposed local pilot baseline.
 
@@ -98,6 +98,11 @@ Text-to-sql/
     ├── stage-2-catalog.md
     ├── stage-3-indexing.md
     ├── stage-4-grounding.md
+    ├── stage-5-generation.md
+    ├── stage-6-execution.md
+    ├── stage-7-workflow.md
+    ├── stage-8-evolution.md
+    ├── stage-9-evaluation.md
     ├── todo.md
     └── stages.md
 ```

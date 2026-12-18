@@ -1,11 +1,11 @@
 import pytest
 
-from hitl.features.approvals.service import (
+from hitl.approvals.service import (
     ApprovalAlreadyDecided,
     ApprovalService,
     ProposalMismatch,
 )
-from hitl.shared.persistence.database import Database
+from hitl.infrastructure.database import Database
 
 
 @pytest.fixture

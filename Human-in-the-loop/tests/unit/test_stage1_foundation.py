@@ -1,13 +1,13 @@
 import pytest
 from pydantic import ValidationError
 
-from hitl.app.config import Settings
-from hitl.features.support.tools.orders import (
+from hitl.config import Settings
+from hitl.support.orders import (
     OrderLookupFailure,
     load_orders,
     lookup_order,
 )
-from hitl.shared.deepseek.client import DeepSeekConfigurationError, DeepSeekRequestBudget, DeepSeekClient
+from hitl.infrastructure.deepseek import DeepSeekConfigurationError, DeepSeekRequestBudget, DeepSeekClient
 
 
 def test_settings_have_safe_defaults_and_budget_limits(monkeypatch: pytest.MonkeyPatch) -> None:

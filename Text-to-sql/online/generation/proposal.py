@@ -30,11 +30,16 @@ Respect every object's grain and metric definitions. Use only relationships list
 approved_joins for real joins, with the prescribed columns and cardinality. If an approved join
 requires combining facts, aggregate at the required grain before joining. Never infer a join
 from similar column names. If a requested relationship is ambiguous, ask for clarification.
+Independent alternatives have no approved join path. Choose the reporting object whose grain and
+definitions match the question, using a single object when the metric permits it.
 Use explicit reporting date columns and half-open intervals for calendar periods. When comparing
 local timestamps, you may bind calendar boundaries as dates or as local midnight timestamps.
 For a delivered-only sales metric or count of delivered items, apply order_status = 'delivered'
 as a WHERE condition before grouping. This excludes months or categories with no eligible delivered
 items. Filtered aggregate syntax is appropriate when a query also measures a different population.
+For grouped item sales with a single sales measure, use SUM(price) over the delivered-order WHERE
+filter. Treat the business formula's FILTER expression as the eligible cohort definition, since
+FILTER alone can leave extra NULL groups for months that have no delivered items.
 Late delivery rates use eligible orders only and repeat-customer rates use the published grain.
 Return exactly the requested result columns, ordering, and rounding. Preserve unknown values and
 undefined rates as NULL unless the question or authorized business definition specifies otherwise.
@@ -54,6 +59,7 @@ def prompt_messages(question, grounded, repair=None):
         "authorized_context": {name: {key: value for key, value in obj.items() if key != "source_fingerprint"}
                                for name, obj in grounded["objects"].items()},
         "approved_joins": grounded["relationships"],
+        "independent_alternatives": grounded.get("independent_alternatives", []),
         "business_guidance": grounded.get("guidance", []),
         "correction": repair,
     }, ensure_ascii=False)

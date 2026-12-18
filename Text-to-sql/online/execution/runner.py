@@ -185,7 +185,7 @@ def fetch_bounded(db, query, params, limits, cancel_event):
 
 
 def execute_proposal(proposal, settings: OnlineSettings, catalog_dir, grounded, *,
-                     limits=QueryLimits(), cancel_event=None, max_age_seconds=86400, connect_timeout=5):
+                     limits=QueryLimits(), cancel_event=None, max_age_seconds=86400, connect_timeout=5, question=None):
     """Validate against current authorization and execute under the trusted analyst profile."""
     check_cancelled(cancel_event)
     profile = settings.profile
@@ -217,7 +217,7 @@ def execute_proposal(proposal, settings: OnlineSettings, catalog_dir, grounded, 
                 context = filter_current_objects({**approved, "objects": initial,
                                                   "relationships": grounded.get("relationships", [])}, observed, readable)
                 check_cancelled(cancel_event)
-                query = compile_query(proposal, context)
+                query = compile_query(proposal, context, question=question)
                 params = tuple(bind_value(parameter) for parameter in proposal.parameters)
                 result = fetch_bounded(db, query, params, limits, cancel_event)
         return {"status": "success", "profile": profile, "catalog_version": published.version, **result}

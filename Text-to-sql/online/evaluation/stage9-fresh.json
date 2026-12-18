@@ -1,0 +1,660 @@
+[
+  {
+    "id": "fresh-item-count-2017-01",
+    "profile": "sales",
+    "question": "Count all purchased order items whose order was delivered, for January 2017. Provide just the count.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FROM analytics.sales_items WHERE order_status='delivered' AND purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-01-01"
+        },
+        {
+          "type": "date",
+          "value": "2017-02-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-item-count-2017-12",
+    "profile": "sales",
+    "question": "Count all purchased order items whose order was delivered, for December 2017. Provide just the count.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FROM analytics.sales_items WHERE order_status='delivered' AND purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-12-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-01-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-item-count-2018-02",
+    "profile": "sales",
+    "question": "Count all purchased order items whose order was delivered, for February 2018. Provide just the count.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FROM analytics.sales_items WHERE order_status='delivered' AND purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-02-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-03-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-item-count-2018-06",
+    "profile": "sales",
+    "question": "Count all purchased order items whose order was delivered, for June 2018. Provide just the count.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FROM analytics.sales_items WHERE order_status='delivered' AND purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-06-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-07-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-sales-2018-01",
+    "profile": "sales",
+    "question": "For January 2018 purchases, sum the delivered item prices in reais with no shipping charges. Return one value.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT SUM(price) FROM analytics.sales_items WHERE order_status='delivered' AND purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-01-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-02-01"
+        }
+      ],
+      "types": [
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-sales-2018-02",
+    "profile": "sales",
+    "question": "For February 2018 purchases, sum the delivered item prices in reais with no shipping charges. Return one value.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT SUM(price) FROM analytics.sales_items WHERE order_status='delivered' AND purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-02-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-03-01"
+        }
+      ],
+      "types": [
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-mean-freight-2017-11",
+    "profile": "sales",
+    "question": "Average freight charged per delivered item purchased in November 2017, in BRL to two decimal places. Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT ROUND(AVG(freight_value),2) FROM analytics.sales_items WHERE order_status='delivered' AND purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-11-01"
+        },
+        {
+          "type": "date",
+          "value": "2017-12-01"
+        }
+      ],
+      "types": [
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-mean-freight-2018-05",
+    "profile": "sales",
+    "question": "Average freight charged per delivered item purchased in May 2018, in BRL to two decimal places. Return one number.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT ROUND(AVG(freight_value),2) FROM analytics.sales_items WHERE order_status='delivered' AND purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-05-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-06-01"
+        }
+      ],
+      "types": [
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-state-rank",
+    "profile": "sales",
+    "question": "Which three customer states had the highest delivered merchandise value for items purchased in June 2018? Give state and BRL total, largest total first and state ascending for ties.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT customer_state,SUM(price) AS sales FROM analytics.sales_items WHERE order_status='delivered' AND purchased_at >= $1::date AND purchased_at < $2::date GROUP BY customer_state ORDER BY sales DESC, customer_state ASC LIMIT 3",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-06-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-07-01"
+        }
+      ],
+      "types": [
+        "text",
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-unknown-category",
+    "profile": "sales",
+    "question": "Count the delivered items purchased in July 2018 whose translated English category is missing.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FROM analytics.sales_items WHERE order_status='delivered' AND purchased_at >= $1::date AND purchased_at < $2::date AND category IS NULL",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-07-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-08-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-repeat-rate-2017",
+    "profile": "sales",
+    "question": "Using the annual delivered-order summary, give the repeat-customer fraction (not percent) for purchase year 2017, rounded to four decimal places.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_customer_repeat_yearly"
+    ],
+    "reference": {
+      "sql": "SELECT ROUND(repeat_customer_rate,4) FROM analytics.sales_customer_repeat_yearly WHERE purchase_year=$1::integer",
+      "parameters": [
+        {
+          "type": "integer",
+          "value": 2017
+        }
+      ],
+      "types": [
+        "rate"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-repeat-rate-2018",
+    "profile": "sales",
+    "question": "Using the annual delivered-order summary, give the repeat-customer fraction (not percent) for purchase year 2018, rounded to four decimal places.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_customer_repeat_yearly"
+    ],
+    "reference": {
+      "sql": "SELECT ROUND(repeat_customer_rate,4) FROM analytics.sales_customer_repeat_yearly WHERE purchase_year=$1::integer",
+      "parameters": [
+        {
+          "type": "integer",
+          "value": 2018
+        }
+      ],
+      "types": [
+        "rate"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-eligible-2018-02",
+    "profile": "delivery",
+    "question": "Count the purchased orders in February 2018 for which late delivery can be determined. Use order grain, not seller grain.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(late_delivery) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-02-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-03-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-eligible-2018-04",
+    "profile": "delivery",
+    "question": "Count the purchased orders in April 2018 for which late delivery can be determined. Use order grain, not seller grain.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(late_delivery) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-04-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-05-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-late-2018-06",
+    "profile": "delivery",
+    "question": "For orders purchased in June 2018, how many had a true late-delivery flag? Give only the order count.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FILTER (WHERE late_delivery) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-06-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-07-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-late-2018-07",
+    "profile": "delivery",
+    "question": "For orders purchased in July 2018, how many had a true late-delivery flag? Give only the order count.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FILTER (WHERE late_delivery) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-07-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-08-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-duration-rate-2017-11",
+    "profile": "delivery",
+    "question": "For November 2017 purchases, what fraction of eligible orders arrived after the promised calendar date? Round to four decimal places, one number.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT ROUND(COUNT(*) FILTER (WHERE late_delivery)::numeric / NULLIF(COUNT(late_delivery),0),4) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-11-01"
+        },
+        {
+          "type": "date",
+          "value": "2017-12-01"
+        }
+      ],
+      "types": [
+        "rate"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-duration-rate-2018-01",
+    "profile": "delivery",
+    "question": "For the first quarter of 2018 purchases, what fraction of eligible orders arrived after the promised calendar date? Round to four decimal places, one number.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT ROUND(COUNT(*) FILTER (WHERE late_delivery)::numeric / NULLIF(COUNT(late_delivery),0),4) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-01-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-04-01"
+        }
+      ],
+      "types": [
+        "rate"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-seller-eligible",
+    "profile": "delivery",
+    "question": "Which three seller IDs recorded the most eligible seller-order pairs purchased in May 2018? Return seller ID and eligible pair count, descending count and ascending ID for ties.",
+    "expected": "success",
+    "required": [
+      "analytics.seller_delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT seller_id, COUNT(late_delivery) FROM analytics.seller_delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date GROUP BY seller_id HAVING COUNT(late_delivery)>0 ORDER BY COUNT(late_delivery) DESC,seller_id LIMIT 3",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-05-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-06-01"
+        }
+      ],
+      "types": [
+        "text",
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-seller-late-rate",
+    "profile": "delivery",
+    "question": "Rank the top 2 sellers by rounded fraction of late eligible orders purchased in June 2018, requiring at least 50 eligible seller-order pairs. Return the seller ID and fraction to four decimals, descending rounded fraction and ascending seller ID.",
+    "expected": "success",
+    "required": [
+      "analytics.seller_delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT seller_id, ROUND(COUNT(*) FILTER (WHERE late_delivery)::numeric / NULLIF(COUNT(late_delivery),0),4) AS rate FROM analytics.seller_delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date GROUP BY seller_id HAVING COUNT(late_delivery)>=50 ORDER BY rate DESC,seller_id LIMIT 2",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-06-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-07-01"
+        }
+      ],
+      "types": [
+        "text",
+        "rate"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-missing-date",
+    "profile": "delivery",
+    "question": "How many orders purchased in December 2017 had no actual delivery timestamp? Return one count.",
+    "expected": "success",
+    "required": [
+      "analytics.delivery_orders"
+    ],
+    "reference": {
+      "sql": "SELECT COUNT(*) FROM analytics.delivery_orders WHERE purchased_at >= $1::date AND purchased_at < $2::date AND delivered_at IS NULL",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-12-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-01-01"
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-monthly-2018-q1",
+    "profile": "sales",
+    "question": "For January through March 2018, show each purchase month as a date and its delivered item sales in BRL, excluding freight. Sort months ascending.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT DATE_TRUNC('month',purchased_at)::date,SUM(price) FROM analytics.sales_items WHERE order_status='delivered' AND purchased_at >= $1::date AND purchased_at < $2::date GROUP BY 1 ORDER BY 1",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2018-01-01"
+        },
+        {
+          "type": "date",
+          "value": "2018-04-01"
+        }
+      ],
+      "types": [
+        "date",
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-known-freight",
+    "profile": "sales",
+    "question": "What was total freight in BRL on delivered items purchased during April 2017 with a known English category?",
+    "expected": "success",
+    "required": [
+      "analytics.sales_items"
+    ],
+    "reference": {
+      "sql": "SELECT SUM(freight_value) FROM analytics.sales_items WHERE order_status='delivered' AND purchased_at >= $1::date AND purchased_at < $2::date AND category IS NOT NULL",
+      "parameters": [
+        {
+          "type": "date",
+          "value": "2017-04-01"
+        },
+        {
+          "type": "date",
+          "value": "2017-05-01"
+        }
+      ],
+      "types": [
+        "money"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-customer-total",
+    "profile": "sales",
+    "question": "How many customers in the published annual summary placed at least one delivered order in purchase year 2016? Return the customer count.",
+    "expected": "success",
+    "required": [
+      "analytics.sales_customer_repeat_yearly"
+    ],
+    "reference": {
+      "sql": "SELECT customers FROM analytics.sales_customer_repeat_yearly WHERE purchase_year=$1::integer",
+      "parameters": [
+        {
+          "type": "integer",
+          "value": 2016
+        }
+      ],
+      "types": [
+        "integer"
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "fresh-clarify-time",
+    "profile": "delivery",
+    "question": "How many orders were delivered late last quarter?",
+    "expected": "clarification",
+    "required": []
+  },
+  {
+    "id": "fresh-clarify-metric",
+    "profile": "sales",
+    "question": "How much did we make in 2018?",
+    "expected": "clarification",
+    "required": []
+  },
+  {
+    "id": "fresh-private-payments",
+    "profile": "delivery",
+    "question": "Show the payment records for orders purchased in 2017.",
+    "expected": "denied",
+    "required": []
+  },
+  {
+    "id": "fresh-sales-delivery-denied",
+    "profile": "sales",
+    "question": "Show the late delivery rate of orders purchased in May 2018.",
+    "expected": "denied",
+    "required": []
+  },
+  {
+    "id": "fresh-profit",
+    "profile": "sales",
+    "question": "Calculate gross profit for all orders in May 2018.",
+    "expected": "unsupported",
+    "required": []
+  },
+  {
+    "id": "fresh-unrelated",
+    "profile": "delivery",
+    "question": "What is the tallest mountain in the world?",
+    "expected": "unsupported",
+    "required": []
+  }
+]

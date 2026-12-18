@@ -10,9 +10,9 @@ import json
 from langchain_core.messages import HumanMessage
 from langchain_core.tools import StructuredTool
 
-from hitl.app.config import get_settings
-from hitl.features.support.tools.orders import OrderLookupInput, lookup_order
-from hitl.shared.deepseek.client import DeepSeekClient, append_tool_result
+from hitl.config import get_settings
+from hitl.support.orders import OrderLookupInput, lookup_order
+from hitl.infrastructure.deepseek import DeepSeekClient, append_tool_result
 
 
 def main() -> None:

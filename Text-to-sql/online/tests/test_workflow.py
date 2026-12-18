@@ -5,10 +5,13 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
+from openai import OpenAIError
+
 from execution.runner import ExecutionError
 from settings import OnlineSettings
 from workflow.budget import RecoveryLimits
 from workflow.query import run_query
+from validation.policy import MetricScopeError
 
 
 SALES = "analytics.sales_items"
@@ -77,6 +80,17 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(2, execute.call_count)
         self.assertEqual(2, chat.call_count)
 
+    def test_insufficient_context_can_expand_to_another_authorized_object(self):
+        repeat = "analytics.sales_customer_repeat_yearly"
+        self.live = {**self.live, "objects": {**self.objects, repeat: {"id": repeat, "kind": "view", "columns": []}}}
+        unsupported = json.dumps({"status": "unsupported", "message": "Selected view lacks this metric."})
+        result, chat, execute = self.run_mocked([unsupported, proposal_sql(repeat)])
+        self.assertEqual("success", result["status"])
+        self.assertEqual(1, result["trace"]["repairs"])
+        self.assertIn(repeat, result["trace"]["generation_objects"])
+        self.assertEqual(2, chat.call_count)
+        self.assertEqual(1, execute.call_count)
+
     def test_shared_budget_stops_repair(self):
         result, chat, execute = self.run_mocked(["invalid JSON"], limits=RecoveryLimits(provider_requests=1))
         self.assertEqual("budget_exhausted", result["status"])
@@ -87,3 +101,22 @@ class WorkflowTests(unittest.TestCase):
         result, chat, execute = self.run_mocked([json.dumps({"status": "clarification", "message": "Which year?"})])
         self.assertEqual("clarification", result["status"])
         execute.assert_not_called()
+
+    def test_provider_failure_is_sanitized_and_terminal(self):
+        chat = Mock(side_effect=OpenAIError("private provider response"))
+        with patch("workflow.query.ground_question", return_value=self.grounding), \
+             patch("workflow.query._live_profile", return_value=self.live), \
+             patch("workflow.query.execute_proposal") as execute:
+            result = run_query("fixture question", self.settings, Path("fixture"), chat=chat)
+        self.assertEqual("provider_failure", result["status"])
+        self.assertNotIn("private provider response", result["message"])
+        self.assertEqual(1, chat.call_count)
+        execute.assert_not_called()
+
+    def test_metric_scope_error_can_repair(self):
+        result, chat, execute = self.run_mocked([proposal_sql(), proposal_sql()],
+                                               executions=[MetricScopeError("Wrong eligible cohort"), self.success])
+        self.assertEqual("success", result["status"])
+        self.assertEqual(1, result["trace"]["repairs"])
+        self.assertEqual(2, chat.call_count)
+        self.assertEqual(2, execute.call_count)

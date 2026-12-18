@@ -67,12 +67,12 @@ An arbitrary unmodified script cannot reliably pause and resume at any line. Pre
 | LangGraph workflow | Orchestrate the agent, final review, and simulated delivery. | Explicit nodes with durable checkpointing. |
 | Approval service | Store pending actions, validate decisions, and route approved work to the correct runner. | Shared application service. |
 | Script runner | Launch approved scripts or resume their next saved step. | One local runner with persisted step state. |
-| Review interface | List pending requests and show details with Approve and Reject buttons. | Simple browser interface served by the backend. |
+| Review interface | List pending requests and show details with terminal Approve and Reject choices. | Terminal interface in `hitl.main`. |
 | Persistence | Save approvals, workflow metadata, checkpoints, script progress, and audit events. | Local SQLite; PostgreSQL when deploying with multiple workers. |
 
 The approval service coordinates the shared review experience. LangGraph interrupts the support workflow at protected steps; its SQLite checkpointer preserves state while a reviewer decides. Framework-specific adapters translate decisions into resume inputs; the script adapter schedules the next permitted step.
 
-Source folders are grouped by function under `src/hitl/features/`: `approvals/`, `support/`, and `scripts/`. DeepSeek and storage infrastructure live under `src/hitl/shared/`. See [Project structure](project-structure.md) for the complete layout and ownership boundaries.
+Python modules are organized directly under `src/hitl/` by responsibility: approvals, support, scripts, provider, persistence, and terminal commands. See [Project structure](project-structure.md) for the complete layout and ownership boundaries.
 
 ## 4. DeepSeek configuration and validation
 
@@ -101,7 +101,7 @@ Each approval request should contain:
 | Reviewer and timestamps | Record who decided and when. |
 | Decision note | Optional explanation for approval or rejection. |
 
-The backend must validate the reviewer and current status before accepting a decision. Accept only one decision for a pending approval, including when two browser sessions act at the same time.
+The terminal entry point must validate the reviewer and current status before accepting a decision. Accept only one decision for a pending approval.
 
 Save the decision before scheduling continuation. Use a durable execution record so an approved action can be picked up after a restart. Do not hold a database transaction open while waiting for a human or an external service.
 
@@ -121,7 +121,7 @@ Persist these categories:
 
 Use one stable thread ID per LangGraph workflow. Verify that the nested LangChain agent inherits durable checkpointing and that each pending framework interruption maps to the correct approval record.
 
-A waiting workflow must not depend on a browser tab, open HTTP request, or process memory. After restart, the review screen should still show pending approvals, and the runner should recover approved work that has not completed.
+A waiting workflow must not depend on an open terminal or process memory. After restart, the terminal commands should still show pending approvals, and the runner should recover approved work that has not completed.
 
 Execution retries must not repeat completed side effects. Use action-specific idempotency keys where supported. If a real external service cannot confirm whether an action succeeded, surface the uncertainty for reconciliation before retrying.
 

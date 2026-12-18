@@ -3,6 +3,7 @@
 from collections import defaultdict, deque
 from dataclasses import replace
 from itertools import combinations
+import json
 import math
 from pathlib import Path
 import re
@@ -24,6 +25,11 @@ STOP_WORDS = set(
     "please show the to was were what when where which who with would were during more than one "
     "all each highest most top many five".split()
 )
+GRAIN_EXCLUSION = re.compile(
+    r"\b(?:not|rather than|instead of|without)\s+(?:the\s+)?([a-z][\w-]*(?:\s+[a-z][\w-]*){0,2})\s+(?:grain|grouping|aggregation)\b",
+    re.IGNORECASE,
+)
+GRAIN_REQUEST = re.compile(r"\b(?:use|at|on|per|with|in)\s+(?:the\s+)?([a-z][\w-]*(?:\s+[a-z][\w-]*)?)\s+grain\b", re.IGNORECASE)
 
 
 def words(value: str) -> set[str]:
@@ -39,8 +45,11 @@ def words(value: str) -> set[str]:
     return terms
 
 
-def rank_hits(question: str, hits, document_objects: dict, *, semantic_floor: float = 0.45) -> list[dict]:
-    question_terms = words(question)
+def rank_hits(question: str, hits, document_objects: dict, *, objects=None, semantic_floor: float = 0.45) -> list[dict]:
+    excluded_grain = set().union(*(words(match.group(1)) for match in GRAIN_EXCLUSION.finditer(question)))
+    ranking_question = GRAIN_EXCLUSION.sub(" ", question)
+    requested_grain = set().union(*(words(match.group(1)) for match in GRAIN_REQUEST.finditer(ranking_question)))
+    question_terms = words(ranking_question)
     similarities = {}
     lexical_terms = defaultdict(set)
     for hit in hits:
@@ -49,15 +58,34 @@ def rank_hits(question: str, hits, document_objects: dict, *, semantic_floor: fl
             raise CatalogArtifactError("Retrieved node does not belong to the authorized index selection")
         if hit.score is not None and math.isfinite(hit.score):
             similarities[object_id] = max(similarities.get(object_id, -1.0), hit.score)
-        lexical_terms[object_id].update(words(hit.node.get_content()))
+        if objects is None:
+            lexical_terms[object_id].update(words(hit.node.get_content()))
+        else:
+            # Per-profile guidance appears in every embedding document. Use object-specific
+            # business definitions and column names to distinguish reporting grains lexically.
+            obj = objects[object_id]
+            business = obj["business"]
+            text = json.dumps({"name": obj["id"], "columns": obj["columns"], "business": business}, ensure_ascii=False)
+            lexical_terms[object_id] = words(text)
 
     ranks = []
+    weights = {term: 2 if sum(term in terms for terms in lexical_terms.values()) == 1 else 1 for term in question_terms}
+    grains = {name: words(objects[name]["business"].get("grain") or "") for name in similarities} if objects else {}
+    grain_candidates = set(similarities)
+    if excluded_grain and grains:
+        preferred = {name for name, grain in grains.items() if not grain & excluded_grain and requested_grain <= grain}
+        grain_candidates = preferred or ({name for name, grain in grains.items() if requested_grain <= grain}
+                                          if requested_grain else set())
     for object_id, semantic in similarities.items():
-        shared = len(question_terms & lexical_terms[object_id])
-        lexical = shared / max(len(question_terms), 1)
-        if semantic >= semantic_floor or (question_terms and shared >= min(2, len(question_terms))):
-            ranks.append({"object": object_id, "score": 0.65 * semantic + 0.35 * lexical,
-                          "semantic": semantic, "lexical": lexical})
+        if object_id not in grain_candidates:
+            continue
+        shared = question_terms & lexical_terms[object_id]
+        lexical = sum(weights[term] for term in shared) / max(sum(weights.values()), 1)
+        grain = grains.get(object_id, set())
+        grain_match = len(question_terms & grain) / max(len(grain), 1)
+        if semantic >= semantic_floor or (question_terms and len(shared) >= min(2, len(question_terms))):
+            ranks.append({"object": object_id, "score": 0.55 * semantic + 0.35 * lexical + 0.10 * grain_match,
+                          "semantic": semantic, "lexical": lexical, "grain_match": grain_match})
     return sorted(ranks, key=lambda candidate: (-candidate["score"], candidate["object"]))
 
 
@@ -207,7 +235,7 @@ def ground_question(
                                          similarity_top_k=min(len(allowed_documents), max(12, top_k * 4)),
                                          node_ids=list(allowed_documents))
         hits = retriever.retrieve(QueryBundle(query_str=question, embedding=query_vector))
-        ranks = rank_hits(question, hits, allowed_documents)
+        ranks = rank_hits(question, hits, allowed_documents, objects=initial["objects"])
     except BudgetExceeded:
         raise
     except ProviderError as exc:
@@ -244,12 +272,20 @@ def ground_question(
     if any(_explicit_object_mention(question, objects[name]) for name in disconnected) and _explicit_object_mention(question, objects[seeds[0]]):
         return outcome("clarification", "unconnected_metrics", "The requested reporting subjects have no approved join path. Which metric should I answer first?")
 
+    # Retain close, independent alternatives when the question does not clearly identify
+    # one reporting object. The generator may select one; the SQL policy still prohibits
+    # joins without an approved relationship.
+    alternatives = [rank["object"] for rank in ranks if rank["object"] in disconnected
+                    and best - rank["score"] <= 0.05 and not _explicit_object_mention(question, objects[seeds[0]])]
+    selected.update(alternatives)
+
     selected_context = {
         "profile": settings.profile,
         "catalog_version": published.version,
         "source_catalog_version": published.manifest["source_catalog_version"],
         "objects": {name: objects[name] for name in sorted(selected)},
         "relationships": joins,
+        "independent_alternatives": alternatives,
         "guidance": current["guidance"] if not result["withheld_count"] else [],
     }
     result["context"] = {**selected_context, "context_fingerprint": fingerprint(selected_context)}

@@ -2,10 +2,10 @@ from pathlib import Path
 
 import pytest
 
-from hitl.features.approvals.service import ApprovalService, ProposalMismatch
-from hitl.features.scripts.checkpoints.runner import ScriptCheckpointRunner
-from hitl.features.scripts.launch.runner import ScriptInvocation, ScriptLaunchRunner
-from hitl.shared.persistence.database import Database
+from hitl.approvals.service import ApprovalService, ProposalMismatch
+from hitl.scripts.checkpoints import ScriptCheckpointRunner
+from hitl.scripts.launch import ScriptInvocation, ScriptLaunchRunner
+from hitl.infrastructure.database import Database
 
 
 def test_prelaunch_script_requires_matching_approval(tmp_path: Path) -> None:

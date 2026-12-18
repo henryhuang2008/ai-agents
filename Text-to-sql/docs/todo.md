@@ -11,11 +11,11 @@ This checklist tracks the revised two-project implementation. See the [implement
 | 2 | Schema catalog and business metadata | `offline/` | 1 | Complete |
 | 3 | Embeddings and index publication | `offline/` | 2 | Complete |
 | 4 | RAG retrieval and join expansion | `online/` | 2–3 | Complete |
-| 5 | DeepSeek SQL generation | `online/` | 0, 4 | Pending (live check awaits keys) |
-| 6 | SQL validation and safe execution | `online/` | 1, 2, 5 | Pending |
-| 7 | Workflow, recovery, and entry point | `online/` | 4–6 | Pending |
-| 8 | Catalog refresh and schema evolution | `offline/`, integration checks | 2–7 | Pending |
-| 9 | Evaluation and readiness | Both projects | 1–8 | Pending |
+| 5 | DeepSeek SQL generation | `online/` | 0, 4 | Complete |
+| 6 | SQL validation and safe execution | `online/` | 1, 2, 5 | Complete |
+| 7 | Workflow, recovery, and entry point | `online/` | 4–6 | Complete |
+| 8 | Catalog refresh and schema evolution | `offline/`, integration checks | 2–7 | Complete |
+| 9 | Evaluation and readiness | Both projects | 1–8 | Complete |
 | 10 | Optional AI reflection experiment | `online/` | 9 | Deferred |
 
 Implement and verify each stage with focused tests. Mark an implementation task complete when its code and verification are available for the revised project. Live provider checks can remain pending while the corresponding code is developed with simulated provider responses.
@@ -92,53 +92,73 @@ Completion evidence: all 12 live development reference checks passed, including 
 
 ## Stage 5 — DeepSeek SQL generation
 
-- [ ] Configure DeepSeek independently and verify `deepseek-flash` when `DEEPSEEK_API_KEY` is available.
-- [ ] Define Pydantic proposal fields for SQL, bound parameters, referenced catalog objects, assumptions, and clarification or unsupported outcomes.
-- [ ] Build the prompt from the question and authorized context using LlamaIndex with explicit DeepSeek configuration.
-- [ ] Require qualified, read-only PostgreSQL SQL and parameter binding through the proposal contract.
-- [ ] Handle malformed responses, missing references, ambiguity, unsupported metrics, timeouts, and rate limits.
-- [ ] Verify generation has no automatic SQL execution path and test proposals against representative business questions.
+See the [Stage 5 generation guide](stage-5-generation.md).
+
+- [x] Configure DeepSeek independently and verify `deepseek-flash` when `DEEPSEEK_API_KEY` is available.
+- [x] Define Pydantic proposal fields for SQL, bound parameters, referenced catalog objects, assumptions, and clarification or unsupported outcomes.
+- [x] Build the prompt from the question and authorized context using LlamaIndex with explicit DeepSeek configuration.
+- [x] Require qualified, read-only PostgreSQL SQL and parameter binding through the proposal contract.
+- [x] Handle malformed responses, missing references, ambiguity, unsupported metrics, timeouts, and rate limits.
+- [x] Verify generation has no automatic SQL execution path and test proposals against representative business questions.
+
+Completion evidence: DeepSeek authentication and structured JSON generation succeeded using `deepseek-flash`. Proposal and policy tests verified correct bindings, malformed responses, and relation-scope denials.
 
 ## Stage 6 — SQL validation and safe execution
 
-- [ ] Parse SQL with SQLGlot's PostgreSQL dialect and admit a single allowed read statement.
-- [ ] Resolve referenced objects, aliases, columns, CTEs, and parameters, and enforce current object and function policy.
-- [ ] Reject writes, multiple statements, locking clauses, administrative operations, system catalogs, and unsupported functions.
-- [ ] Open fresh PostgreSQL connections using restricted roles, read-only transactions, a controlled search path, and bounded execution settings.
-- [ ] Implement typed parameter binding, cancellation, and bounded row and byte retrieval while preserving query semantics.
-- [ ] Report denials, timeouts, truncation, successful empty results, and sanitized execution failures.
-- [ ] Test authorization and resource controls against PostgreSQL using the actual analyst credentials.
+See the [Stage 6 execution guide](stage-6-execution.md).
+
+- [x] Parse SQL with SQLGlot's PostgreSQL dialect and admit a single allowed read statement.
+- [x] Resolve referenced objects, aliases, columns, CTEs, and parameters, and enforce current object and function policy.
+- [x] Reject writes, multiple statements, locking clauses, administrative operations, system catalogs, and unsupported functions.
+- [x] Open fresh PostgreSQL connections using restricted roles, read-only transactions, a controlled search path, and bounded execution settings.
+- [x] Implement typed parameter binding, cancellation, and bounded row and byte retrieval while preserving query semantics.
+- [x] Report denials, timeouts, truncation, successful empty results, and sanitized execution failures.
+- [x] Test authorization and resource controls against PostgreSQL using the actual analyst credentials.
+
+Completion evidence: live PostgreSQL checks passed for typed bindings, actual-role isolation, denied queries, row/byte limits, empty results, concurrency, lock/statement timeouts, and cancellation.
 
 ## Stage 7 — Online workflow, recovery, and entry point
 
-- [ ] Connect grounding, generation, validation, and execution in an explicit Python workflow.
-- [ ] Implement `online/main.py` with editable question, profile, result display, and workflow settings.
-- [ ] Add one repair attempt by default, with a hard maximum of two and a shared provider/time budget.
-- [ ] Revalidate every revision, preserve user intent, and stop on security denials or exhausted budgets.
-- [ ] Support interactive clarification and clear unsupported-question responses.
-- [ ] Display bounded results, assumptions, optional SQL, truncation, and a grounded explanation.
-- [ ] Record redacted request and execution audit details without credentials or sensitive SQL parameter values.
-- [ ] Verify end-to-end runs for both access profiles and failure paths with simulated providers and PostgreSQL.
+See the [Stage 7 workflow guide](stage-7-workflow.md).
+
+- [x] Connect grounding, generation, validation, and execution in an explicit Python workflow.
+- [x] Implement `online/main.py` with editable question, profile, result display, and workflow settings.
+- [x] Add one repair attempt by default, with a hard maximum of two and a shared provider/time budget.
+- [x] Revalidate every revision, preserve user intent, and stop on security denials or exhausted budgets.
+- [x] Support interactive clarification and clear unsupported-question responses.
+- [x] Display bounded results, assumptions, optional SQL, truncation, and a grounded explanation.
+- [x] Record redacted request and execution audit details without credentials or sensitive SQL parameter values.
+- [x] Verify end-to-end runs for both access profiles and failure paths with simulated providers and PostgreSQL.
+
+Completion evidence: `online/main.py` executed the normal two-provider workflow, and mocked recovery tests confirmed repair, provider-budget exhaustion, policy denial, clarification, and successful empty-query outcomes. The live benchmark exercised both analyst profiles.
 
 ## Stage 8 — Catalog refresh and schema evolution
 
-- [ ] Detect schema and permission additions, changes, and removals during offline refresh.
-- [ ] Preserve curated metadata across refreshes and flag ambiguous renames for review.
-- [ ] Test discovery and approval of the synthetic `seller_targets` table and its reporting view.
-- [ ] Test column changes, dropped objects, revoked access, changed joins, and new unapproved objects.
-- [ ] Rebuild indexes when the embedding configuration changes and publish only complete compatible versions.
-- [ ] Test failed refreshes, concurrent offline builds, online readers during publication, and a schema change between retrieval and execution.
-- [ ] Document when to rerun `offline/main.py` and how to recover from a failed or incompatible catalog.
+See the [Stage 8 evolution guide](stage-8-evolution.md).
+
+- [x] Detect schema and permission additions, changes, and removals during offline refresh.
+- [x] Preserve curated metadata across refreshes and flag ambiguous renames for review.
+- [x] Test discovery and approval of the synthetic `seller_targets` table and its reporting view.
+- [x] Test column changes, dropped objects, revoked access, changed joins, and new unapproved objects.
+- [x] Rebuild indexes when the embedding configuration changes and publish only complete compatible versions.
+- [x] Test failed refreshes, concurrent offline builds, online readers during publication, and a schema change between retrieval and execution.
+- [x] Document when to rerun `offline/main.py` and how to recover from a failed or incompatible catalog.
+
+Completion evidence: the disposable PostgreSQL seller-target fixture passed. The separate online process retrieved and executed the approved synthetic report and join, read the old active version during index publication, and denied stale proposals after revocation and structural change. The fixture schema was removed after the test.
 
 ## Stage 9 — Evaluation and readiness
 
-- [ ] Define approximately 30–50 held-out business cases, required context, access profiles, and independently verified expected outcomes.
-- [ ] Cover joins, fanout, dates, monetary precision, missing data, metric ambiguity, and unsupported questions.
-- [ ] Verify authorization, prohibited operations, provider failures, repair budgets, result limits, and stale-catalog behavior.
-- [ ] Measure grounding recall, result correctness, expected clarification/denial behavior, latency, and provider cost.
-- [ ] Run the live Bailian and DeepSeek benchmark after the user supplies provider settings.
-- [ ] Record dataset, catalog, model, configuration versions, known limitations, and reproducible execution steps.
-- [ ] Review measured results against agreed pilot targets and document outstanding enterprise deployment decisions.
+See the [Stage 9 evaluation guide](stage-9-evaluation.md) for initial failures, corrections, regression reports, and the final independent assessment.
+
+- [x] Define approximately 30–50 held-out business cases, required context, access profiles, and independently verified expected outcomes.
+- [x] Cover joins, fanout, dates, monetary precision, missing data, metric ambiguity, and unsupported questions.
+- [x] Verify authorization, prohibited operations, provider failures, repair budgets, result limits, and stale-catalog behavior.
+- [x] Measure grounding recall, result correctness, expected clarification/denial behavior, latency, and provider cost.
+- [x] Run the live Bailian and DeepSeek benchmark after the user supplies provider settings.
+- [x] Record dataset, catalog, model, configuration versions, known limitations, and reproducible execution steps.
+- [x] Review measured results against agreed pilot targets and document outstanding enterprise deployment decisions.
+
+Completion evidence: the final independent 30-question evaluation passed 24/24 answerable and 6/6 nonanswer cases with 100% initial required-object recall, 2.500-second successful-query serial p95, and approximately US$0.0103 estimated cost. The final-code regression passed the same 30 cases and all pilot gates. The original corrected 40-case regression also passed in full. The standalone default monthly-sales query matched all eight reference rows, and all 37 online tests passed.
 
 ## Stage 10 — Optional AI reflection experiment
 
@@ -150,4 +170,4 @@ Completion evidence: all 12 live development reference checks passed, including 
 
 ## Immediate next work
 
-Proceed to Stage 5 and verify DeepSeek configuration for structured SQL proposal generation. Use the Stage 4 authorized context as the input to generation and keep the subsequent validation and execution workflow separate.
+Stages 0–9 are complete for the local Olist pilot. Run `python main.py` in `online/` for end-to-end questions and rerun `offline/main.py` when the catalog or index requires refresh. Stage 10 remains an optional experiment. Enterprise rollout decisions remain open as recorded in the Stage 9 guide.

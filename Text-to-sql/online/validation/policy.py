@@ -2,6 +2,7 @@
 
 from datetime import date, datetime
 from decimal import Decimal
+import re
 
 from sqlglot import exp
 from sqlglot.errors import ErrorLevel, SqlglotError
@@ -13,6 +14,10 @@ from generation.contract import ProposalError, check_sql_contract, relation_part
 
 class QueryDenied(ValueError):
     """A proposal failed the execution policy."""
+
+
+class MetricScopeError(ValueError):
+    """The proposal does not preserve a deterministically checkable business cohort."""
 
 
 # Explicit expression families for the pilot's reporting queries.
@@ -143,7 +148,50 @@ def validate_joins(tree, context):
             left_aliases.add(right)
 
 
-def compile_query(proposal, context):
+def _delivered_value(expression, parameters):
+    if isinstance(expression, exp.Literal):
+        return expression.is_string and expression.this == "delivered"
+    if isinstance(expression, exp.Cast) and isinstance(expression.this, exp.Parameter):
+        position = int(expression.this.name) - 1
+        return parameters[position].type == "text" and parameters[position].value == "delivered"
+    return False
+
+
+def _has_delivered_filter(predicate, parameters):
+    if isinstance(predicate, exp.Paren):
+        return _has_delivered_filter(predicate.this, parameters)
+    if isinstance(predicate, exp.And):
+        return _has_delivered_filter(predicate.this, parameters) or _has_delivered_filter(predicate.expression, parameters)
+    if isinstance(predicate, exp.EQ):
+        return any(isinstance(column, exp.Column) and column.name.lower() == "order_status"
+                   and _delivered_value(value, parameters)
+                   for column, value in ((predicate.this, predicate.expression), (predicate.expression, predicate.this)))
+    if isinstance(predicate, exp.In):
+        return (isinstance(predicate.this, exp.Column) and predicate.this.name.lower() == "order_status"
+                and len(predicate.expressions) == 1 and _delivered_value(predicate.expressions[0], parameters))
+    return False
+
+
+def validate_metric_scope(tree, proposal, context, question):
+    """Check the eligible group population for an explicitly requested item-sales measure."""
+    if not question or not re.search(r"\b(item sales|merchandise sales|delivered merchandise value)\b", question, re.I):
+        return
+    if not any("item_sales" in obj.get("business", {}).get("metrics", {}) for obj in context["objects"].values()):
+        return
+    if re.search(r"\b(compare|versus|by (?:order )?status|including undelivered)\b", question, re.I):
+        return
+    filtered = any(isinstance(where.parent, exp.Select) and _has_delivered_filter(where.this, proposal.parameters)
+                   for where in tree.find_all(exp.Where))
+    if filtered:
+        return
+    for query in tree.find_all(exp.Select):
+        aggregates = list(query.find_all(exp.AggFunc))
+        if (query.args.get("group") and len(aggregates) == 1 and isinstance(aggregates[0], exp.Sum)
+                and isinstance(aggregates[0].this, exp.Column) and aggregates[0].this.name.lower() == "price"):
+            raise MetricScopeError("Grouped delivered item sales require a delivered-order cohort filter before aggregation.")
+
+
+def compile_query(proposal, context, *, question=None):
     if any(context["objects"].get(name, {}).get("kind") not in ("view", "materialized_view")
            for name in proposal.referenced_objects):
         raise QueryDenied("Only current, approved reporting views can be queried.")
@@ -154,6 +202,7 @@ def compile_query(proposal, context):
         qualified = qualify(tree.copy(), dialect="postgres", schema=approved_schema(context),
                             expand_stars=False, infer_schema=False, quote_identifiers=False, identify=False)
         validate_joins(qualified, context)
+        validate_metric_scope(tree, proposal, context, question)
         return tree.sql(dialect="postgres", comments=False, unsupported_level=ErrorLevel.RAISE)
     except (ProposalError, SqlglotError, RecursionError):
         raise QueryDenied("SQL, bound parameters, or column references failed validation.") from None
