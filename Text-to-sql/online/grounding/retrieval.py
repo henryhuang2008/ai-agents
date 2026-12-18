@@ -1,6 +1,6 @@
 """Retrieve authorized schema context from the persisted profile index."""
 
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from dataclasses import replace
 from itertools import combinations
 import json
@@ -69,7 +69,12 @@ def rank_hits(question: str, hits, document_objects: dict, *, objects=None, sema
             lexical_terms[object_id] = words(text)
 
     ranks = []
-    weights = {term: 2 if sum(term in terms for terms in lexical_terms.values()) == 1 else 1 for term in question_terms}
+    term_frequency = Counter(
+        term
+        for terms in lexical_terms.values()
+        for term in terms
+    )
+    weights = {term: 2 if term_frequency[term] == 1 else 1 for term in question_terms}
     grains = {name: words(objects[name]["business"].get("grain") or "") for name in similarities} if objects else {}
     grain_candidates = set(similarities)
     if excluded_grain and grains:
@@ -152,16 +157,107 @@ def expand_join_paths(objects: dict, relationships: list, seeds: list[str]) -> t
 
 
 def _explicit_object_mention(question: str, obj: dict) -> bool:
+    normalized = re.sub(r"[_\W]+", " ", question.casefold()).strip()
+    return _normalized_object_mention(normalized, obj)
+
+
+def _normalized_object_mention(normalized: str, obj: dict) -> bool:
     def normalize(value):
         return re.sub(r"[_\W]+", " ", value.casefold()).strip()
 
-    normalized = normalize(question)
     business = obj["business"]
     phrases = [obj["id"].replace(".", " "), obj["name"], *business["synonyms"], *business["metrics"]]
     return any(
         re.search(rf"\b{re.escape(normalize(phrase))}\b", normalized)
         for phrase in phrases if phrase.strip()
     )
+
+
+def _explicit_object_mentions(question: str, objects: dict, names=None) -> set[str]:
+    normalized = re.sub(r"[_\W]+", " ", question.casefold()).strip()
+    candidate_names = names if names is not None else objects
+    return {name for name in candidate_names if _normalized_object_mention(normalized, objects[name])}
+
+
+def _retrieve_ranks(question, settings, published, initial, config, top_k, embedding, budget, result, outcome):
+    if budget:
+        config = replace(config, timeout=budget.reserve(config.timeout), retries=0)
+    owns_embedding = embedding is None
+    embedding = embedding if embedding is not None else BailianQueryEmbedding(config)
+    try:
+        profile_manifest = published.manifest["profiles"][settings.profile]
+        document_objects = profile_manifest["document_objects"]
+        allowed_documents = {node_id: name for node_id, name in document_objects.items() if name in initial["objects"]}
+        if not allowed_documents:
+            return None, outcome("index_unavailable", "no_eligible_documents", "The authorized objects have no compatible index documents. Run offline/main.py.")
+        storage = StorageContext.from_defaults(persist_dir=str(published.directory / profile_manifest["index_directory"]))
+        index = load_index_from_storage(storage, embed_model=embedding)
+        vectors = index.vector_store.data.embedding_dict
+        if set(vectors) != set(document_objects) or not all(valid_vector(vector, config.dimensions) for vector in vectors.values()):
+            raise CatalogArtifactError("Persisted index vectors are inconsistent with the manifest")
+
+        query_vector = embedding.get_query_embedding(question)
+        if not valid_vector(query_vector, config.dimensions):
+            raise ProviderError("The query embedding has invalid dimensions or values.")
+        retriever = VectorIndexRetriever(index=index, embed_model=embedding,
+                                         similarity_top_k=min(len(allowed_documents), max(12, top_k * 4)),
+                                         node_ids=list(allowed_documents))
+        hits = retriever.retrieve(QueryBundle(query_str=question, embedding=query_vector))
+        ranks = rank_hits(question, hits, allowed_documents, objects=initial["objects"])
+        return ranks, None
+    except BudgetExceeded:
+        raise
+    except ProviderError as exc:
+        return None, outcome("provider_failure", "embedding_failed", str(exc))
+    except (CatalogArtifactError, OSError, KeyError, ValueError, TypeError, RuntimeError) as exc:
+        return None, outcome("index_unavailable", "index_read_failed", f"Unable to use the published profile index. Run offline/main.py. ({type(exc).__name__})")
+    finally:
+        result["embedding_tokens"] = getattr(embedding, "token_usage", 0)
+        if budget:
+            budget.embedding_tokens += result["embedding_tokens"]
+            budget.embedding_usage_responses += int(result["embedding_tokens"] > 0)
+        if owns_embedding:
+            embedding.close()
+
+
+def _select_context(question, settings, published, context, initial, current, ranks, top_k, result, outcome):
+    objects = {name: obj for name, obj in current["objects"].items() if name in initial["objects"]}
+    result["withheld_count"] = len(context["objects"]) - len(objects)
+    relationships = [edge for edge in current["relationships"] if edge["from_object"] in objects and edge["to_object"] in objects]
+    ranks = [rank for rank in ranks if rank["object"] in objects][:top_k]
+    result["candidates"] = [{key: round(value, 4) if isinstance(value, float) else value for key, value in rank.items()} for rank in ranks]
+    if not ranks:
+        if result["withheld_count"]:
+            return outcome("denied", "context_withheld", "Relevant approved context may have changed or lost access. Refresh the offline catalog.")
+        return outcome("unsupported", "insufficient_context", "I could not match this question to the approved reporting context.")
+
+    best = ranks[0]["score"]
+    seeds = [rank["object"] for rank in ranks if best - rank["score"] <= 0.18]
+    selected, joins, disconnected, ambiguous = expand_join_paths(objects, relationships, seeds)
+    if ambiguous:
+        return outcome("clarification", "ambiguous_join", "Several approved join paths match. How should these records be related?")
+    explicit_mentions = _explicit_object_mentions(question, objects, [*disconnected, seeds[0]])
+    if any(name in explicit_mentions for name in disconnected) and seeds[0] in explicit_mentions:
+        return outcome("clarification", "unconnected_metrics", "The requested reporting subjects have no approved join path. Which metric should I answer first?")
+
+    # Retain close, independent alternatives when the question does not clearly identify
+    # one reporting object. The generator may select one; the SQL policy still prohibits
+    # joins without an approved relationship.
+    alternatives = [rank["object"] for rank in ranks if rank["object"] in disconnected
+                    and best - rank["score"] <= 0.05 and seeds[0] not in explicit_mentions]
+    selected.update(alternatives)
+
+    selected_context = {
+        "profile": settings.profile,
+        "catalog_version": published.version,
+        "source_catalog_version": published.manifest["source_catalog_version"],
+        "objects": {name: objects[name] for name in sorted(selected)},
+        "relationships": joins,
+        "independent_alternatives": alternatives,
+        "guidance": current["guidance"] if not result["withheld_count"] else [],
+    }
+    result["context"] = {**selected_context, "context_fingerprint": fingerprint(selected_context)}
+    return outcome("ready")
 
 
 def ground_question(
@@ -212,81 +308,12 @@ def ground_question(
     if early:
         return outcome(*early)
 
-    if budget:
-        config = replace(config, timeout=budget.reserve(config.timeout), retries=0)
-    owns_embedding = embedding is None
-    embedding = embedding if embedding is not None else BailianQueryEmbedding(config)
-    try:
-        profile_manifest = published.manifest["profiles"][settings.profile]
-        document_objects = profile_manifest["document_objects"]
-        allowed_documents = {node_id: name for node_id, name in document_objects.items() if name in initial["objects"]}
-        if not allowed_documents:
-            return outcome("index_unavailable", "no_eligible_documents", "The authorized objects have no compatible index documents. Run offline/main.py.")
-        storage = StorageContext.from_defaults(persist_dir=str(published.directory / profile_manifest["index_directory"]))
-        index = load_index_from_storage(storage, embed_model=embedding)
-        vectors = index.vector_store.data.embedding_dict
-        if set(vectors) != set(document_objects) or not all(valid_vector(vector, config.dimensions) for vector in vectors.values()):
-            raise CatalogArtifactError("Persisted index vectors are inconsistent with the manifest")
-
-        query_vector = embedding.get_query_embedding(question)
-        if not valid_vector(query_vector, config.dimensions):
-            raise ProviderError("The query embedding has invalid dimensions or values.")
-        retriever = VectorIndexRetriever(index=index, embed_model=embedding,
-                                         similarity_top_k=min(len(allowed_documents), max(12, top_k * 4)),
-                                         node_ids=list(allowed_documents))
-        hits = retriever.retrieve(QueryBundle(query_str=question, embedding=query_vector))
-        ranks = rank_hits(question, hits, allowed_documents, objects=initial["objects"])
-    except BudgetExceeded:
-        raise
-    except ProviderError as exc:
-        return outcome("provider_failure", "embedding_failed", str(exc))
-    except (CatalogArtifactError, OSError, KeyError, ValueError, TypeError, RuntimeError) as exc:
-        return outcome("index_unavailable", "index_read_failed", f"Unable to use the published profile index. Run offline/main.py. ({type(exc).__name__})")
-    finally:
-        result["embedding_tokens"] = getattr(embedding, "token_usage", 0)
-        if budget:
-            budget.embedding_tokens += result["embedding_tokens"]
-            budget.embedding_usage_responses += int(result["embedding_tokens"] > 0)
-        if owns_embedding:
-            embedding.close()
+    ranks, error = _retrieve_ranks(question, settings, published, initial, config, top_k, embedding, budget, result, outcome)
+    if error is not None:
+        return error
 
     try:
         current = authorize_profile(settings, published, context, timeout=budget.remaining() if budget else 10)
     except AccessCheckError as exc:
         return outcome("access_unavailable", "authorization_check_failed", str(exc))
-    objects = {name: obj for name, obj in current["objects"].items() if name in initial["objects"]}
-    result["withheld_count"] = len(context["objects"]) - len(objects)
-    relationships = [edge for edge in current["relationships"] if edge["from_object"] in objects and edge["to_object"] in objects]
-    ranks = [rank for rank in ranks if rank["object"] in objects][:top_k]
-    result["candidates"] = [{key: round(value, 4) if isinstance(value, float) else value for key, value in rank.items()} for rank in ranks]
-    if not ranks:
-        if result["withheld_count"]:
-            return outcome("denied", "context_withheld", "Relevant approved context may have changed or lost access. Refresh the offline catalog.")
-        return outcome("unsupported", "insufficient_context", "I could not match this question to the approved reporting context.")
-
-    best = ranks[0]["score"]
-    seeds = [rank["object"] for rank in ranks if best - rank["score"] <= 0.18]
-    selected, joins, disconnected, ambiguous = expand_join_paths(objects, relationships, seeds)
-    if ambiguous:
-        return outcome("clarification", "ambiguous_join", "Several approved join paths match. How should these records be related?")
-    if any(_explicit_object_mention(question, objects[name]) for name in disconnected) and _explicit_object_mention(question, objects[seeds[0]]):
-        return outcome("clarification", "unconnected_metrics", "The requested reporting subjects have no approved join path. Which metric should I answer first?")
-
-    # Retain close, independent alternatives when the question does not clearly identify
-    # one reporting object. The generator may select one; the SQL policy still prohibits
-    # joins without an approved relationship.
-    alternatives = [rank["object"] for rank in ranks if rank["object"] in disconnected
-                    and best - rank["score"] <= 0.05 and not _explicit_object_mention(question, objects[seeds[0]])]
-    selected.update(alternatives)
-
-    selected_context = {
-        "profile": settings.profile,
-        "catalog_version": published.version,
-        "source_catalog_version": published.manifest["source_catalog_version"],
-        "objects": {name: objects[name] for name in sorted(selected)},
-        "relationships": joins,
-        "independent_alternatives": alternatives,
-        "guidance": current["guidance"] if not result["withheld_count"] else [],
-    }
-    result["context"] = {**selected_context, "context_fingerprint": fingerprint(selected_context)}
-    return outcome("ready")
+    return _select_context(question, settings, published, context, initial, current, ranks, top_k, result, outcome)

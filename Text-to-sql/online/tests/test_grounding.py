@@ -154,6 +154,32 @@ class RetrievalScopeTests(unittest.TestCase):
         self.assertEqual("denied", result["status"])
         self.embedding.get_query_embedding.assert_not_called()
 
+    def test_provider_failure_closes_owned_embedding_and_records_budget(self):
+        self.embedding.get_query_embedding.side_effect = ProviderError("provider failed")
+        budget = SimpleNamespace(remaining=Mock(return_value=10), reserve=Mock(return_value=10),
+                                 embedding_tokens=0, embedding_usage_responses=0)
+        with patch("grounding.retrieval.read_published_catalog", return_value=self.published), \
+             patch("grounding.retrieval.authorize_profile", return_value=self.access([self.sales])) as authorize, \
+             patch("grounding.retrieval.StorageContext.from_defaults"), \
+             patch("grounding.retrieval.load_index_from_storage", return_value=self.index), \
+             patch("grounding.retrieval.BailianQueryEmbedding", return_value=self.embedding):
+            result = ground_question("monthly item sales", self.settings, Path("fixture"), budget=budget)
+        self.assertEqual(("provider_failure", "embedding_failed"), (result["status"], result["reason"]))
+        self.assertEqual(7, budget.embedding_tokens)
+        self.assertEqual(1, budget.embedding_usage_responses)
+        self.embedding.close.assert_called_once_with()
+        self.assertEqual(1, authorize.call_count)
+
+    def test_missing_eligible_documents_skips_provider_and_second_access_check(self):
+        self.published.manifest["profiles"]["sales"]["document_objects"] = {"repeat": self.repeat}
+        with patch("grounding.retrieval.read_published_catalog", return_value=self.published), \
+             patch("grounding.retrieval.authorize_profile", return_value=self.access([self.sales])) as authorize:
+            result = ground_question("monthly item sales", self.settings, Path("fixture"), embedding=self.embedding)
+        self.assertEqual(("index_unavailable", "no_eligible_documents"), (result["status"], result["reason"]))
+        self.embedding.get_query_embedding.assert_not_called()
+        self.embedding.close.assert_not_called()
+        self.assertEqual(1, authorize.call_count)
+
 
 if __name__ == "__main__":
     unittest.main()
