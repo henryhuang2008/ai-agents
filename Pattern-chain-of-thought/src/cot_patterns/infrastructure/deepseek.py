@@ -5,7 +5,7 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 
-from .models import ModelConfig
+from ..models import ModelConfig
 
 
 class MissingAPIKeyError(RuntimeError):

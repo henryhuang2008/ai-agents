@@ -1,4 +1,4 @@
-from cot_patterns.deepseek import MissingAPIKeyError, load_model_settings, require_api_key
+from cot_patterns.infrastructure.deepseek import MissingAPIKeyError, load_model_settings, require_api_key
 
 
 def test_environment_values_override_dotenv(tmp_path, monkeypatch):

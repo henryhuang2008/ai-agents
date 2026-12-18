@@ -4,6 +4,19 @@ import json
 from pathlib import Path
 from typing import Any
 
+from ..evaluation import airline as airline_eval
+from ..evaluation import subway as subway_eval
+from ..evaluation import taxi as taxi_eval
+from ..infrastructure.paths import PROJECT_ROOT
+from .references import build_reference, paths
+
+
+EVALUATORS = {
+    "taxi": taxi_eval,
+    "subway": subway_eval,
+    "airline": airline_eval,
+}
+
 
 def build_report(case_id: str, fixture_version: str, reference: dict[str, Any],
                  runs: list[dict[str, Any]], scores: dict[str, dict[str, Any]]) -> str:
@@ -88,3 +101,63 @@ def build_report(case_id: str, fixture_version: str, reference: dict[str, Any],
 def write_report(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
+
+
+def generate_report(
+    case_id: str,
+    fixture_id: str,
+    run_ids: list[str] | None = None,
+) -> Path:
+    _, reference_path = paths(case_id, fixture_id)
+    if not reference_path.exists():
+        build_reference(case_id, fixture_id)
+    reference = json.loads(
+        reference_path.read_text(encoding="utf-8")
+    )
+
+    run_root = PROJECT_ROOT / "generated_outputs" / "runs" / case_id
+    run_paths = list(run_root.glob("*/*.json")) if run_root.exists() else []
+    runs = [
+        json.loads(path.read_text(encoding="utf-8"))
+        for path in run_paths
+    ]
+    if run_ids:
+        wanted = set(run_ids)
+        runs = [run for run in runs if run["run_id"] in wanted]
+        missing = wanted - {run["run_id"] for run in runs}
+        if missing:
+            raise ValueError(
+                f"Run IDs not found for {case_id}: {', '.join(sorted(missing))}"
+            )
+
+    runs = [
+        run
+        for run in runs
+        if run["fixture_version"] == reference["fixture_version"]
+    ]
+    runs.sort(key=lambda row: row["method_id"])
+    scorer = EVALUATORS[case_id].score
+    scores = {}
+    for run in runs:
+        if case_id == "airline":
+            scores[run["run_id"]] = scorer(
+                reference["answer"],
+                run.get("final_answer"),
+                reference.get("evidence", {}),
+            )
+        else:
+            scores[run["run_id"]] = scorer(
+                reference["answer"],
+                run.get("final_answer"),
+            )
+
+    content = build_report(case_id, fixture_id, reference, runs, scores)
+    report_path = (
+        PROJECT_ROOT
+        / "generated_outputs"
+        / "reports"
+        / case_id
+        / f"{case_id}-{fixture_id}-comparison.md"
+    )
+    write_report(report_path, content)
+    return report_path
