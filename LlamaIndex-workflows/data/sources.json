@@ -1,0 +1,104 @@
+{
+  "sources": [
+    {
+      "document_id": "k8s-resource-management",
+      "path": "kubernetes/manage-resources-containers.md",
+      "title": "Resource Management for Pods and Containers",
+      "source_url": "https://v1-35.docs.kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+      "source_type": "documentation",
+      "categories": ["memory", "oomkilled", "pending"],
+      "kubernetes_version": "1.35",
+      "source_revision": "6c86b2a747d46c2d036fae011b0c7402a2133196",
+      "collected_at": "2026-12-18"
+    },
+    {
+      "document_id": "k8s-pod-lifecycle",
+      "path": "kubernetes/pod-lifecycle.md",
+      "title": "Pod Lifecycle",
+      "source_url": "https://v1-35.docs.kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+      "source_type": "documentation",
+      "categories": ["crashloopbackoff", "oomkilled", "containers"],
+      "kubernetes_version": "1.35",
+      "source_revision": "6c86b2a747d46c2d036fae011b0c7402a2133196",
+      "collected_at": "2026-12-18"
+    },
+    {
+      "document_id": "k8s-debug-pods",
+      "path": "kubernetes/debug-pods.md",
+      "title": "Debug Pods",
+      "source_url": "https://v1-35.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-pods/",
+      "source_type": "documentation",
+      "categories": ["pending", "crashloopbackoff", "imagepullbackoff"],
+      "kubernetes_version": "1.35",
+      "source_revision": "6c86b2a747d46c2d036fae011b0c7402a2133196",
+      "collected_at": "2026-12-18"
+    },
+    {
+      "document_id": "k8s-container-images",
+      "path": "kubernetes/images.md",
+      "title": "Images",
+      "source_url": "https://v1-35.docs.kubernetes.io/docs/concepts/containers/images/",
+      "source_type": "documentation",
+      "categories": ["imagepullbackoff", "containers"],
+      "kubernetes_version": "1.35",
+      "source_revision": "6c86b2a747d46c2d036fae011b0c7402a2133196",
+      "collected_at": "2026-12-18"
+    },
+    {
+      "document_id": "k8s-debug-service",
+      "path": "kubernetes/debug-service.md",
+      "title": "Debug Services",
+      "source_url": "https://v1-35.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+      "source_type": "documentation",
+      "categories": ["service-connectivity", "networking", "dns"],
+      "kubernetes_version": "1.35",
+      "source_revision": "6c86b2a747d46c2d036fae011b0c7402a2133196",
+      "collected_at": "2026-12-18"
+    },
+    {
+      "document_id": "runbook-oomkilled",
+      "path": "runbooks/oomkilled.md",
+      "title": "Investigate OOMKilled Containers",
+      "source_url": "data/runbooks/oomkilled.md",
+      "source_type": "runbook",
+      "categories": ["memory", "oomkilled"],
+      "collected_at": "2026-12-18"
+    },
+    {
+      "document_id": "runbook-crashloopbackoff",
+      "path": "runbooks/crashloopbackoff.md",
+      "title": "Investigate CrashLoopBackOff",
+      "source_url": "data/runbooks/crashloopbackoff.md",
+      "source_type": "runbook",
+      "categories": ["crashloopbackoff", "containers"],
+      "collected_at": "2026-12-18"
+    },
+    {
+      "document_id": "runbook-pending",
+      "path": "runbooks/pending.md",
+      "title": "Investigate Pending Pods",
+      "source_url": "data/runbooks/pending.md",
+      "source_type": "runbook",
+      "categories": ["pending", "scheduling"],
+      "collected_at": "2026-12-18"
+    },
+    {
+      "document_id": "runbook-imagepullbackoff",
+      "path": "runbooks/imagepullbackoff.md",
+      "title": "Investigate ImagePullBackOff",
+      "source_url": "data/runbooks/imagepullbackoff.md",
+      "source_type": "runbook",
+      "categories": ["imagepullbackoff", "containers"],
+      "collected_at": "2026-12-18"
+    },
+    {
+      "document_id": "runbook-service-connectivity",
+      "path": "runbooks/service-connectivity.md",
+      "title": "Investigate Service Connectivity",
+      "source_url": "data/runbooks/service-connectivity.md",
+      "source_type": "runbook",
+      "categories": ["service-connectivity", "networking", "dns"],
+      "collected_at": "2026-12-18"
+    }
+  ]
+}

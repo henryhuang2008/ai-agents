@@ -1,0 +1,151 @@
+{
+  "status": "limited",
+  "recorded_at": "2026-12-19T02:53:08.098082Z",
+  "dataset_count": 25,
+  "cases_completed": 1,
+  "configuration": {
+    "dense_collection": "devops_incidents",
+    "improved_collection": "devops_incidents_hybrid",
+    "embedding_model": "text-embedding-v4",
+    "rerank_model": "gte-rerank-v2",
+    "candidate_k": 12,
+    "top_k": 5
+  },
+  "targets": {
+    "recall": 0.8,
+    "citation_reference_validity": 1.0,
+    "recall_met": null,
+    "citation_validity_met": null
+  },
+  "bailian_request_budget": 2,
+  "bailian_requests_used": 2,
+  "blocked_case_id": "oom-02",
+  "error": "Bailian request budget reached (2).",
+  "metrics": {
+    "answerable_cases_evaluated": 1,
+    "dense_recall_at_5": 1.0,
+    "improved_recall_at_5": 1.0,
+    "citation_reference_validity": 1.0,
+    "citations_checked": 2,
+    "groundedness_rate": 1.0,
+    "grounded_answers_checked": 1,
+    "status_accuracy": 1.0,
+    "mean_latency_seconds": 4.993588800076395,
+    "p95_latency_seconds": 4.993588800076395
+  },
+  "results": [
+    {
+      "case_id": "oom-01",
+      "question": "Why are Kubernetes pods OOMKilled after a deployment, and what should I inspect?",
+      "expected_status": "answered",
+      "expected_document_ids": [
+        "runbook-oomkilled",
+        "k8s-resource-management"
+      ],
+      "dense_hits": [
+        {
+          "document_id": "runbook-oomkilled",
+          "chunk_id": "f496ad58-71ea-5a28-ace3-f95dee5a2b9d",
+          "score": 0.7445663,
+          "rerank_score": null
+        },
+        {
+          "document_id": "k8s-resource-management",
+          "chunk_id": "54e8c7f2-13e9-5e15-8a31-4ae8cf604275",
+          "score": 0.6457759,
+          "rerank_score": null
+        },
+        {
+          "document_id": "k8s-resource-management",
+          "chunk_id": "f0273f78-b030-5d1d-81fa-d144af0eff94",
+          "score": 0.6390217,
+          "rerank_score": null
+        },
+        {
+          "document_id": "runbook-crashloopbackoff",
+          "chunk_id": "8460f4c5-795c-5b36-b2f1-54c4666443f7",
+          "score": 0.60189396,
+          "rerank_score": null
+        },
+        {
+          "document_id": "runbook-pending",
+          "chunk_id": "3ddc4cb9-7824-5dce-a3cc-857190ee2fd9",
+          "score": 0.5773103,
+          "rerank_score": null
+        }
+      ],
+      "improved_hits": [
+        {
+          "document_id": "runbook-oomkilled",
+          "chunk_id": "f496ad58-71ea-5a28-ace3-f95dee5a2b9d",
+          "score": 0.03278688524590164,
+          "rerank_score": 0.5649926358805748
+        },
+        {
+          "document_id": "k8s-resource-management",
+          "chunk_id": "54e8c7f2-13e9-5e15-8a31-4ae8cf604275",
+          "score": 0.016129032258064516,
+          "rerank_score": 0.5559506384641584
+        },
+        {
+          "document_id": "k8s-resource-management",
+          "chunk_id": "f0273f78-b030-5d1d-81fa-d144af0eff94",
+          "score": 0.015873015873015872,
+          "rerank_score": 0.19218065813303958
+        },
+        {
+          "document_id": "k8s-debug-pods",
+          "chunk_id": "fbc31ebe-a358-59df-b09e-7c9608a5300c",
+          "score": 0.03128054740957967,
+          "rerank_score": 0.17061541080008177
+        },
+        {
+          "document_id": "k8s-debug-service",
+          "chunk_id": "49b65858-c37c-51f5-a269-e3c0a2164cc4",
+          "score": 0.030309988518943745,
+          "rerank_score": 0.16924138247314832
+        }
+      ],
+      "dense_recall_at_5": 1.0,
+      "improved_recall_at_5": 1.0,
+      "response": {
+        "status": "answered",
+        "answer": "Begin by confirming the failure mode: run `kubectl describe pod <pod> -n <namespace>` and inspect the container's last termination state. Confirm the reason is `OOMKilled` and record the container name, restart count, and recent events. Because a single deployment is mentioned but not a node-wide event, also check for node memory pressure events if multiple workloads appear affected, since that would indicate a node-level rather than container-level memory issue. [1]\n\nCompare configured limits against the deployment's intended values: run `kubectl get pod <pod> -n <namespace> -o yaml` and check the container's memory requests and limits. OOMKilled means the container tried to use more memory than its limit, so a limit that is lower than the application's actual working set after the deployment would be a plausible cause. [1] [2]\n\nIf the metrics API is available, run `kubectl top pod <pod> -n <namespace> --containers` to see current usage. Note that current usage may have reset after the restart, so also inspect historical memory metrics for the period before the restart to see whether memory grew toward the limit. [1]\n\nRetrieve the previous container's logs with `kubectl logs <pod> -n <namespace> -c <container> --previous` and look for workload changes, unexpected traffic, or application errors correlating with memory growth. Possible causes include a memory leak introduced by the new application code or an increase in load; the evidence does not establish which applies here. [1] [2]\n\nBefore changing resource limits, investigate memory leaks and workload changes. If an adjustment is justified, update the owning workload's configuration through its normal deployment process (for example, by raising the memory limit and possibly the request), then verify the replacement pods are healthy and memory usage remains within available capacity. [1] [2]",
+        "citations": [
+          {
+            "id": 1,
+            "chunk_id": "f496ad58-71ea-5a28-ace3-f95dee5a2b9d",
+            "document_id": "runbook-oomkilled",
+            "title": "Investigate OOMKilled Containers",
+            "source_url": "data/runbooks/oomkilled.md",
+            "excerpt": "# Investigate OOMKilled containers\n\n## Identify the failed container\n\nRun `kubectl describe pod <pod> -n <namespace>` and inspect the container's last termination state. Confirm whether the reason is `OOMKilled`. Record the container name, restart count, and recent events. Check the node's memory pressure events if multiple workloads are affected.\n\n## Inspect memory configuration and usage\n\nRun `kubectl get pod <pod> -n <namespace> -o yaml` to compare the container's memory requests and limits with the deployment's intended configuration. If the metrics API is available, run `kubectl top pod <pod> -n <namespace> --containers`. Check historical memory metrics for the period before the restart because current usage may have reset.\n\nRetrieve the previous container's logs with `kubectl logs <pod> -n <namespace> -c <container> --previous`. Look for workload changes, unexpected traffic, or application errors that correlate with memory growth.\n\n## Resolution and verification\n\nInvestigate memory leaks and workload changes before modifying resource limits. If adjustment is justified, update the owning workload's configuration through its normal deployment process. Confirm the replacement pods are healthy and memory usage remains within available capacity.\n\nReference: [Resource Management for Pods and Containers](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/).",
+            "score": 0.03278688524590164,
+            "rerank_score": 0.5649926358805748
+          },
+          {
+            "id": 2,
+            "chunk_id": "54e8c7f2-13e9-5e15-8a31-4ae8cf604275",
+            "document_id": "k8s-resource-management",
+            "title": "Resource Management for Pods and Containers",
+            "source_url": "https://v1-35.docs.kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+            "excerpt": "The `OOMKilled` reason shows that the container tried to use more memory than its limit.\n\nYour next step might be to check the application code for a memory leak. If you\nfind that the application is behaving how you expect, consider setting a higher\nmemory limit (and possibly request) for that container.\n\n## {{% heading \"whatsnext\" %}}\n\n* Get hands-on experience [assigning Memory resources to containers and Pods](/docs/tasks/configure-pod-container/assign-memory-resource/).\n* Get hands-on experience [assigning CPU resources to containers and Pods](/docs/tasks/configure-pod-container/assign-cpu-resource/).\n* Read how the API reference defines a [container](/docs/reference/kubernetes-api/workload-resources/pod-v1/#Container)\n  and its [resource requirements](/docs/reference/kubernetes-api/workload-resources/pod-v1/#resources)\n* Read more about the [local ephemeral storage](/docs/concepts/storage/ephemeral-storage/)\n* Read more about the [kube-scheduler configuration reference (v1)](/docs/reference/config-api/kube-scheduler-config.v1/)\n* Read more about [Quality of Service classes for Pods](/docs/concepts/workloads/pods/pod-qos/)\n* Read more about [Extended Resource allocation by DRA](/docs/concepts/scheduling-eviction/dynamic-resource-allocation/#extended-resource)",
+            "score": 0.016129032258064516,
+            "rerank_score": 0.5559506384641584
+          }
+        ],
+        "follow_up_questions": [],
+        "retrieval_attempts": 1
+      },
+      "citation_validity": {
+        "valid": 2,
+        "total": 2
+      },
+      "groundedness": {
+        "grounded": true,
+        "unsupported_claims": []
+      },
+      "groundedness_error": null,
+      "latency_seconds": 4.993588800076395
+    }
+  ]
+}

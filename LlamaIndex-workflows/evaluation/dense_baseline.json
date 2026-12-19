@@ -1,0 +1,310 @@
+{
+  "recorded_at": "2026-12-18T13:34:16.667303+00:00",
+  "retrieval": "dense_cosine",
+  "collection": "devops_incidents",
+  "collection_points": 89,
+  "embedding_model": "text-embedding-v4",
+  "embedding_dimensions": 1024,
+  "top_k": 5,
+  "minimum_evidence_score": 0.45,
+  "questions": [
+    {
+      "question": "Why are Kubernetes pods OOMKilled after a deployment?",
+      "kubernetes_version": "1.35",
+      "expected_document_ids": [
+        "runbook-oomkilled",
+        "k8s-resource-management"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "f496ad58-71ea-5a28-ace3-f95dee5a2b9d",
+          "document_id": "runbook-oomkilled",
+          "title": "Investigate OOMKilled Containers",
+          "source_url": "data/runbooks/oomkilled.md",
+          "score": 0.7077998
+        },
+        {
+          "rank": 2,
+          "chunk_id": "54e8c7f2-13e9-5e15-8a31-4ae8cf604275",
+          "document_id": "k8s-resource-management",
+          "title": "Resource Management for Pods and Containers",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+          "score": 0.6527163
+        },
+        {
+          "rank": 3,
+          "chunk_id": "f0273f78-b030-5d1d-81fa-d144af0eff94",
+          "document_id": "k8s-resource-management",
+          "title": "Resource Management for Pods and Containers",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+          "score": 0.6330611
+        },
+        {
+          "rank": 4,
+          "chunk_id": "15ec6ebf-fa86-581a-a3e9-b82b7bac82f5",
+          "document_id": "k8s-resource-management",
+          "title": "Resource Management for Pods and Containers",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+          "score": 0.5742223
+        },
+        {
+          "rank": 5,
+          "chunk_id": "8460f4c5-795c-5b36-b2f1-54c4666443f7",
+          "document_id": "runbook-crashloopbackoff",
+          "title": "Investigate CrashLoopBackOff",
+          "source_url": "data/runbooks/crashloopbackoff.md",
+          "score": 0.56734496
+        }
+      ]
+    },
+    {
+      "question": "How can I investigate a pod repeatedly entering CrashLoopBackOff?",
+      "kubernetes_version": "1.35",
+      "expected_document_ids": [
+        "runbook-crashloopbackoff",
+        "k8s-pod-lifecycle"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "8460f4c5-795c-5b36-b2f1-54c4666443f7",
+          "document_id": "runbook-crashloopbackoff",
+          "title": "Investigate CrashLoopBackOff",
+          "source_url": "data/runbooks/crashloopbackoff.md",
+          "score": 0.81529385
+        },
+        {
+          "rank": 2,
+          "chunk_id": "dd74cd9b-c6d7-5619-aeaf-678ce1a3acbe",
+          "document_id": "k8s-pod-lifecycle",
+          "title": "Pod Lifecycle",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+          "score": 0.7765286
+        },
+        {
+          "rank": 3,
+          "chunk_id": "3ddc4cb9-7824-5dce-a3cc-857190ee2fd9",
+          "document_id": "runbook-pending",
+          "title": "Investigate Pending Pods",
+          "source_url": "data/runbooks/pending.md",
+          "score": 0.67494166
+        },
+        {
+          "rank": 4,
+          "chunk_id": "f496ad58-71ea-5a28-ace3-f95dee5a2b9d",
+          "document_id": "runbook-oomkilled",
+          "title": "Investigate OOMKilled Containers",
+          "source_url": "data/runbooks/oomkilled.md",
+          "score": 0.6146246
+        },
+        {
+          "rank": 5,
+          "chunk_id": "a9cfc89a-2f37-5b32-b33a-1ac2f905d03e",
+          "document_id": "k8s-pod-lifecycle",
+          "title": "Pod Lifecycle",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+          "score": 0.6124482
+        }
+      ]
+    },
+    {
+      "question": "Why is my Kubernetes pod Pending with FailedScheduling events?",
+      "kubernetes_version": "1.35",
+      "expected_document_ids": [
+        "runbook-pending",
+        "k8s-debug-pods",
+        "k8s-resource-management"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "3ddc4cb9-7824-5dce-a3cc-857190ee2fd9",
+          "document_id": "runbook-pending",
+          "title": "Investigate Pending Pods",
+          "source_url": "data/runbooks/pending.md",
+          "score": 0.7345101
+        },
+        {
+          "rank": 2,
+          "chunk_id": "44f02af8-e52c-5e21-90c8-09078d0c5579",
+          "document_id": "k8s-resource-management",
+          "title": "Resource Management for Pods and Containers",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+          "score": 0.6612518
+        },
+        {
+          "rank": 3,
+          "chunk_id": "3b1c2ce8-461e-518b-8445-752d36eff6e9",
+          "document_id": "k8s-resource-management",
+          "title": "Resource Management for Pods and Containers",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+          "score": 0.5916625
+        },
+        {
+          "rank": 4,
+          "chunk_id": "2bffa380-38ba-5e78-a8d9-dff84de88c72",
+          "document_id": "k8s-debug-pods",
+          "title": "Debug Pods",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-pods/",
+          "score": 0.58300626
+        },
+        {
+          "rank": 5,
+          "chunk_id": "fbc31ebe-a358-59df-b09e-7c9608a5300c",
+          "document_id": "k8s-debug-pods",
+          "title": "Debug Pods",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-pods/",
+          "score": 0.5760257
+        }
+      ]
+    },
+    {
+      "question": "How should I diagnose ImagePullBackOff for a container image?",
+      "kubernetes_version": "1.35",
+      "expected_document_ids": [
+        "runbook-imagepullbackoff",
+        "k8s-container-images"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "23722849-777d-53d6-adee-1ec080e772f4",
+          "document_id": "runbook-imagepullbackoff",
+          "title": "Investigate ImagePullBackOff",
+          "source_url": "data/runbooks/imagepullbackoff.md",
+          "score": 0.7478329
+        },
+        {
+          "rank": 2,
+          "chunk_id": "dd74cd9b-c6d7-5619-aeaf-678ce1a3acbe",
+          "document_id": "k8s-pod-lifecycle",
+          "title": "Pod Lifecycle",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+          "score": 0.6254736
+        },
+        {
+          "rank": 3,
+          "chunk_id": "6c015b0d-5023-52e6-be8d-e4663fa31482",
+          "document_id": "k8s-container-images",
+          "title": "Images",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/concepts/containers/images/",
+          "score": 0.6054973
+        },
+        {
+          "rank": 4,
+          "chunk_id": "8460f4c5-795c-5b36-b2f1-54c4666443f7",
+          "document_id": "runbook-crashloopbackoff",
+          "title": "Investigate CrashLoopBackOff",
+          "source_url": "data/runbooks/crashloopbackoff.md",
+          "score": 0.59352696
+        },
+        {
+          "rank": 5,
+          "chunk_id": "2bffa380-38ba-5e78-a8d9-dff84de88c72",
+          "document_id": "k8s-debug-pods",
+          "title": "Debug Pods",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-pods/",
+          "score": 0.56891155
+        }
+      ]
+    },
+    {
+      "question": "How do I debug Kubernetes Service connectivity and DNS failures?",
+      "kubernetes_version": "1.35",
+      "expected_document_ids": [
+        "runbook-service-connectivity",
+        "k8s-debug-service"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "774d0883-f625-51b9-a895-4222ea18fae5",
+          "document_id": "k8s-debug-service",
+          "title": "Debug Services",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+          "score": 0.8128952
+        },
+        {
+          "rank": 2,
+          "chunk_id": "66480b47-a2ad-5ac3-ac89-c2ad35ca14b1",
+          "document_id": "runbook-service-connectivity",
+          "title": "Investigate Service Connectivity",
+          "source_url": "data/runbooks/service-connectivity.md",
+          "score": 0.7969027
+        },
+        {
+          "rank": 3,
+          "chunk_id": "bc248cbc-dc56-5678-89c9-49e2f902f6c5",
+          "document_id": "k8s-debug-service",
+          "title": "Debug Services",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+          "score": 0.7252348
+        },
+        {
+          "rank": 4,
+          "chunk_id": "49b65858-c37c-51f5-a269-e3c0a2164cc4",
+          "document_id": "k8s-debug-service",
+          "title": "Debug Services",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+          "score": 0.70461
+        },
+        {
+          "rank": 5,
+          "chunk_id": "717346ae-e0e4-5a61-aa44-ce0971e56ba7",
+          "document_id": "k8s-debug-service",
+          "title": "Debug Services",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+          "score": 0.69857895
+        }
+      ]
+    },
+    {
+      "question": "What is the recipe for a chocolate cake?",
+      "kubernetes_version": null,
+      "expected_document_ids": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "7e7c3624-ecc5-5cd9-8667-941e436ed0a5",
+          "document_id": "k8s-debug-service",
+          "title": "Debug Services",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+          "score": 0.15637794
+        },
+        {
+          "rank": 2,
+          "chunk_id": "774d0883-f625-51b9-a895-4222ea18fae5",
+          "document_id": "k8s-debug-service",
+          "title": "Debug Services",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+          "score": 0.13501942
+        },
+        {
+          "rank": 3,
+          "chunk_id": "b87f520c-24ed-5c6e-96b9-89124ce07316",
+          "document_id": "k8s-debug-service",
+          "title": "Debug Services",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+          "score": 0.13277744
+        },
+        {
+          "rank": 4,
+          "chunk_id": "56973e61-b2b4-5126-9b78-73edf7568630",
+          "document_id": "k8s-debug-service",
+          "title": "Debug Services",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+          "score": 0.12924308
+        },
+        {
+          "rank": 5,
+          "chunk_id": "f2fc06dc-8f15-560b-bd73-1eed70791d92",
+          "document_id": "k8s-resource-management",
+          "title": "Resource Management for Pods and Containers",
+          "source_url": "https://v1-35.docs.kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+          "score": 0.12815642
+        }
+      ]
+    }
+  ]
+}

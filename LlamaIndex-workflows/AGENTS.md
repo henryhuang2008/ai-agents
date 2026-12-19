@@ -8,7 +8,11 @@
   - `services/` — Business logic, orchestration, and transaction boundaries (`session.commit()`).
   - `repositories/` — SQLAlchemy 2.0 `select(...)` queries and external `httpx` client wrappers (never commit here).
   - `models/` — SQLAlchemy 2.0 ORM tables (`Mapped[...]`) and Pydantic request/response schemas.
-  - `tests/` — Mirrors `src/your_package_name/` (`test_routes/`, `test_services/`, `test_repositories/`).
+  - `config/` — Typed application settings, static constants and environment-specific configuration (e.g., model defaults, chunk sizes, timeouts and endpoint settings).
+  - `utils/` — Reusable, provider-independent utility functions shared across modules (e.g., hashing, date formatting, text normalization and file helpers).
+  - `lib/` — Third-party SDK integrations, client initialization and low-level adapters (e.g., DeepSeek, Bailian, Qdrant and LlamaIndex adapters).
+  - `dependencies/` — Dependency injection and application wiring for FastAPI, including providers for settings, clients, repositories and services.
+  - `tests/` — Mirrors `src/your_package_name/` (`test_routes/`, `test_services/`, `test_repositories/`, `test_config/`, `test_utils/`, `test_lib/`, `test_dependencies/`).
 
 ## Reference Patterns (Mirror These Styles)
 - **Models & Schemas:** `src/your_package_name/models/user.py`
@@ -22,6 +26,10 @@
 - **Single responsibility:** Each function does one clear task. Extract parsing, validation, and formatting into small `_private_helpers`.
 - **Flat control flow:** Max nesting depth of 2. Use early returns (guard clauses) instead of nested `if/else` blocks.
 - **Unidirectional dependencies:** `routes -> services -> repositories -> models`. Never import FastAPI `Request`/`HTTPException` inside `services/` or `repositories/`.
+- **Configuration:** Centralize typed settings and shared constants in `config/`. Keep configuration independent of application layers and provider SDKs. Read credentials and deployment-specific values from environment variables or local environment configuration using Pydantic Settings. Never hardcode or commit secrets.
+- **Shared utilities:** Keep `utils/` independent of application layers, provider SDKs and business logic. Extract helpers when they have a clear reusable purpose.
+- **Third-party integrations:** Keep SDK configuration, client construction and provider-specific API adaptation in `lib/`. Services own orchestration, and repositories own domain-specific data access using the underlying clients. `lib/` may use `utils/` and configuration, while remaining independent of routes, services and repositories. Inject clients where needed to support resource lifecycle management and testing.
+- **Dependency injection:** Use `dependencies/` to compose configured clients, repositories and services and expose typed FastAPI dependencies. Reuse application lifespan resources and manage request-scoped resources through dependencies when necessary. Routes may consume these dependency functions. Services, repositories, models, `config/`, `lib/` and `utils/` must remain independent of `dependencies/`.
 
 ## Types, Data & Database Safety
 - **Modern typing:** Require Python 3.12+ type hints (`list[str]`, `X | None`, `type` aliases, generic `[T]` syntax) on all signatures.

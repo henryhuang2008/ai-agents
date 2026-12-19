@@ -1,0 +1,1328 @@
+{
+  "recorded_at": "2026-12-18T13:57:42.274962+00:00",
+  "dense_collection": "devops_incidents",
+  "hybrid_collection": "devops_incidents_hybrid",
+  "dense_points": 89,
+  "hybrid_points": 89,
+  "embedding_model": "text-embedding-v4",
+  "rerank_model": "gte-rerank-v2",
+  "candidate_k": 12,
+  "top_k": 5,
+  "rerank_min_score": 0.15,
+  "fusion": "equal-weight reciprocal rank fusion (k=60)",
+  "rewrite_verification": {
+    "original_query": "k8s.io/service-name=hostnames",
+    "prior_evidence_ids": [
+      "a8e424e0-0274-5370-a264-97bbabb2b51a",
+      "3a8be0b3-8726-594b-ab6d-3b8d914273d9",
+      "b87f520c-24ed-5c6e-96b9-89124ce07316",
+      "717346ae-e0e4-5a61-aa44-ce0971e56ba7",
+      "bc248cbc-dc56-5678-89c9-49e2f902f6c5"
+    ],
+    "rewritten_query": "Kubernetes 1.35 Service selector k8s.io/service-name=hostnames pod label app=hostnames EndpointSlice missing not populated",
+    "provider": "DeepSeek",
+    "second_retrieval": "pending live Bailian availability"
+  },
+  "semantic": [
+    {
+      "question": "Why are Kubernetes pods OOMKilled after a deployment?",
+      "expected_document_ids": [
+        "runbook-oomkilled",
+        "k8s-resource-management"
+      ],
+      "dense_rank": 1,
+      "hybrid_rank": 1,
+      "reranked_rank": 1,
+      "hybrid": [
+        {
+          "rank": 1,
+          "document_id": "runbook-oomkilled",
+          "chunk_id": "f496ad58-71ea-5a28-ace3-f95dee5a2b9d",
+          "score": 0.03278688524590164,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "54e8c7f2-13e9-5e15-8a31-4ae8cf604275",
+          "score": 0.030621785881252923,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "49b65858-c37c-51f5-a269-e3c0a2164cc4",
+          "score": 0.030309988518943745,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-debug-pods",
+          "chunk_id": "fbc31ebe-a358-59df-b09e-7c9608a5300c",
+          "score": 0.02964426877470356,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "runbook-crashloopbackoff",
+          "chunk_id": "8460f4c5-795c-5b36-b2f1-54c4666443f7",
+          "score": 0.02946912242686891,
+          "rerank_score": null,
+          "matches_expected": false
+        }
+      ],
+      "reranked": [
+        {
+          "rank": 1,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "54e8c7f2-13e9-5e15-8a31-4ae8cf604275",
+          "score": 0.030621785881252923,
+          "rerank_score": 0.5488256535183422,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "runbook-oomkilled",
+          "chunk_id": "f496ad58-71ea-5a28-ace3-f95dee5a2b9d",
+          "score": 0.03278688524590164,
+          "rerank_score": 0.4133934747662032,
+          "matches_expected": true
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "f0273f78-b030-5d1d-81fa-d144af0eff94",
+          "score": 0.015873015873015872,
+          "rerank_score": 0.1906087928698261,
+          "matches_expected": true
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "49b65858-c37c-51f5-a269-e3c0a2164cc4",
+          "score": 0.030309988518943745,
+          "rerank_score": 0.16853324714869383,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-debug-pods",
+          "chunk_id": "fbc31ebe-a358-59df-b09e-7c9608a5300c",
+          "score": 0.02964426877470356,
+          "rerank_score": 0.16620191058778144,
+          "matches_expected": false
+        }
+      ]
+    },
+    {
+      "question": "How can I investigate a pod repeatedly entering CrashLoopBackOff?",
+      "expected_document_ids": [
+        "runbook-crashloopbackoff",
+        "k8s-pod-lifecycle"
+      ],
+      "dense_rank": 1,
+      "hybrid_rank": 1,
+      "reranked_rank": 1,
+      "hybrid": [
+        {
+          "rank": 1,
+          "document_id": "runbook-crashloopbackoff",
+          "chunk_id": "8460f4c5-795c-5b36-b2f1-54c4666443f7",
+          "score": 0.032018442622950824,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "dd74cd9b-c6d7-5619-aeaf-678ce1a3acbe",
+          "score": 0.03200204813108039,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "a9cfc89a-2f37-5b32-b33a-1ac2f905d03e",
+          "score": 0.03177805800756621,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "8b1e59c8-6fce-53f1-a7a7-52d4c77d6bc8",
+          "score": 0.03128054740957967,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 5,
+          "document_id": "runbook-oomkilled",
+          "chunk_id": "f496ad58-71ea-5a28-ace3-f95dee5a2b9d",
+          "score": 0.029709507042253523,
+          "rerank_score": null,
+          "matches_expected": false
+        }
+      ],
+      "reranked": [
+        {
+          "rank": 1,
+          "document_id": "runbook-crashloopbackoff",
+          "chunk_id": "8460f4c5-795c-5b36-b2f1-54c4666443f7",
+          "score": 0.032018442622950824,
+          "rerank_score": 0.8103095115892925,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "dd74cd9b-c6d7-5619-aeaf-678ce1a3acbe",
+          "score": 0.03200204813108039,
+          "rerank_score": 0.6121810699617284,
+          "matches_expected": true
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "a9cfc89a-2f37-5b32-b33a-1ac2f905d03e",
+          "score": 0.03177805800756621,
+          "rerank_score": 0.330821117493628,
+          "matches_expected": true
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "8b1e59c8-6fce-53f1-a7a7-52d4c77d6bc8",
+          "score": 0.03128054740957967,
+          "rerank_score": 0.2971553049082543,
+          "matches_expected": true
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "4b780719-adbf-5201-87bf-417c3ea1ea62",
+          "score": 0.015384615384615385,
+          "rerank_score": 0.19450001725539826,
+          "matches_expected": true
+        }
+      ]
+    },
+    {
+      "question": "Why is my Kubernetes pod Pending with FailedScheduling events?",
+      "expected_document_ids": [
+        "runbook-pending",
+        "k8s-debug-pods",
+        "k8s-resource-management"
+      ],
+      "dense_rank": 1,
+      "hybrid_rank": 1,
+      "reranked_rank": 1,
+      "hybrid": [
+        {
+          "rank": 1,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "44f02af8-e52c-5e21-90c8-09078d0c5579",
+          "score": 0.03252247488101534,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "runbook-pending",
+          "chunk_id": "3ddc4cb9-7824-5dce-a3cc-857190ee2fd9",
+          "score": 0.032266458495966696,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-debug-pods",
+          "chunk_id": "fbc31ebe-a358-59df-b09e-7c9608a5300c",
+          "score": 0.0315136476426799,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-debug-pods",
+          "chunk_id": "2bffa380-38ba-5e78-a8d9-dff84de88c72",
+          "score": 0.03055037313432836,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "a9cfc89a-2f37-5b32-b33a-1ac2f905d03e",
+          "score": 0.029236022193768675,
+          "rerank_score": null,
+          "matches_expected": false
+        }
+      ],
+      "reranked": [
+        {
+          "rank": 1,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "44f02af8-e52c-5e21-90c8-09078d0c5579",
+          "score": 0.03252247488101534,
+          "rerank_score": 0.8031491752668753,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "runbook-pending",
+          "chunk_id": "3ddc4cb9-7824-5dce-a3cc-857190ee2fd9",
+          "score": 0.032266458495966696,
+          "rerank_score": 0.555275546681402,
+          "matches_expected": true
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-debug-pods",
+          "chunk_id": "fbc31ebe-a358-59df-b09e-7c9608a5300c",
+          "score": 0.0315136476426799,
+          "rerank_score": 0.4746946673023895,
+          "matches_expected": true
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "71114a9a-4413-53eb-ba02-0cd98c22e9b7",
+          "score": 0.015151515151515152,
+          "rerank_score": 0.24009323339076827,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-debug-pods",
+          "chunk_id": "2bffa380-38ba-5e78-a8d9-dff84de88c72",
+          "score": 0.03055037313432836,
+          "rerank_score": 0.1944209002173547,
+          "matches_expected": true
+        }
+      ]
+    },
+    {
+      "question": "How should I diagnose ImagePullBackOff for a container image?",
+      "expected_document_ids": [
+        "runbook-imagepullbackoff",
+        "k8s-container-images"
+      ],
+      "dense_rank": 1,
+      "hybrid_rank": 1,
+      "reranked_rank": 1,
+      "hybrid": [
+        {
+          "rank": 1,
+          "document_id": "k8s-container-images",
+          "chunk_id": "6c015b0d-5023-52e6-be8d-e4663fa31482",
+          "score": 0.032266458495966696,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "dd74cd9b-c6d7-5619-aeaf-678ce1a3acbe",
+          "score": 0.03225806451612903,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 3,
+          "document_id": "runbook-imagepullbackoff",
+          "chunk_id": "23722849-777d-53d6-adee-1ec080e772f4",
+          "score": 0.032018442622950824,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-debug-pods",
+          "chunk_id": "2bffa380-38ba-5e78-a8d9-dff84de88c72",
+          "score": 0.03125763125763126,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-container-images",
+          "chunk_id": "a74a7f40-9be8-59e8-892e-8856c049a51e",
+          "score": 0.02904040404040404,
+          "rerank_score": null,
+          "matches_expected": true
+        }
+      ],
+      "reranked": [
+        {
+          "rank": 1,
+          "document_id": "k8s-container-images",
+          "chunk_id": "6c015b0d-5023-52e6-be8d-e4663fa31482",
+          "score": 0.032266458495966696,
+          "rerank_score": 0.7155362099802073,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "runbook-imagepullbackoff",
+          "chunk_id": "23722849-777d-53d6-adee-1ec080e772f4",
+          "score": 0.032018442622950824,
+          "rerank_score": 0.5155887425492811,
+          "matches_expected": true
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-container-images",
+          "chunk_id": "a74a7f40-9be8-59e8-892e-8856c049a51e",
+          "score": 0.02904040404040404,
+          "rerank_score": 0.18935214117278065,
+          "matches_expected": true
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "a9cfc89a-2f37-5b32-b33a-1ac2f905d03e",
+          "score": 0.014925373134328358,
+          "rerank_score": 0.15172277730148584,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-container-images",
+          "chunk_id": "eb969651-9ea2-56c6-b6c3-430063a6f5c9",
+          "score": 0.015384615384615385,
+          "rerank_score": 0.14552066203764097,
+          "matches_expected": true
+        }
+      ]
+    },
+    {
+      "question": "How do I debug Kubernetes Service connectivity and DNS failures?",
+      "expected_document_ids": [
+        "runbook-service-connectivity",
+        "k8s-debug-service"
+      ],
+      "dense_rank": 1,
+      "hybrid_rank": 1,
+      "reranked_rank": 1,
+      "hybrid": [
+        {
+          "rank": 1,
+          "document_id": "runbook-service-connectivity",
+          "chunk_id": "66480b47-a2ad-5ac3-ac89-c2ad35ca14b1",
+          "score": 0.03252247488101534,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "774d0883-f625-51b9-a895-4222ea18fae5",
+          "score": 0.03252247488101534,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "bc248cbc-dc56-5678-89c9-49e2f902f6c5",
+          "score": 0.030798389007344232,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-debug-pods",
+          "chunk_id": "deaeab21-6640-583d-a901-1b1a3fabe2dc",
+          "score": 0.030309988518943745,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "56973e61-b2b4-5126-9b78-73edf7568630",
+          "score": 0.029957522915269395,
+          "rerank_score": null,
+          "matches_expected": true
+        }
+      ],
+      "reranked": [
+        {
+          "rank": 1,
+          "document_id": "runbook-service-connectivity",
+          "chunk_id": "66480b47-a2ad-5ac3-ac89-c2ad35ca14b1",
+          "score": 0.03252247488101534,
+          "rerank_score": 0.8372527267752171,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "774d0883-f625-51b9-a895-4222ea18fae5",
+          "score": 0.03252247488101534,
+          "rerank_score": 0.6528636239558119,
+          "matches_expected": true
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "364af03b-dd2a-5c71-afe8-076ec63f9133",
+          "score": 0.027777777777777776,
+          "rerank_score": 0.35920825263608713,
+          "matches_expected": true
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "56973e61-b2b4-5126-9b78-73edf7568630",
+          "score": 0.029957522915269395,
+          "rerank_score": 0.316835001123366,
+          "matches_expected": true
+        },
+        {
+          "rank": 5,
+          "document_id": "runbook-imagepullbackoff",
+          "chunk_id": "23722849-777d-53d6-adee-1ec080e772f4",
+          "score": 0.015625,
+          "rerank_score": 0.1987326883060456,
+          "matches_expected": false
+        }
+      ]
+    },
+    {
+      "question": "What is the recipe for a chocolate cake?",
+      "expected_document_ids": [],
+      "dense_rank": null,
+      "hybrid_rank": null,
+      "reranked_rank": null,
+      "hybrid": [
+        {
+          "rank": 1,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "7e7c3624-ecc5-5cd9-8667-941e436ed0a5",
+          "score": 0.03278688524590164,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "b87f520c-24ed-5c6e-96b9-89124ce07316",
+          "score": 0.031746031746031744,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "49b65858-c37c-51f5-a269-e3c0a2164cc4",
+          "score": 0.030017921146953404,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "a8e424e0-0274-5370-a264-97bbabb2b51a",
+          "score": 0.02817460317460317,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "774d0883-f625-51b9-a895-4222ea18fae5",
+          "score": 0.016129032258064516,
+          "rerank_score": null,
+          "matches_expected": false
+        }
+      ],
+      "reranked": [
+        {
+          "rank": 1,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "edd0a31c-8f3d-578f-a1a1-e270d3336a6f",
+          "score": 0.015151515151515152,
+          "rerank_score": 0.005995403320697184,
+          "matches_expected": false
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "774d0883-f625-51b9-a895-4222ea18fae5",
+          "score": 0.016129032258064516,
+          "rerank_score": 0.00597244825582377,
+          "matches_expected": false
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "7e7c3624-ecc5-5cd9-8667-941e436ed0a5",
+          "score": 0.03278688524590164,
+          "rerank_score": 0.005949579483329656,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "a8e424e0-0274-5370-a264-97bbabb2b51a",
+          "score": 0.02817460317460317,
+          "rerank_score": 0.005949579483329656,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "b87f520c-24ed-5c6e-96b9-89124ce07316",
+          "score": 0.031746031746031744,
+          "rerank_score": 0.005926796691036981,
+          "matches_expected": false
+        }
+      ]
+    }
+  ],
+  "exact": [
+    {
+      "question": "0/42 nodes available: insufficient cpu",
+      "expected_document_id": "k8s-resource-management",
+      "expected_term": "0/42 nodes available: insufficient cpu",
+      "dense_rank": 4,
+      "hybrid_rank": 2,
+      "reranked_rank": 1,
+      "hybrid": [
+        {
+          "rank": 1,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "3b1c2ce8-461e-518b-8445-752d36eff6e9",
+          "score": 0.03225806451612903,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "44f02af8-e52c-5e21-90c8-09078d0c5579",
+          "score": 0.032018442622950824,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "15ec6ebf-fa86-581a-a3e9-b82b7bac82f5",
+          "score": 0.030679156908665108,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "18ae8697-488a-548c-88ac-886f14c688d7",
+          "score": 0.030536130536130537,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "runbook-pending",
+          "chunk_id": "3ddc4cb9-7824-5dce-a3cc-857190ee2fd9",
+          "score": 0.030536130536130537,
+          "rerank_score": null,
+          "matches_expected": false
+        }
+      ],
+      "reranked": [
+        {
+          "rank": 1,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "44f02af8-e52c-5e21-90c8-09078d0c5579",
+          "score": 0.032018442622950824,
+          "rerank_score": 0.5495077002520097,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "3b1c2ce8-461e-518b-8445-752d36eff6e9",
+          "score": 0.03225806451612903,
+          "rerank_score": 0.1876925548727197,
+          "matches_expected": false
+        },
+        {
+          "rank": 3,
+          "document_id": "runbook-pending",
+          "chunk_id": "3ddc4cb9-7824-5dce-a3cc-857190ee2fd9",
+          "score": 0.030536130536130537,
+          "rerank_score": 0.17760672415803894,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "15ec6ebf-fa86-581a-a3e9-b82b7bac82f5",
+          "score": 0.030679156908665108,
+          "rerank_score": 0.17462569617898746,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "18ae8697-488a-548c-88ac-886f14c688d7",
+          "score": 0.030536130536130537,
+          "rerank_score": 0.14710393636893893,
+          "matches_expected": false
+        }
+      ]
+    },
+    {
+      "question": "NeverVerifyAllowListedImages",
+      "expected_document_id": "k8s-container-images",
+      "expected_term": "NeverVerifyAllowListedImages",
+      "dense_rank": 1,
+      "hybrid_rank": 1,
+      "reranked_rank": 1,
+      "hybrid": [
+        {
+          "rank": 1,
+          "document_id": "k8s-container-images",
+          "chunk_id": "7c321049-adb0-5dc2-a5e5-94dfcc0e1e5c",
+          "score": 0.03278688524590164,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-container-images",
+          "chunk_id": "54d52f2e-1e62-5de4-80b6-dedda647d3f7",
+          "score": 0.016129032258064516,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 3,
+          "document_id": "runbook-imagepullbackoff",
+          "chunk_id": "23722849-777d-53d6-adee-1ec080e772f4",
+          "score": 0.015873015873015872,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-container-images",
+          "chunk_id": "3738bd0f-c1ca-5a39-8361-db1cf5d8bd72",
+          "score": 0.015625,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-container-images",
+          "chunk_id": "d9d6c2cd-39cc-54d6-ab41-704e5f45a8a6",
+          "score": 0.015384615384615385,
+          "rerank_score": null,
+          "matches_expected": false
+        }
+      ],
+      "reranked": [
+        {
+          "rank": 1,
+          "document_id": "k8s-container-images",
+          "chunk_id": "7c321049-adb0-5dc2-a5e5-94dfcc0e1e5c",
+          "score": 0.03278688524590164,
+          "rerank_score": 0.6380529397759553,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-container-images",
+          "chunk_id": "54d52f2e-1e62-5de4-80b6-dedda647d3f7",
+          "score": 0.016129032258064516,
+          "rerank_score": 0.1523385153845145,
+          "matches_expected": false
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-container-images",
+          "chunk_id": "813362b9-f84c-5eac-a184-a1c04ad8e802",
+          "score": 0.014492753623188406,
+          "rerank_score": 0.0953565033443157,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-debug-pods",
+          "chunk_id": "2bffa380-38ba-5e78-a8d9-dff84de88c72",
+          "score": 0.013888888888888888,
+          "rerank_score": 0.08811945275369179,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-container-images",
+          "chunk_id": "a74a7f40-9be8-59e8-892e-8856c049a51e",
+          "score": 0.014705882352941176,
+          "rerank_score": 0.07925095578083473,
+          "matches_expected": false
+        }
+      ]
+    },
+    {
+      "question": "ReduceDefaultCrashLoopBackOffDecay",
+      "expected_document_id": "k8s-pod-lifecycle",
+      "expected_term": "ReduceDefaultCrashLoopBackOffDecay",
+      "dense_rank": 1,
+      "hybrid_rank": 1,
+      "reranked_rank": 1,
+      "hybrid": [
+        {
+          "rank": 1,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "aa596331-e10b-5ec5-923f-cfe1cf3324c9",
+          "score": 0.03252247488101534,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "4b780719-adbf-5201-87bf-417c3ea1ea62",
+          "score": 0.032018442622950824,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "dd74cd9b-c6d7-5619-aeaf-678ce1a3acbe",
+          "score": 0.016129032258064516,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "runbook-crashloopbackoff",
+          "chunk_id": "8460f4c5-795c-5b36-b2f1-54c4666443f7",
+          "score": 0.015873015873015872,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "23fe11c1-b60b-51e0-890f-1b3f8e544938",
+          "score": 0.015384615384615385,
+          "rerank_score": null,
+          "matches_expected": false
+        }
+      ],
+      "reranked": [
+        {
+          "rank": 1,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "4b780719-adbf-5201-87bf-417c3ea1ea62",
+          "score": 0.032018442622950824,
+          "rerank_score": 0.7302203273295449,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "aa596331-e10b-5ec5-923f-cfe1cf3324c9",
+          "score": 0.03252247488101534,
+          "rerank_score": 0.5758623912857893,
+          "matches_expected": true
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "dd74cd9b-c6d7-5619-aeaf-678ce1a3acbe",
+          "score": 0.016129032258064516,
+          "rerank_score": 0.23721529367659103,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "runbook-crashloopbackoff",
+          "chunk_id": "8460f4c5-795c-5b36-b2f1-54c4666443f7",
+          "score": 0.015873015873015872,
+          "rerank_score": 0.18027764380324768,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "8b1e59c8-6fce-53f1-a7a7-52d4c77d6bc8",
+          "score": 0.014705882352941176,
+          "rerank_score": 0.15948930508473266,
+          "matches_expected": false
+        }
+      ]
+    },
+    {
+      "question": "KubeletCrashLoopBackOffMax",
+      "expected_document_id": "k8s-pod-lifecycle",
+      "expected_term": "KubeletCrashLoopBackOffMax",
+      "dense_rank": 3,
+      "hybrid_rank": 1,
+      "reranked_rank": 2,
+      "hybrid": [
+        {
+          "rank": 1,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "aa596331-e10b-5ec5-923f-cfe1cf3324c9",
+          "score": 0.032266458495966696,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "4b780719-adbf-5201-87bf-417c3ea1ea62",
+          "score": 0.01639344262295082,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "dd74cd9b-c6d7-5619-aeaf-678ce1a3acbe",
+          "score": 0.016129032258064516,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "runbook-crashloopbackoff",
+          "chunk_id": "8460f4c5-795c-5b36-b2f1-54c4666443f7",
+          "score": 0.015625,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "204ceaa7-af5f-57c3-a375-d04c6dfcf81f",
+          "score": 0.015384615384615385,
+          "rerank_score": null,
+          "matches_expected": false
+        }
+      ],
+      "reranked": [
+        {
+          "rank": 1,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "4b780719-adbf-5201-87bf-417c3ea1ea62",
+          "score": 0.01639344262295082,
+          "rerank_score": 0.7436052958554821,
+          "matches_expected": false
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "aa596331-e10b-5ec5-923f-cfe1cf3324c9",
+          "score": 0.032266458495966696,
+          "rerank_score": 0.5823528577222526,
+          "matches_expected": true
+        },
+        {
+          "rank": 3,
+          "document_id": "runbook-crashloopbackoff",
+          "chunk_id": "8460f4c5-795c-5b36-b2f1-54c4666443f7",
+          "score": 0.015625,
+          "rerank_score": 0.23606294774197858,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "dd74cd9b-c6d7-5619-aeaf-678ce1a3acbe",
+          "score": 0.016129032258064516,
+          "rerank_score": 0.22566228530408813,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-container-images",
+          "chunk_id": "70527899-c52b-5dd9-939b-ce86efd3ce8e",
+          "score": 0.014705882352941176,
+          "rerank_score": 0.12838112543301325,
+          "matches_expected": false
+        }
+      ]
+    },
+    {
+      "question": "PodReadyToStartContainersCondition",
+      "expected_document_id": "k8s-pod-lifecycle",
+      "expected_term": "PodReadyToStartContainersCondition",
+      "dense_rank": 1,
+      "hybrid_rank": 1,
+      "reranked_rank": 1,
+      "hybrid": [
+        {
+          "rank": 1,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "61a95bb8-da1e-5bc4-b82a-322ee57db846",
+          "score": 0.03278688524590164,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "4b780719-adbf-5201-87bf-417c3ea1ea62",
+          "score": 0.016129032258064516,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "a9cfc89a-2f37-5b32-b33a-1ac2f905d03e",
+          "score": 0.015873015873015872,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "e3a41b47-d66a-50a4-8d5e-5955a78c682b",
+          "score": 0.015625,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "204ceaa7-af5f-57c3-a375-d04c6dfcf81f",
+          "score": 0.015384615384615385,
+          "rerank_score": null,
+          "matches_expected": false
+        }
+      ],
+      "reranked": [
+        {
+          "rank": 1,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "61a95bb8-da1e-5bc4-b82a-322ee57db846",
+          "score": 0.03278688524590164,
+          "rerank_score": 0.8207723666966955,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "4b780719-adbf-5201-87bf-417c3ea1ea62",
+          "score": 0.016129032258064516,
+          "rerank_score": 0.6435208459007661,
+          "matches_expected": false
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "d0a53534-81e3-548d-8fea-fa4615eab160",
+          "score": 0.014492753623188406,
+          "rerank_score": 0.22334393127239946,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "204ceaa7-af5f-57c3-a375-d04c6dfcf81f",
+          "score": 0.015384615384615385,
+          "rerank_score": 0.20377219933964938,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "3173e41e-df45-5096-ba8a-75f039542f45",
+          "score": 0.015151515151515152,
+          "rerank_score": 0.18692128486904225,
+          "matches_expected": false
+        }
+      ]
+    },
+    {
+      "question": "MemoryQoS livelock",
+      "expected_document_id": "k8s-resource-management",
+      "expected_term": "livelock",
+      "dense_rank": 1,
+      "hybrid_rank": 1,
+      "reranked_rank": 1,
+      "hybrid": [
+        {
+          "rank": 1,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "41bccf20-722f-5b0f-95cc-b9441c32cf5c",
+          "score": 0.03278688524590164,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "23a90ff1-585e-5e95-bd40-05b3f956c021",
+          "score": 0.016129032258064516,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "54e8c7f2-13e9-5e15-8a31-4ae8cf604275",
+          "score": 0.015873015873015872,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "f0273f78-b030-5d1d-81fa-d144af0eff94",
+          "score": 0.015625,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "f2fc06dc-8f15-560b-bd73-1eed70791d92",
+          "score": 0.015384615384615385,
+          "rerank_score": null,
+          "matches_expected": false
+        }
+      ],
+      "reranked": [
+        {
+          "rank": 1,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "41bccf20-722f-5b0f-95cc-b9441c32cf5c",
+          "score": 0.03278688524590164,
+          "rerank_score": 0.5542615355079492,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "54e8c7f2-13e9-5e15-8a31-4ae8cf604275",
+          "score": 0.015873015873015872,
+          "rerank_score": 0.13776651289514905,
+          "matches_expected": false
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "f2fc06dc-8f15-560b-bd73-1eed70791d92",
+          "score": 0.015384615384615385,
+          "rerank_score": 0.10464845587646363,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "3af2141a-d8fc-5d47-8ec1-cd246c150cdc",
+          "score": 0.014705882352941176,
+          "rerank_score": 0.09115912163872938,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "18ae8697-488a-548c-88ac-886f14c688d7",
+          "score": 0.014925373134328358,
+          "rerank_score": 0.08617104530614168,
+          "matches_expected": false
+        }
+      ]
+    },
+    {
+      "question": "k8s.io/service-name=hostnames",
+      "expected_document_id": "k8s-debug-service",
+      "expected_term": "k8s.io/service-name=hostnames",
+      "dense_rank": null,
+      "hybrid_rank": 4,
+      "reranked_rank": 1,
+      "hybrid": [
+        {
+          "rank": 1,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "a8e424e0-0274-5370-a264-97bbabb2b51a",
+          "score": 0.032266458495966696,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "49b65858-c37c-51f5-a269-e3c0a2164cc4",
+          "score": 0.031544957774465976,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "3a8be0b3-8726-594b-ab6d-3d8d914273d9",
+          "score": 0.0315136476426799,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "56973e61-b2b4-5126-9b78-73edf7568630",
+          "score": 0.030834914611005692,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "b87f520c-24ed-5c6e-96b9-89124ce07316",
+          "score": 0.03057889822595705,
+          "rerank_score": null,
+          "matches_expected": false
+        }
+      ],
+      "reranked": [
+        {
+          "rank": 1,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "56973e61-b2b4-5126-9b78-73edf7568630",
+          "score": 0.030834914611005692,
+          "rerank_score": 0.3941873051917127,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "49b65858-c37c-51f5-a269-e3c0a2164cc4",
+          "score": 0.031544957774465976,
+          "rerank_score": 0.3886053423151571,
+          "matches_expected": false
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "3a8be0b3-8726-594b-ab6d-3d8d914273d9",
+          "score": 0.0315136476426799,
+          "rerank_score": 0.24812890390896516,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "a8e424e0-0274-5370-a264-97bbabb2b51a",
+          "score": 0.032266458495966696,
+          "rerank_score": 0.2001423688842247,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "717346ae-e0e4-5a61-aa44-ce0971e56ba7",
+          "score": 0.03055037313432836,
+          "rerank_score": 0.1945197945003482,
+          "matches_expected": false
+        }
+      ]
+    },
+    {
+      "question": "KubeletEnsureSecretPulledImages",
+      "expected_document_id": "k8s-container-images",
+      "expected_term": "KubeletEnsureSecretPulledImages",
+      "dense_rank": 1,
+      "hybrid_rank": 1,
+      "reranked_rank": 1,
+      "hybrid": [
+        {
+          "rank": 1,
+          "document_id": "k8s-container-images",
+          "chunk_id": "54d52f2e-1e62-5de4-80b6-dedda647d3f7",
+          "score": 0.03252247488101534,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-container-images",
+          "chunk_id": "7c321049-adb0-5dc2-a5e5-94dfcc0e1e5c",
+          "score": 0.03252247488101534,
+          "rerank_score": null,
+          "matches_expected": true
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-container-images",
+          "chunk_id": "d9d6c2cd-39cc-54d6-ab41-704e5f45a8a6",
+          "score": 0.015873015873015872,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-container-images",
+          "chunk_id": "70527899-c52b-5dd9-939b-ce86efd3ce8e",
+          "score": 0.015625,
+          "rerank_score": null,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-container-images",
+          "chunk_id": "eb969651-9ea2-56c6-b6c3-430063a6f5c9",
+          "score": 0.015384615384615385,
+          "rerank_score": null,
+          "matches_expected": false
+        }
+      ],
+      "reranked": [
+        {
+          "rank": 1,
+          "document_id": "k8s-container-images",
+          "chunk_id": "54d52f2e-1e62-5de4-80b6-dedda647d3f7",
+          "score": 0.03252247488101534,
+          "rerank_score": 0.8041866278838218,
+          "matches_expected": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-container-images",
+          "chunk_id": "7c321049-adb0-5dc2-a5e5-94dfcc0e1e5c",
+          "score": 0.03252247488101534,
+          "rerank_score": 0.7656650613492801,
+          "matches_expected": true
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-container-images",
+          "chunk_id": "6305fb1f-1c95-5155-b14c-9d0c1c170831",
+          "score": 0.014925373134328358,
+          "rerank_score": 0.4507138132480045,
+          "matches_expected": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-container-images",
+          "chunk_id": "2b686b18-f406-5075-b45d-44d9dcc38ef8",
+          "score": 0.014705882352941176,
+          "rerank_score": 0.31551659391263387,
+          "matches_expected": false
+        },
+        {
+          "rank": 5,
+          "document_id": "runbook-imagepullbackoff",
+          "chunk_id": "23722849-777d-53d6-adee-1ec080e772f4",
+          "score": 0.013888888888888888,
+          "rerank_score": 0.2549895945465911,
+          "matches_expected": false
+        }
+      ]
+    }
+  ]
+}

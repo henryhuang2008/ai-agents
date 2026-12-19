@@ -1,0 +1,352 @@
+{
+  "recorded_at": "2026-12-18T13:51:00.287354+00:00",
+  "collection": "devops_incidents",
+  "retrieval": "dense_cosine",
+  "top_k": 5,
+  "cases": [
+    {
+      "question": "0/42 nodes available: insufficient cpu",
+      "expected_document_id": "k8s-resource-management",
+      "expected_term": "0/42 nodes available: insufficient cpu",
+      "first_exact_rank": 4,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "15ec6ebf-fa86-581a-a3e9-b82b7bac82f5",
+          "score": 0.5590769,
+          "exact_match": false
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "3b1c2ce8-461e-518b-8445-752d36eff6e9",
+          "score": 0.5374713,
+          "exact_match": false
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "f2fc06dc-8f15-560b-bd73-1eed70791d92",
+          "score": 0.48899123,
+          "exact_match": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "44f02af8-e52c-5e21-90c8-09078d0c5579",
+          "score": 0.4761993,
+          "exact_match": true
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "18ae8697-488a-548c-88ac-886f14c688d7",
+          "score": 0.47562867,
+          "exact_match": false
+        }
+      ]
+    },
+    {
+      "question": "NeverVerifyAllowListedImages",
+      "expected_document_id": "k8s-container-images",
+      "expected_term": "NeverVerifyAllowListedImages",
+      "first_exact_rank": 1,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": "k8s-container-images",
+          "chunk_id": "7c321049-adb0-5dc2-a5e5-94dfcc0e1e5c",
+          "score": 0.5007642,
+          "exact_match": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-container-images",
+          "chunk_id": "54d52f2e-1e62-5de4-80b6-dedda647d3f7",
+          "score": 0.46921363,
+          "exact_match": false
+        },
+        {
+          "rank": 3,
+          "document_id": "runbook-imagepullbackoff",
+          "chunk_id": "23722849-777d-53d6-adee-1ec080e772f4",
+          "score": 0.42015862,
+          "exact_match": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-container-images",
+          "chunk_id": "3738bd0f-c1ca-5a39-8361-db1cf5d8bd72",
+          "score": 0.41138828,
+          "exact_match": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-container-images",
+          "chunk_id": "d9d6c2cd-39cc-54d6-ab41-704e5f45a8a6",
+          "score": 0.39913106,
+          "exact_match": false
+        }
+      ]
+    },
+    {
+      "question": "ReduceDefaultCrashLoopBackOffDecay",
+      "expected_document_id": "k8s-pod-lifecycle",
+      "expected_term": "ReduceDefaultCrashLoopBackOffDecay",
+      "first_exact_rank": 1,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "aa596331-e10b-5ec5-923f-cfe1cf3324c9",
+          "score": 0.67020255,
+          "exact_match": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "dd74cd9b-c6d7-5619-aeaf-678ce1a3acbe",
+          "score": 0.6371126,
+          "exact_match": false
+        },
+        {
+          "rank": 3,
+          "document_id": "runbook-crashloopbackoff",
+          "chunk_id": "8460f4c5-795c-5b36-b2f1-54c4666443f7",
+          "score": 0.59767795,
+          "exact_match": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "4b780719-adbf-5201-87bf-417c3ea1ea62",
+          "score": 0.5514725,
+          "exact_match": true
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "23fe11c1-b60b-51e0-890f-1b3f8e544938",
+          "score": 0.49358377,
+          "exact_match": false
+        }
+      ]
+    },
+    {
+      "question": "KubeletCrashLoopBackOffMax",
+      "expected_document_id": "k8s-pod-lifecycle",
+      "expected_term": "KubeletCrashLoopBackOffMax",
+      "first_exact_rank": 3,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "4b780719-adbf-5201-87bf-417c3ea1ea62",
+          "score": 0.6186265,
+          "exact_match": false
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "dd74cd9b-c6d7-5619-aeaf-678ce1a3acbe",
+          "score": 0.6182524,
+          "exact_match": false
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "aa596331-e10b-5ec5-923f-cfe1cf3324c9",
+          "score": 0.5986589,
+          "exact_match": true
+        },
+        {
+          "rank": 4,
+          "document_id": "runbook-crashloopbackoff",
+          "chunk_id": "8460f4c5-795c-5b36-b2f1-54c4666443f7",
+          "score": 0.5733104,
+          "exact_match": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "204ceaa7-af5f-57c3-a375-d04c6dfcf81f",
+          "score": 0.5546967,
+          "exact_match": false
+        }
+      ]
+    },
+    {
+      "question": "PodReadyToStartContainersCondition",
+      "expected_document_id": "k8s-pod-lifecycle",
+      "expected_term": "PodReadyToStartContainersCondition",
+      "first_exact_rank": 1,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "61a95bb8-da1e-5bc4-b82a-322ee57db846",
+          "score": 0.6510979,
+          "exact_match": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "4b780719-adbf-5201-87bf-417c3ea1ea62",
+          "score": 0.5850345,
+          "exact_match": false
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "a9cfc89a-2f37-5b32-b33a-1ac2f905d03e",
+          "score": 0.5770415,
+          "exact_match": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "e3a41b47-d66a-50a4-8d5e-5955a78c682b",
+          "score": 0.5711894,
+          "exact_match": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-pod-lifecycle",
+          "chunk_id": "204ceaa7-af5f-57c3-a375-d04c6dfcf81f",
+          "score": 0.5709386,
+          "exact_match": false
+        }
+      ]
+    },
+    {
+      "question": "MemoryQoS livelock",
+      "expected_document_id": "k8s-resource-management",
+      "expected_term": "livelock",
+      "first_exact_rank": 1,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "41bccf20-722f-5b0f-95cc-b9441c32cf5c",
+          "score": 0.4627473,
+          "exact_match": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "23a90ff1-585e-5e95-bd40-05b3f956c021",
+          "score": 0.44713295,
+          "exact_match": false
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "54e8c7f2-13e9-5e15-8a31-4ae8cf604275",
+          "score": 0.42743486,
+          "exact_match": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "f0273f78-b030-5d1d-81fa-d144af0eff94",
+          "score": 0.42251766,
+          "exact_match": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-resource-management",
+          "chunk_id": "f2fc06dc-8f15-560b-bd73-1eed70791d92",
+          "score": 0.39606863,
+          "exact_match": false
+        }
+      ]
+    },
+    {
+      "question": "k8s.io/service-name=hostnames",
+      "expected_document_id": "k8s-debug-service",
+      "expected_term": "k8s.io/service-name=hostnames",
+      "first_exact_rank": null,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "a8e424e0-0274-5370-a264-97bbabb2b51a",
+          "score": 0.74496007,
+          "exact_match": false
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "3a8be0b3-8726-594b-ab6d-3d8d914273d9",
+          "score": 0.7378026,
+          "exact_match": false
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "b87f520c-24ed-5c6e-96b9-89124ce07316",
+          "score": 0.7266585,
+          "exact_match": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "717346ae-e0e4-5a61-aa44-ce0971e56ba7",
+          "score": 0.71633023,
+          "exact_match": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-debug-service",
+          "chunk_id": "bc248cbc-dc56-5678-89c9-49e2f902f6c5",
+          "score": 0.66711056,
+          "exact_match": false
+        }
+      ]
+    },
+    {
+      "question": "KubeletEnsureSecretPulledImages",
+      "expected_document_id": "k8s-container-images",
+      "expected_term": "KubeletEnsureSecretPulledImages",
+      "first_exact_rank": 1,
+      "retrieved": [
+        {
+          "rank": 1,
+          "document_id": "k8s-container-images",
+          "chunk_id": "7c321049-adb0-5dc2-a5e5-94dfcc0e1e5c",
+          "score": 0.735613,
+          "exact_match": true
+        },
+        {
+          "rank": 2,
+          "document_id": "k8s-container-images",
+          "chunk_id": "54d52f2e-1e62-5de4-80b6-dedda647d3f7",
+          "score": 0.70889485,
+          "exact_match": true
+        },
+        {
+          "rank": 3,
+          "document_id": "k8s-container-images",
+          "chunk_id": "d9d6c2cd-39cc-54d6-ab41-704e5f45a8a6",
+          "score": 0.6061629,
+          "exact_match": false
+        },
+        {
+          "rank": 4,
+          "document_id": "k8s-container-images",
+          "chunk_id": "70527899-c52b-5dd9-939b-ce86efd3ce8e",
+          "score": 0.6039093,
+          "exact_match": false
+        },
+        {
+          "rank": 5,
+          "document_id": "k8s-container-images",
+          "chunk_id": "eb969651-9ea2-56c6-b6c3-430063a6f5c9",
+          "score": 0.59457856,
+          "exact_match": false
+        }
+      ]
+    }
+  ]
+}
