@@ -27,9 +27,15 @@
 
 - Prefer the Python standard library unless a third-party dependency already provides a needed capability.
 - Use clear names and small, focused modules. Prefer obvious code over abstraction.
+- A readable 15-line function with clear names is preferable to an unnecessary abstraction with several classes.
 - Avoid premature abstraction. Duplicate a small pattern until a shared helper has a clear, repeated use.
+- Prefer extraction at a real third caller or when a helper represents a clear responsibility, not from a hypothetical future need.
 - Keep functions and classes focused on one responsibility.
 - Prefer flat control flow and guard clauses over deeply nested conditionals.
+- Do not add error handling for states that cannot occur in trusted internal code or are guaranteed by framework boundaries.
+- Validate at boundaries: HTTP or CLI input, external API responses, database writes, and untrusted parsing.
+- Do not add backward-compatibility shims unless explicitly requested.
+- Do not add feature flags speculatively.
 - Add comments only for non-obvious intent or constraints. Never restate what the code does.
 - Remove stale TODOs and keep public documentation synchronized with behavior.
 - Follow existing naming and formatting conventions. Do not reformat unrelated files.
@@ -68,10 +74,14 @@ Do not assume FastAPI, Django, SQLAlchemy, Alembic, Pydantic, or another framewo
 
 ## Dependencies
 
+- Default to the standard library or an existing dependency when a small wrapper would add no meaningful correctness or maintainability benefit.
+- Every dependency carries bundle, supply-chain, upgrade, and maintenance costs.
+- Prefer dependencies for genuinely difficult problems such as HTTP clients, parsers, database drivers, ORM and migration tools, authentication, or provider SDKs.
+- Avoid helper libraries that wrap a few lines of stdlib or platform APIs, framework-sized abstractions around a simple function, and duplicate convenience layers over an existing dependency.
 - Use the repository's declared package manager and lockfile.
 - Prefer the standard library and dependencies already installed in the project.
 - Do not add, remove, or upgrade dependencies unless the user explicitly requests dependency changes or the repository's environment is missing a package already declared in its manifest.
-- Before adding a dependency, prefer an existing implementation and confirm that the library is simpler, safer, and worth its maintenance and supply-chain cost.
+- Before proposing or adding a dependency, determine what it provides that cannot be implemented clearly with less than roughly 30 lines, how often it will be used, and whether its maintenance and transitive dependencies are acceptable.
 - Never replace a declared package manager or silently change lockfile files.
 - Run dependency commands only with the package manager required by the repository.
 

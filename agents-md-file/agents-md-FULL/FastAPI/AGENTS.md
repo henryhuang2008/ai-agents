@@ -57,8 +57,14 @@ tests/
 ## Function and code style
 
 - Prefer clear, small functions with one responsibility.
+- A readable 15-line function with clear names is preferable to an unnecessary abstraction with several classes.
 - Prefer guard clauses and flat control flow.
 - Avoid premature abstraction and unrelated refactoring.
+- Prefer extraction at a real third caller or when a helper represents a clear responsibility, not from a hypothetical future need.
+- Do not add error handling for states that cannot occur in trusted internal code or are guaranteed by framework boundaries.
+- Validate at boundaries: HTTP input, external API responses, database writes, and untrusted parsing.
+- Do not add backward-compatibility shims unless explicitly requested.
+- Do not add feature flags speculatively.
 - Add comments only for non-obvious intent or constraints.
 - Follow existing naming, formatting, and import conventions.
 - Add type hints to public functions and module-level APIs.
@@ -68,17 +74,25 @@ tests/
 
 ## Configuration and secrets
 
-- Centralize typed environment settings in `config/` or the repository's existing settings module.
+- Centralize all environment settings in a typed settings module such as `src/<package_name>/config.py` or `src/<package_name>/config/settings.py`.
+- Do not call `os.getenv`, `load_dotenv`, or SDK-specific environment readers directly outside the settings module.
+- If a third-party SDK reads environment variables directly, mirror those values in the settings module and pass them into the SDK explicitly.
 - Fail fast when required configuration is missing.
 - Never hardcode credentials or expose secrets in source, logs, prompts, reports, tests, or committed examples.
 - Preserve existing `.env` files and update `.env.example` or the equivalent template when configuration changes.
+- Do not add silent fallbacks that hide real configuration errors.
 - Do not edit or print secret-bearing files unless explicitly required.
 
 ## Dependencies
 
+- Default to the standard library or an existing dependency when a small wrapper would add no meaningful correctness or maintainability benefit.
+- Every dependency carries bundle, supply-chain, upgrade, and maintenance costs.
+- Prefer dependencies for genuinely difficult problems such as ASGI servers, HTTP clients, SQL drivers, parsers, provider SDKs, ORMs, migrations, and authentication.
+- Avoid helper libraries that wrap a few lines of stdlib or platform APIs, framework-sized abstractions around a simple function, and duplicate convenience layers over an existing dependency.
 - Use the repository's declared package manager and lockfile.
 - Prefer dependencies already installed in the project.
 - Do not add, remove, or upgrade dependencies unless the user explicitly requests dependency changes or the repository environment is missing a package already declared in its manifest.
+- Before proposing or adding a dependency, determine what it provides that cannot be implemented clearly with less than roughly 30 lines, how often it will be used, and whether its maintenance and transitive dependencies are acceptable.
 - Never replace a declared package manager or silently change lockfile files.
 
 ## FastAPI and API safety

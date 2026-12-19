@@ -26,6 +26,25 @@ Application source lives in `src/` with `@/* -> src/*`; static assets belong in 
 
 Keep `page.tsx` focused on route params, metadata, and composing components. Put business logic in `src/logic/` and keep route/component functions concise.
 
+## Configuration
+
+- A single typed settings module, such as `src/lib/env.ts`, is the source of truth for environment variables.
+- Do not read `process.env`, `NEXT_PUBLIC_*`, or other environment variables directly outside the settings module.
+- In Next.js, expose variables to browser code only through `NEXT_PUBLIC_*`; keep secrets server-only.
+- Validate required environment variables in the settings module and fail fast during startup or initialization.
+- Do not add silent fallbacks that hide real configuration errors.
+- If a third-party SDK reads environment variables directly, mirror and validate those values in the settings module, then pass them explicitly to the SDK.
+- Do not call `load_dotenv`, introduce `setdefault` shims, or sprinkle environment reads across the application.
+
+## Dependency policy
+
+- Default to native browser/platform APIs or existing dependencies before adding a package.
+- Every dependency carries bundle, supply-chain, upgrade, and maintenance costs.
+- Prefer dependencies for genuinely difficult problems such as HTTP and authentication integration, routing, UI primitives, validation, date or chart logic, and provider SDKs.
+- Avoid helper libraries that wrap a few lines of native APIs, framework-sized abstractions around a simple function, or convenience layers over an existing dependency.
+- Before proposing or adding a dependency, determine what it provides that cannot be implemented clearly with less than roughly 30 lines, how often it will be used, and whether its maintenance and transitive dependencies are acceptable.
+- Use the repository's declared package manager, lockfile, and package-approval policy.
+
 ## Naming
 
 - Follow existing local naming conventions; use Next.js framework filenames for routes.
@@ -44,6 +63,10 @@ Keep `page.tsx` focused on route params, metadata, and composing components. Put
 - Use Tailwind utilities and existing theme tokens. Avoid inline `style` objects except for dynamic runtime values. Do not create standalone CSS files without approval.
 - Use Formik with Yup for form state and UI validation. Use Zod to validate external data, route-handler payloads, and environment variables.
 - Use dayjs for dates, individual `lodash-es` imports for helpers, and uuid or `crypto.randomUUID()` for IDs.
+- Prefer small, obvious functions and components over unnecessary abstractions.
+- Extract a helper or component only for a real repeated responsibility or a clear third caller.
+- Do not add error handling for impossible states or framework guarantees; validate HTTP input, external data, and untrusted parsing.
+- Do not add backward-compatibility shims or feature flags speculatively.
 
 ## Performance
 
