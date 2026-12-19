@@ -1,51 +1,132 @@
-# Repository Engineering Standards
+# Python Repository Engineering Standards
 
-## Project Layout & Tooling
-- **Package manager:** Always use `uv` (`uv run ...`, `uv add ...`). Never invoke bare `python`, `pip`, or `pytest`.
-- **Dependencies:** Prefer Python 3.12+ standard library and installed stack (`fastapi`, `pydantic`, `httpx`, `sqlalchemy`, `alembic`). Do not run `uv add` for new packages without explicit approval.
-- **Directory architecture (`src/your_package_name/`):**
-  - `routes/` — FastAPI `APIRouter` endpoints only (parse HTTP input, call service, return response schema).
-  - `services/` — Business logic, orchestration, and transaction boundaries (`session.commit()`).
-  - `repositories/` — SQLAlchemy 2.0 `select(...)` queries and external `httpx` client wrappers (never commit here).
-  - `models/` — SQLAlchemy 2.0 ORM tables (`Mapped[...]`) and Pydantic request/response schemas.
-  - `config/` — Typed application settings, static constants and environment-specific configuration (e.g., model defaults, chunk sizes, timeouts and endpoint settings).
-  - `utils/` — Reusable, provider-independent utility functions shared across modules (e.g., hashing, date formatting, text normalization and file helpers).
-  - `lib/` — Third-party SDK integrations, client initialization and low-level adapters (e.g., DeepSeek, Bailian, Qdrant and LlamaIndex adapters).
-  - `dependencies/` — Dependency injection and application wiring for FastAPI, including providers for settings, clients, repositories and services.
-  - `tests/` — Mirrors `src/your_package_name/` (`test_routes/`, `test_services/`, `test_repositories/`, `test_config/`, `test_utils/`, `test_lib/`, `test_dependencies/`).
+## Scope and precedence
 
-## Reference Patterns (Mirror These Styles)
-- **Models & Schemas:** `src/your_package_name/models/user.py`
-- **Repositories:** `src/your_package_name/repositories/user_repo.py`
-- **Services:** `src/your_package_name/services/user_service.py`
-- **Routes:** `src/your_package_name/routes/users.py`
-- **Async DB Tests:** `tests/test_services/test_user_service.py`
+- Read the repository's own `AGENTS.md`, `README.md`, build configuration, and relevant source files before changing code.
+- Apply the closest scoped instructions. More specific project or subdirectory instructions take precedence over this template.
+- Treat project-specific frameworks, dependencies, commands, layouts, and verification gates as the source of truth.
+- Stay within the requested scope. Do not introduce dependencies, refactor unrelated code, rename files, or change public behavior without approval.
 
-## Function Design & Modularity
-- **Strict size limit:** Keep every function under 20 lines of code (excluding docstrings and type annotations).
-- **Single responsibility:** Each function does one clear task. Extract parsing, validation, and formatting into small `_private_helpers`.
-- **Flat control flow:** Max nesting depth of 2. Use early returns (guard clauses) instead of nested `if/else` blocks.
-- **Unidirectional dependencies:** `routes -> services -> repositories -> models`. Never import FastAPI `Request`/`HTTPException` inside `services/` or `repositories/`.
-- **Configuration:** Centralize typed settings and shared constants in `config/`. Keep configuration independent of application layers and provider SDKs. Read credentials and deployment-specific values from environment variables or local environment configuration using Pydantic Settings. Never hardcode or commit secrets.
-- **Shared utilities:** Keep `utils/` independent of application layers, provider SDKs and business logic. Extract helpers when they have a clear reusable purpose.
-- **Third-party integrations:** Keep SDK configuration, client construction and provider-specific API adaptation in `lib/`. Services own orchestration, and repositories own domain-specific data access using the underlying clients. `lib/` may use `utils/` and configuration, while remaining independent of routes, services and repositories. Inject clients where needed to support resource lifecycle management and testing.
-- **Dependency injection:** Use `dependencies/` to compose configured clients, repositories and services and expose typed FastAPI dependencies. Reuse application lifespan resources and manage request-scoped resources through dependencies when necessary. Routes may consume these dependency functions. Services, repositories, models, `config/`, `lib/` and `utils/` must remain independent of `dependencies/`.
+## Project discovery
 
-## Types, Data & Database Safety
-- **Modern typing:** Require Python 3.12+ type hints (`list[str]`, `X | None`, `type` aliases, generic `[T]` syntax) on all signatures.
-- **SQLAlchemy 2.0 style:** Use `Mapped[...]` / `mapped_column(...)` models and `select(...)` statements. Never use legacy 1.x `session.query(...)`.
-- **Session & N+1 discipline:** Use `AsyncSession` via `async with` or dependency injection. Always use explicit eager loading (`selectinload` / `joinedload`) instead of implicit lazy loading in async code.
-- **Alembic migrations:** Never edit existing applied migration files; generate new revisions with `uv run alembic revision --autogenerate -m "..."` and inspect them before finalizing.
-- **Structured models:** Use Pydantic `BaseModel` for API boundaries and `@dataclass(slots=True)` for internal domain objects. Never pass raw `dict[str, Any]` across layers.
-- **Minimal `try/except` scope:** Wrap only the single I/O call that can fail (never whole functions), catch only specific expected exceptions (`SQLAlchemyError`, `IntegrityError`, `httpx.HTTPError`), and never use `try/except` where a simple guard check (`if x is None`) suffices. Never use bare `except:` or swallow `Exception`; raise domain exceptions in services/repositories and translate them to `HTTPException` in routes.
-- **Resource & SQL hygiene:** Always pass `timeout=` to `httpx` calls and never interpolate f-strings into raw SQL (`text()`).
+- Identify the package manager and project tools from `pyproject.toml`, `uv.lock`, `poetry.lock`, `Pipfile`, `requirements*.txt`, Makefiles, tox/nox configuration, or existing scripts.
+- Match the repository's Python version, test framework, formatter, linter, and type checker.
+- Inspect nearby implementations and tests before adding a new pattern.
+- Check whether the project uses a source layout such as `src/`, a flat package layout, or application modules. Preserve the existing layout.
 
-## Agent Guardrails
-- **Minimal diffs:** Only modify files and functions directly needed for the task. Do not reformat or refactor unrelated code.
-- **No reward hacking:** Never use `time.sleep()` or `asyncio.sleep()` to mask timing bugs, and never alter or delete existing tests just to force a green build.
+## Workflow
 
-## Verification Gates (Run Before Finishing)
-Run these file-scoped checks on every modified file before responding:
-1. `uv run ruff check --fix <file_path> && uv run ruff format <file_path>`
-2. `uv run pyright <file_path>`
-3. `uv run pytest <matching_test_path> -v`
+- Ask concise clarifying questions when requirements, boundaries, data shapes, behavior, or file locations are materially unclear.
+- For meaningful architecture trade-offs, briefly explain the options and choose the least complex approach that fits existing conventions.
+- Make minimal, complete, surgical changes directly related to the request.
+- Preserve existing behavior unless the task explicitly changes it.
+- Do not alter existing tests merely to make a failing implementation pass.
+- Do not use timing delays, fixed sleeps, or test-only bypasses to hide concurrency or startup defects.
+
+## Coding conventions
+
+- Prefer the Python standard library unless a third-party dependency already provides a needed capability.
+- Use clear names and small, focused modules. Prefer obvious code over abstraction.
+- Avoid premature abstraction. Duplicate a small pattern until a shared helper has a clear, repeated use.
+- Keep functions and classes focused on one responsibility.
+- Prefer flat control flow and guard clauses over deeply nested conditionals.
+- Add comments only for non-obvious intent or constraints. Never restate what the code does.
+- Remove stale TODOs and keep public documentation synchronized with behavior.
+- Follow existing naming and formatting conventions. Do not reformat unrelated files.
+
+## Typing and data structures
+
+- Match the project's supported Python version and typing style.
+- Add type hints to public APIs and module-level APIs where they improve correctness.
+- Prefer precise types over `Any`. For untrusted external data, validate at boundaries with the project's established model or validation library.
+- Use Pydantic, dataclasses, TypedDict, NamedTuple, attrs, NumPy structures, or framework-native models when appropriate to the project. Do not require Pydantic or dataclasses for every Python project.
+- Do not pass undocumented raw dictionaries across internal layers unless the project already uses that pattern.
+
+## Architecture
+
+Follow the repository's established architecture. A typical web application may separate routes, services, repositories, domain models, configuration, utilities, dependencies, and third-party integrations, but these directories are not required for every Python project.
+
+When layered architecture is used:
+
+- Keep HTTP, CLI, framework, and serialization concerns at boundaries.
+- Keep business logic independent of route and framework details where practical.
+- Keep third-party SDK setup and provider-specific adaptation in integration modules.
+- Keep reusable helpers independent of provider SDKs and application-specific behavior.
+- Inject external clients and resources when it improves lifecycle management or testing.
+- Avoid circular imports and dependency cycles.
+
+Do not assume FastAPI, Django, SQLAlchemy, Alembic, Pydantic, or another framework unless the project declares it.
+
+## Configuration and secrets
+
+- Use one typed or centralized settings module when the project has a configuration layer.
+- Read environment variables only in configuration/bootstrap code unless a framework explicitly requires otherwise.
+- Never hardcode credentials or expose secrets in source, logs, prompts, reports, tests, or committed examples.
+- Fail fast on missing required configuration instead of silently substituting unsafe defaults.
+- Preserve existing `.env` files and update `.env.example` or equivalent documentation when configuration changes.
+- Do not edit or print secret-bearing files unless the task explicitly requires it.
+
+## Dependencies
+
+- Use the repository's declared package manager and lockfile.
+- Prefer the standard library and dependencies already installed in the project.
+- Do not add, remove, or upgrade dependencies unless the user explicitly requests dependency changes or the repository's environment is missing a package already declared in its manifest.
+- Before adding a dependency, prefer an existing implementation and confirm that the library is simpler, safer, and worth its maintenance and supply-chain cost.
+- Never replace a declared package manager or silently change lockfile files.
+- Run dependency commands only with the package manager required by the repository.
+
+## Async and resource safety
+
+- Match the project's concurrency model.
+- Keep blocking I/O, such as filesystem access or synchronous network calls, out of async request paths unless the project provides a validated bridge.
+- Manage sessions, clients, streams, files, and connections with explicit lifecycle or context management.
+- Set appropriate timeouts for network calls.
+- Prevent unbounded retries, resource leaks, and N+1 queries.
+- Catch only specific exceptions that the code can handle; do not add empty catches or blanket `Exception` handlers.
+- Keep exception scope limited to the I/O or operation that can fail.
+- Raise domain or operation-specific errors when appropriate and translate them to framework responses at the boundary.
+
+## Database and migrations
+
+Apply these rules only when the project uses a database:
+
+- Use the project's ORM, query builder, migration tool, and schema conventions.
+- Prevent lazy-loading and query-count regressions in asynchronous code.
+- Validate migrations against representative and rollback scenarios when practical.
+- Never edit an applied migration in place; add a new migration for schema changes.
+- Review autogenerated migrations before applying or committing them.
+- Use bound parameters or the ORM's query API. Never build executable SQL from untrusted interpolation.
+- Keep transaction ownership at the application's service or unit-of-work boundary, not in reusable low-level helpers.
+
+## Testing
+
+- Add or update the smallest tests that cover the requested behavior and meaningful edge cases.
+- Follow the repository's test layout and fixtures.
+- Prefer focused unit tests, mock external boundaries, and avoid network or database access unless integration tests are intended.
+- Use existing test markers and suites instead of creating a parallel test strategy.
+- Test public behavior and failure contracts, not implementation trivia or constants.
+- Never weaken, delete, or rewrite tests to force a green result.
+- Keep integration tests credential-aware and separate from fast offline suites.
+- Use the project's test runner rather than assuming pytest or another framework.
+
+## Verification
+
+Before finishing a code change:
+
+1. Discover the repository's configured format, lint, type-check, and test commands.
+2. Run the smallest relevant formatter, linter, type checker, and test covering the modified behavior.
+3. Escalate to the broader suite when changes affect shared APIs, integrations, migrations, or configuration.
+4. Use file-scoped checks when supported, but do not allow an auto-fixer to modify unrelated files.
+5. Report the exact commands run and clearly distinguish passing checks from unavailable checks.
+
+Run verification with the repository's declared package manager and virtual environment.
+
+## Git and generated files
+
+- Inspect local changes before editing if shared or generated files may already be in progress.
+- Do not revert or overwrite unrelated user changes.
+- Do not run destructive Git operations unless explicitly requested.
+- Do not create commits or modify commit history unless the user explicitly requests it.
+- When creating a commit after explicit request, use a descriptive message and include the repository-required trailer or follow project instructions.
+- Keep generated reports, databases, caches, and build output out of source changes unless they are intentional deliverables.
+- Never commit credentials or generated secrets.
