@@ -1,10 +1,3 @@
-## Purpose
-
-
-## High-Level Architecture with mermaid
-
-
-
 ## Stack
 
 Frontend:
@@ -30,14 +23,10 @@ Backend:
 - `structlog` for structured logs
 
 
-## Core Data Models
+## Data Models
 
 
-## User Flows
+## Workflow with mermaid
 
 
-## System Boundaries
-
-
-## Non-Goals
 
