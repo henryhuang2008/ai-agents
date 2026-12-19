@@ -10,7 +10,7 @@ from devops_rag.config import Settings
 from devops_rag.dependencies import create_embeddings, create_qdrant_client
 from devops_rag.lib.vector_store import SPARSE_VECTOR_NAME
 from devops_rag.models.documents import SourceManifest
-from devops_rag.repositories.source_repository import SourceRepository
+from devops_rag.repositories.source_repository import SourceError, SourceRepository
 from devops_rag.repositories.vector_repository import (
     DENSE_VECTOR_NAME,
     VectorRepository,
@@ -159,5 +159,17 @@ async def test_unavailable_qdrant_reports_failure(real_source_manifest: Path) ->
         assert (
             report.results[0].error and "Cannot reach Qdrant" in report.results[0].error
         )
+    finally:
+        await client.close()
+
+
+async def test_workflow_preserves_manifest_errors(tmp_path: Path) -> None:
+    settings = Settings()
+    client = create_qdrant_client(settings)
+    path = tmp_path / "missing.json"
+    try:
+        repository = VectorRepository(client, settings.active_collection)
+        with pytest.raises(SourceError, match="Cannot read"):
+            await _service(settings, repository).ingest(path)
     finally:
         await client.close()

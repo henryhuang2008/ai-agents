@@ -23,6 +23,10 @@ from devops_rag.services.ingestion_lock import (
     IngestionLockError,
     collection_ingestion_lock,
 )
+from devops_rag.services.ingestion_service import (
+    IngestionExecutionError,
+    IngestionService,
+)
 from devops_rag.services.provider_service import ProviderService
 from devops_rag.services.query_service import QueryExecutionError, QueryService
 
@@ -37,8 +41,6 @@ async def _check_providers() -> None:
 
 
 async def _ingest(path: Path) -> IngestionReport:
-    from devops_rag.services.ingestion_service import IngestionService
-
     settings = Settings()
     embeddings = create_embeddings(settings)
     with collection_ingestion_lock(
@@ -126,6 +128,7 @@ def main() -> None:
         SourceError,
         MissingProviderKeyError,
         IngestionLockError,
+        IngestionExecutionError,
         ProviderError,
         QueryExecutionError,
         VectorStorageError,

@@ -35,7 +35,7 @@ The [source manifest](data/sources.json) contains five pinned Kubernetes 1.35 do
 uv run devops-rag ingest --manifest data/sources.json
 ```
 
-This command loads the manifest, chunks its documents with LlamaIndex, obtains dense embeddings from Bailian, builds lexical sparse vectors and stores the chunks with their provenance metadata in Qdrant. Repeating the command skips unchanged chunks. Changed documents are refreshed and obsolete points are deleted after successful indexing. Failed sources are reported and the command exits with a nonzero status if any fail.
+The command runs a dedicated LlamaIndex `IngestionWorkflow`. Its event-driven steps load the manifest, prepare the Qdrant collection, load and chunk each document, detect changes, generate missing dense embeddings from Bailian, persist dense and lexical sparse vectors, and collect the ingestion report. Repeating the command skips unchanged chunks without requesting embeddings. Changed documents are refreshed and obsolete points are deleted after successful indexing. Failed sources are reported, the workflow continues with the next document, and the command exits with a nonzero status if any fail.
 
 The default mode is `RETRIEVAL_MODE=hybrid`, using `QDRANT_HYBRID_COLLECTION=devops_incidents_hybrid`. The original dense index (`QDRANT_COLLECTION=devops_incidents`) is preserved for comparison and can be used with `RETRIEVAL_MODE=dense`. `CHUNK_SIZE_TOKENS`, `CHUNK_OVERLAP_TOKENS` and `EMBEDDING_BATCH_SIZE` control chunking and batch requests. The default Qwen `text-embedding-v4` model returns 1,024 dimensions. Select a new collection for the active retrieval mode when changing the embedding model or its dimensions.
 

@@ -110,7 +110,8 @@ The installed `langchain-community` package emitted a deprecation warning. The Q
 
 ### 2.4 Ingestion entry point
 
-- [x] Implement `services/ingestion_service.py` to orchestrate validation, chunking and indexing.
+- [x] Implement `services/ingestion_service.py` to execute the ingestion workflow.
+- [x] Implement `services/workflows/ingestion_workflow.py` and typed events for validation, chunking, change detection, embedding, indexing and result handling.
 - [x] Implement `src/devops_rag/ingest.py` as the command entry point.
 - [x] Expose `uv run devops-rag ingest --manifest data/sources.json`.
 - [x] Report indexed, skipped and failed source documents.
@@ -140,6 +141,8 @@ The installed `langchain-community` package emitted a deprecation warning. The Q
 | pytest | 25 passed with live provider and Qdrant checks |
 
 The first ingestion exposed an NLTK security check rejecting hardlinked tokenizer files. Configuring uv's copy-mode installation and reinstalling LlamaIndex Core resolved the problem. Existing package deprecation and unavailable-endpoint test warnings remain documented in the test output.
+
+The ingestion workflow refactor was verified against real Bailian embeddings and Qdrant. Six selected ingestion tests passed, covering repeated ingestion, refresh, missing-point recovery, an empty manifest, continued processing after an unreadable source, and manifest and storage errors. The wrong-dimension live test was deferred to respect the shared five-request test budget. A subsequent CLI run with a zero-request budget skipped the existing 10 sources and retained the 89 chunks.
 
 ## Stage 3 — Basic incident RAG workflow
 

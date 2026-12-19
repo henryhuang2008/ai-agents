@@ -121,7 +121,7 @@ LlamaIndex-workflows/
 │       │
 │       ├── services/
 │       │   ├── __init__.py
-│       │   ├── ingestion_service.py        # Load, chunk, index and refresh
+│       │   ├── ingestion_service.py        # Execute ingestion workflow and return report
 │       │   ├── document_chunker.py         # LlamaIndex splitting and stable chunk IDs
 │       │   ├── ingestion_lock.py           # Serialize local collection refreshes
 │       │   ├── health_service.py           # Qdrant readiness
@@ -133,6 +133,8 @@ LlamaIndex-workflows/
 │       │   └── workflows/
 │       │       ├── __init__.py
 │       │       ├── events.py               # Typed workflow events
+│       │       ├── ingestion_events.py     # Ingestion events and run state
+│       │       ├── ingestion_workflow.py   # Document ingestion and indexing steps
 │       │       ├── answer_validation.py    # Resolve cited chunk IDs
 │       │       └── incident_workflow.py    # LlamaIndex @step orchestration
 │       │
@@ -190,9 +192,10 @@ flowchart LR
     Workflow --> Embed[LangChain DashScopeEmbeddings + LlamaIndex adapter]
     Embed --> Bailian[Bailian Qwen embeddings]
     CLI[ingest.py] --> Ingestion[Ingestion service]
-    Ingestion --> Source[Source repository]
-    Ingestion --> Repository
-    Ingestion --> Embed
+    Ingestion --> IngestWorkflow[LlamaIndex ingestion workflow]
+    IngestWorkflow --> Source[Source repository]
+    IngestWorkflow --> Repository
+    IngestWorkflow --> Embed
 ```
 
 The HTTP layer handles request validation and error translation. Internal data exchanged across layers uses typed models and slotted dataclasses. The API and local commands share typed configuration from `config/` and provider construction from `lib/`, and each query receives its own workflow context. Provider credentials are loaded from environment variables, with placeholders documented in `.env.example`. The query CLI and the FastAPI route use the same query service, with the API wiring shared clients through the application lifespan.
@@ -215,16 +218,20 @@ The source manifest records the local path, title, canonical URL, source type an
 
 ## 6. Ingestion workflow
 
+`IngestionService` runs a dedicated LlamaIndex `IngestionWorkflow` with a fresh context for each manifest. Typed events pass documents, chunks, indexing plans and results between steps. Sources are processed sequentially in manifest order.
+
 ```mermaid
 flowchart TD
-    A[Source manifest] --> B[Load documents]
-    B --> C[Validate and normalize]
-    C --> D[Split into chunks]
-    D --> E[Attach metadata]
-    E --> F[Generate embeddings]
-    F --> G[Upsert Qdrant points]
-    G --> H[Remove obsolete chunks after successful upsert]
-    H --> I[Ingestion report]
+    A[Load source manifest] --> P[Prepare Qdrant collection]
+    P --> B[Load and normalize next document]
+    B --> D[Split into chunks and attach metadata]
+    D --> E[Detect missing and obsolete chunks]
+    E -->|Unchanged| R[Collect document result]
+    E -->|Changed| F[Embed missing chunks]
+    F --> G[Upsert Qdrant points and remove obsolete chunks]
+    G --> R
+    R -->|More sources| B
+    R -->|All sources processed| I[Ingestion report]
 ```
 
 1. Load each source document using the manifest.
@@ -233,7 +240,7 @@ flowchart TD
 4. Build chunk metadata, including the stable document identifier and content hash.
 5. Generate embeddings in batches and upsert chunks using deterministic point IDs.
 6. For changed documents, remove obsolete chunk IDs after the new chunk batch has been successfully indexed. A retry converges on the current source contents.
-7. Report successful, skipped and failed documents.
+7. Collect successful, skipped and failed documents through a result event, then process the next source. Return the complete report at the workflow stop event.
 
 ### Qdrant payload
 
