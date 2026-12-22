@@ -1,0 +1,6 @@
+[
+  {"id":"T-1001","customer":"Maya Chen","subject":"Duplicate subscription charge","message":"I was billed twice for December. Can you check the second charge?","priority":"high","status":"open","created_at":"2026-12-18T09:00:00+00:00","history":["Customer attached two receipt numbers."]},
+  {"id":"T-1002","customer":"Noah Patel","subject":"Change delivery address","message":"My order has not shipped. Can I change its delivery address?","priority":"medium","status":"open","created_at":"2026-12-19T14:20:00+00:00","history":["Order currently shows processing."]},
+  {"id":"T-1003","customer":"Elena Garcia","subject":"Export account data","message":"How do I download a copy of my account data?","priority":"low","status":"open","created_at":"2026-12-20T11:15:00+00:00","history":[]},
+  {"id":"T-1004","customer":"Oliver Smith","subject":"Cannot sign in","message":"The password reset link says it expired immediately.","priority":"high","status":"open","created_at":"2026-12-21T08:30:00+00:00","history":["Customer tried a second browser."]}
+]

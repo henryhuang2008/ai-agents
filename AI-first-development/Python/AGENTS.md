@@ -10,6 +10,7 @@
 ## Project discovery
 
 - Identify the package manager and project tools from `pyproject.toml`, `uv.lock`, `poetry.lock`, `Pipfile`, `requirements*.txt`, Makefiles, tox/nox configuration, or existing scripts.
+- Use `uv` by default for Python environments, dependency resolution, lockfiles, and command execution (`uv sync`, `uv lock`, `uv run`). If an existing project declares another package manager, keep using it unless the user requests a migration.
 - Match the repository's Python version, test framework, formatter, linter, and type checker.
 - Inspect nearby implementations and tests before adding a new pattern.
 - Check whether the project uses a source layout such as `src/`, a flat package layout, or application modules. Preserve the existing layout.
@@ -79,6 +80,7 @@ Do not assume FastAPI, Django, SQLAlchemy, Alembic, Pydantic, or another framewo
 - Prefer dependencies for genuinely difficult problems such as HTTP clients, parsers, database drivers, ORM and migration tools, authentication, or provider SDKs.
 - Avoid helper libraries that wrap a few lines of stdlib or platform APIs, framework-sized abstractions around a simple function, and duplicate convenience layers over an existing dependency.
 - Use the repository's declared package manager and lockfile.
+- In a `uv` project, run Python tools through `uv run` and update dependencies through `uv`; do not use direct `pip` or manual virtual environment commands for routine project work.
 - Prefer the standard library and dependencies already installed in the project.
 - Do not add, remove, or upgrade dependencies unless the user explicitly requests dependency changes or the repository's environment is missing a package already declared in its manifest.
 - Before proposing or adding a dependency, determine what it provides that cannot be implemented clearly with less than roughly 30 lines, how often it will be used, and whether its maintenance and transitive dependencies are acceptable.

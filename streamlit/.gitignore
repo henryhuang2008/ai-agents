@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.uv-cache/
+.env
+.streamlit/secrets.toml
+*.db
+*.db-shm
+*.db-wal

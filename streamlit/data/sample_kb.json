@@ -1,0 +1,6 @@
+[
+  {"id":"KB-01","title":"Duplicate charges","body":"Ask for both receipt numbers and check whether one charge is pending. Do not promise a refund before billing review."},
+  {"id":"KB-02","title":"Delivery address changes","body":"An address can be changed before shipment. Confirm the order number and new address before making a change."},
+  {"id":"KB-03","title":"Account data export","body":"Customers can request a data export in Account Settings > Privacy > Export data. The export is prepared within 48 hours."},
+  {"id":"KB-04","title":"Expired reset links","body":"Reset links expire after 30 minutes and only the newest link works. Ask the customer to request a fresh link and check the device clock."}
+]
