@@ -301,3 +301,60 @@ async def test_human_in_the_loop_interrupt_and_resume():
         config=thread_cfg,
     )
     assert final_state["messages"][-1].content == "Completed on staging per human guidance."
+
+
+@pytest.mark.asyncio
+async def test_idempotency_key_reuses_completed_mutation_receipt():
+    """
+    Verify that a repeated logical mutation receives the same idempotency key
+    and does not execute the tool I/O twice.
+    """
+    events: List[AgentTelemetryEvent] = []
+    mutations = 0
+    received_keys: List[str] = []
+
+    @tool
+    async def create_refund(order_id: str, idempotency_key: str) -> str:
+        """Create a refund for an order exactly once."""
+        nonlocal mutations
+        received_keys.append(idempotency_key)
+        mutations += 1
+        return f"Refund created for {order_id}"
+
+    mock_llm = ScriptedMockChatModel(
+        scripted_responses=[
+            AIMessage(
+                content="",
+                tool_calls=[{"name": "create_refund", "args": {"order_id": "A1"}, "id": "refund_1"}],
+            ),
+            AIMessage(content="Refund A1 created."),
+            AIMessage(
+                content="",
+                tool_calls=[{"name": "create_refund", "args": {"order_id": "A1"}, "id": "refund_2"}],
+            ),
+            AIMessage(content="Refund A1 already exists."),
+        ]
+    )
+
+    agent = create_resilient_agent(
+        llm=mock_llm,
+        tools=[create_refund],
+        config=ResilienceConfig(on_event=events.append),
+    )
+    thread_cfg = {"configurable": {"thread_id": "test_idempotency_1"}}
+
+    first = await agent.ainvoke(
+        {"messages": [HumanMessage(content="Create refund A1")]},
+        config=thread_cfg,
+    )
+    second = await agent.ainvoke(
+        {"messages": [HumanMessage(content="Create the same refund A1 again")]},
+        config=thread_cfg,
+    )
+
+    assert first["messages"][-1].content == "Refund A1 created."
+    assert any("IDEMPOTENCY_HIT" in str(message.content) for message in second["messages"])
+    assert mutations == 1
+    assert len(received_keys) == 1
+    assert received_keys[0].startswith("agent-action:")
+    assert any(e.event_type == "idempotency_hit" for e in events)

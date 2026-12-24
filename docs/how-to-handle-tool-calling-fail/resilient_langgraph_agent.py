@@ -24,6 +24,7 @@ class AgentTelemetryEvent:
         "loop_blocked",
         "semantic_retry",
         "tool_fallback",
+        "idempotency_hit",
         "human_interrupt",
         "circuit_break",
         "context_pruned"
@@ -42,6 +43,7 @@ class ResilienceConfig:
     max_consecutive_errors: int = 3         # Max consecutive failures before circuit break
     enable_human_in_loop: bool = True       # Suspend graph via interrupt() on unrecoverable errors
     enable_context_pruning: bool = True     # Automatically prune failed retry turns once succeeded
+    idempotency_key_prefix: str = "agent-action"  # Stable prefix for mutation idempotency keys
 
     # Mapping of primary tool names to backup tool names: {"primary_tool": "backup_tool"}
     fallback_tools: Dict[str, str] = field(default_factory=dict)
@@ -59,11 +61,16 @@ def _merge_sets(left: Set[str], right: Set[str]) -> Set[str]:
     return left | right
 
 
+def _merge_dicts(left: Dict[str, str], right: Dict[str, str]) -> Dict[str, str]:
+    return {**left, **right}
+
+
 class ResilientAgentState(TypedDict):
     messages: Annotated[List[BaseMessage], add_messages]
     step_count: int
     consecutive_errors: int
     executed_signatures: Annotated[Set[str], _merge_sets]
+    idempotency_receipts: Annotated[Dict[str, str], _merge_dicts]
     pending_prune_ids: Annotated[Set[str], _merge_sets]
     error_type: Literal["none", "semantic", "fatal", "loop_blocked"]
 
@@ -93,8 +100,21 @@ def create_resilient_agent(
 
     def _hash_call(name: str, args: Dict[str, Any]) -> str:
         """Create a canonical SHA-256 fingerprint for a tool call to detect exact duplicates."""
-        canonical_args = json.dumps(args, sort_keys=True, ensure_ascii=False)
+        canonical_args = json.dumps(
+            {k: v for k, v in args.items() if k != "idempotency_key"},
+            sort_keys=True,
+            ensure_ascii=False,
+        )
         return hashlib.sha256(f"{name}:{canonical_args}".encode("utf-8")).hexdigest()
+
+    def _idempotency_key(name: str, args: Dict[str, Any]) -> str:
+        """Create a stable key for one logical mutation or tool action."""
+        return f"{cfg.idempotency_key_prefix}:{_hash_call(name, args)}"
+
+    def _tool_accepts_idempotency_key(tool_obj: BaseTool) -> bool:
+        args_schema = getattr(tool_obj, "args_schema", None)
+        model_fields = getattr(args_schema, "model_fields", None)
+        return bool(model_fields and "idempotency_key" in model_fields)
 
     async def agent_node(state: ResilientAgentState) -> Dict[str, Any]:
         msgs = list(state["messages"])
@@ -114,11 +134,28 @@ def create_resilient_agent(
         step = state.get("step_count", 0)
         consecutive_errors = state.get("consecutive_errors", 0)
         executed_sigs = state.get("executed_signatures", set())
+        idempotency_receipts = dict(state.get("idempotency_receipts", {}))
         pending_prune = set(state.get("pending_prune_ids", set()))
 
-        async def _execute_single_call(call: Dict[str, Any]) -> Tuple[ToolMessage, str, str]:
+        async def _execute_single_call(call: Dict[str, Any]) -> Tuple[ToolMessage, str, str, str]:
             name, args, call_id = call["name"], call["args"], call["id"]
             sig = _hash_call(name, args)
+            idempotency_key = _idempotency_key(name, args)
+
+            existing_result = idempotency_receipts.get(idempotency_key)
+            if existing_result is not None:
+                _emit(AgentTelemetryEvent(
+                    "idempotency_hit",
+                    name,
+                    step,
+                    consecutive_errors,
+                    f"Reused result for idempotency_key={idempotency_key}",
+                ))
+                msg = ToolMessage(
+                    tool_call_id=call_id,
+                    content=f"[IDEMPOTENCY_HIT] Reused completed result: {existing_result}",
+                )
+                return msg, sig, "success", idempotency_key
 
             # 1. Anti-loop guard: block identical tool + argument calls already attempted
             if sig in executed_sigs:
@@ -130,7 +167,7 @@ def create_resilient_agent(
                         "Repeating the exact same call is strictly prohibited. Modify your arguments, switch tools, or finish."
                     )
                 )
-                return msg, sig, "loop_blocked"
+                return msg, sig, "loop_blocked", idempotency_key
 
             tool_obj = tools_by_name.get(name)
             if not tool_obj:
@@ -138,12 +175,15 @@ def create_resilient_agent(
                     tool_call_id=call_id,
                     content=f"[SEMANTIC_ERROR] Tool `{name}` does not exist. Available tools: {list(tools_by_name.keys())}"
                 )
-                return msg, sig, "semantic"
+                return msg, sig, "semantic", idempotency_key
 
             # 2. Execute tool and classify exceptions into retry tiers
             try:
-                output = await tool_obj.ainvoke(args)
-                return ToolMessage(tool_call_id=call_id, content=str(output)), sig, "success"
+                tool_args = dict(args)
+                if _tool_accepts_idempotency_key(tool_obj):
+                    tool_args["idempotency_key"] = idempotency_key
+                output = await tool_obj.ainvoke(tool_args)
+                return ToolMessage(tool_call_id=call_id, content=str(output)), sig, "success", idempotency_key
 
             except cfg.transient_exceptions:
                 # Re-raise transient errors so LangGraph node-level RetryPolicy handles them silently
@@ -156,7 +196,7 @@ def create_resilient_agent(
                     tool_call_id=call_id,
                     content=f"[SEMANTIC_ERROR] Invalid arguments or input ({type(e).__name__}: {e}). Please fix the parameters and retry."
                 )
-                return msg, sig, "semantic"
+                return msg, sig, "semantic", idempotency_key
 
             except Exception as e:
                 # Handle fatal/unrecoverable errors and suggest backup tools if configured
@@ -169,7 +209,7 @@ def create_resilient_agent(
                     tool_call_id=call_id,
                     content=f"[FATAL_ERROR] Execution failed ({type(e).__name__}: {e}).{hint}"
                 )
-                return msg, sig, "fatal"
+                return msg, sig, "fatal", idempotency_key
 
         # Execute parallel tool calls concurrently
         results = await asyncio.gather(*[_execute_single_call(c) for c in last_msg.tool_calls])
@@ -179,12 +219,15 @@ def create_resilient_agent(
         batch_has_error = False
         final_error_type: Literal["none", "semantic", "fatal", "loop_blocked"] = "none"
 
-        for tool_msg, sig, status in results:
+        new_receipts: Dict[str, str] = {}
+        for tool_msg, sig, status, idempotency_key in results:
             new_sigs.add(sig)
             out_messages.append(tool_msg)
             if status != "success":
                 batch_has_error = True
                 final_error_type = status  # type: ignore
+            elif "[IDEMPOTENCY_HIT]" not in str(tool_msg.content):
+                new_receipts[idempotency_key] = str(tool_msg.content)
 
         # 3. Context Pruning: Track failed turns and purge them once a subsequent attempt succeeds
         if batch_has_error:
@@ -206,6 +249,7 @@ def create_resilient_agent(
         return {
             "messages": out_messages,
             "executed_signatures": new_sigs,
+            "idempotency_receipts": new_receipts,
             "consecutive_errors": consecutive_errors,
             "pending_prune_ids": pending_prune,
             "error_type": final_error_type,

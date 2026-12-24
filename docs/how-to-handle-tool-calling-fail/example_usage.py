@@ -15,7 +15,7 @@ def handle_telemetry(event: AgentTelemetryEvent) -> None:
 
 
 @tool
-async def fetch_revenue(date: str) -> str:
+async def fetch_revenue(date: str, idempotency_key: str | None = None) -> str:
     """Query daily revenue from primary database. Date format must be YYYY-MM-DD."""
     if "/" in date:
         # Automatically caught as semantic_exception -> triggers LLM reflection

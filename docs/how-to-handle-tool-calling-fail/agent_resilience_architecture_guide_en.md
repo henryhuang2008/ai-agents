@@ -28,6 +28,17 @@ Classify exceptions into three distinct tiers and apply targeted recovery strate
 | **2. Semantic & Argument Errors** | Invalid date formats, missing required fields, SQL syntax errors, out-of-range enums | **LLM Reflection** *(Reflexion)* | Return structured error + fix suggestion as a `ToolMessage`; cap at 2 retries | **Yes** (Guides parameter fix) |
 | **3. Fatal & Permission Errors** | 401/403 unauthorized (`PermissionError`), missing resources, insufficient funds | **State Router** | **No Retries**; immediately abort the tool path and trigger a fallback or human interrupt | **No** (Routes directly to fallback) |
 
+### Mutation Idempotency
+Infrastructure retries are only safe for mutations when each logical operation carries a stable idempotency key. This example derives the key from the tool name and canonical arguments:
+
+```python
+idempotency_key = f"{config.idempotency_key_prefix}:{action_signature}"
+```
+
+Tools that declare an `idempotency_key: str` parameter receive this key automatically. The underlying service or database must use the key as the deduplication identity and return the original result for a repeated key. The agent also stores successful results in graph state, so a repeated call within the same persisted thread is returned as an `IDEMPOTENCY_HIT` without another tool I/O.
+
+Generate a fresh key only for a new logical mutation. Do not generate a key on every retry or every model response. A stable key should cover the complete mutation, while differing parameters produce different keys.
+
 ### Engineering Best Practice: Context Pruning
 When an agent recovers after 1–2 semantic retries, the conversation history retains failed `AIMessage` tool calls and `ToolMessage` error traces. Once a subsequent retry succeeds, use state-machine message deletion (such as LangGraph's `RemoveMessage`) to **purge the failed retry pairs** from the message history. This prevents noisy stack traces from degrading future reasoning and significantly reduces token overhead.
 
