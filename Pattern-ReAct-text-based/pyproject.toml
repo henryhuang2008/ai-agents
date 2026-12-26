@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "react-agent"
+version = "0.1.0"
+description = "Text-based ReAct customer support with DeepSeek and local policy retrieval"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "httpx",
+    "langchain-core",
+    "langchain-text-splitters",
+    "pydantic",
+    "pydantic-settings",
+    "tzdata",
+]
+
+[project.optional-dependencies]
+openai = ["langchain-openai"]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/react_support"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [".local"]
+force-exclude = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

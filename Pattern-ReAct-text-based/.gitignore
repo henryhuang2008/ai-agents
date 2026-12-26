@@ -1,0 +1,22 @@
+# Local credentials; retain only the shareable template.
+.env
+.env.*
+!.env.example
+
+# Python environment, build output, and caches.
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated demo state, evaluation reports, and traces.
+.local/
+
+# IDE-local settings outside the shared VS Code configuration.
+.idea/

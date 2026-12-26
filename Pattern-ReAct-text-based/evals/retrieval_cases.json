@@ -1,0 +1,78 @@
+{
+  "synthetic": true,
+  "reference_time": "2026-12-07T10:00:00Z",
+  "cases": [
+    {
+      "case_id": "cn-defective-audio",
+      "order_id": "ORD-1001",
+      "item_id": "ITEM-1001-1",
+      "question": "My headphones arrived with one non-working side. What defective audio replacement window applies?",
+      "expected_status": "found",
+      "expected_sections": ["defective-audio@2#defective-audio-window", "replacement-process@1#stock-and-confirmation"],
+      "excluded_documents": ["general-returns@1", "singapore-audio@2", "accessories@2"]
+    },
+    {
+      "case_id": "sg-defective-audio",
+      "order_id": "ORD-1008",
+      "item_id": "ITEM-1008-1",
+      "question": "What regional replacement request window applies to defective headphones in Singapore?",
+      "expected_status": "found",
+      "expected_sections": ["singapore-audio@2#regional-window", "defective-audio@2#defective-audio-window", "replacement-process@1#stock-and-confirmation"],
+      "excluded_documents": ["general-returns@1", "accessories@2"]
+    },
+    {
+      "case_id": "older-current-version-purchase",
+      "order_id": "ORD-1002",
+      "item_id": "ITEM-1002-1",
+      "question": "What defective headphone replacement request window applies to this older order?",
+      "expected_status": "found",
+      "expected_sections": ["defective-audio@2#defective-audio-window"],
+      "excluded_documents": ["general-returns@1", "singapore-audio@2"]
+    },
+    {
+      "case_id": "historical-purchase-version",
+      "order_id": "ORD-1006",
+      "item_id": "ITEM-1006-1",
+      "question": "Which defective-product replacement window applies to my headphones purchased in June?",
+      "expected_status": "found",
+      "expected_sections": ["general-returns@1#defective-products"],
+      "excluded_documents": ["general-returns@2", "defective-audio@2", "singapore-audio@2", "accessories@2"]
+    },
+    {
+      "case_id": "defective-cable-category-exception",
+      "order_id": "ORD-1003",
+      "item_id": "ITEM-1003-2",
+      "question": "Can a cable that arrived defective be replaced, and what is the cable request deadline?",
+      "expected_status": "found",
+      "expected_sections": ["accessories@2#opened-or-defective-cables", "replacement-process@1#stock-and-confirmation"],
+      "excluded_documents": ["general-returns@1", "defective-audio@2", "singapore-audio@2"]
+    },
+    {
+      "case_id": "unopened-return-window",
+      "order_id": "ORD-1001",
+      "item_id": "ITEM-1001-1",
+      "question": "What is the return window for unused headphones in unopened packaging?",
+      "expected_status": "found",
+      "expected_sections": ["general-returns@2#return-window"],
+      "excluded_documents": ["general-returns@1", "singapore-audio@2", "accessories@2"]
+    },
+    {
+      "case_id": "delivery-estimates-are-not-guarantees",
+      "order_id": "ORD-1001",
+      "item_id": "ITEM-1001-1",
+      "question": "Are delivery estimates guaranteed, or is the arrival range only an estimate?",
+      "expected_status": "found",
+      "expected_sections": ["replacement-process@1#delivery-estimates"],
+      "excluded_documents": ["general-returns@1", "singapore-audio@2", "accessories@2"]
+    },
+    {
+      "case_id": "unsupported-warranty-extension",
+      "order_id": "ORD-1001",
+      "item_id": "ITEM-1001-1",
+      "question": "Is there an additional warranty or a discretionary extension outside the defective audio window?",
+      "expected_status": "found",
+      "expected_sections": ["defective-audio@2#outside-the-window"],
+      "excluded_documents": ["general-returns@1", "singapore-audio@2", "accessories@2"]
+    }
+  ]
+}

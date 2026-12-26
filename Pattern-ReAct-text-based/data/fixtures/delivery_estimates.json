@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "rules": [
+    {
+      "product_id": "HP-001",
+      "region": "CN",
+      "minimum_days": 2,
+      "maximum_days": 4
+    },
+    {
+      "product_id": "HP-001",
+      "region": "SG",
+      "minimum_days": 3,
+      "maximum_days": 6
+    },
+    {
+      "product_id": "HP-PRO-002",
+      "region": "CN",
+      "minimum_days": 3,
+      "maximum_days": 5
+    },
+    {
+      "product_id": "USB-001",
+      "region": "CN",
+      "minimum_days": 2,
+      "maximum_days": 3
+    }
+  ]
+}

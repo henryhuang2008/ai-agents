@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "inventory": [
+    {
+      "product_id": "HP-001",
+      "available_quantity": 12
+    },
+    {
+      "product_id": "USB-001",
+      "available_quantity": 0
+    },
+    {
+      "product_id": "HP-PRO-002",
+      "available_quantity": 3
+    }
+  ]
+}
