@@ -1,3 +1,8 @@
+langchain reference
+https://docs.langchain.com/langsmith/evaluate-complex-agent
+https://docs.langchain.com/langsmith/evaluate-rag-tutorial
+
+
 
 Summary of All Included Files
 
